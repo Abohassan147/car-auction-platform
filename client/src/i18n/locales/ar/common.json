@@ -1,0 +1,2168 @@
+{
+  "common": {
+    "appName": "سوق المزادات",
+    "loading": "جاري التحميل...",
+    "error": "خطأ",
+    "success": "نجح",
+    "cancel": "إلغاء",
+    "submit": "إرسال",
+    "save": "حفظ",
+    "delete": "حذف",
+    "edit": "تعديل",
+    "close": "إغلاق",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "search": "بحث",
+    "filter": "تصفية",
+    "all": "الكل",
+    "yes": "نعم",
+    "no": "لا",
+    "confirm": "تأكيد",
+    "remove": "إزالة",
+    "add": "إضافة",
+    "update": "تحديث",
+    "create": "إنشاء",
+    "view": "عرض",
+    "select": "اختيار",
+    "required": "مطلوب",
+    "optional": "اختياري",
+    "open": "فتح",
+    "refresh": "تحديث",
+    "saving": "جاري الحفظ...",
+    "skipToContent": "تخطَّ إلى المحتوى"
+  },
+  "nav": {
+    "live": "مباشر",
+    "upcoming": "قادم",
+    "results": "النتائج",
+    "watchlist": "قائمة المراقبة",
+    "sellViaAuction": "بيع بالمزاد",
+    "contactSupport": "اتصل بالدعم",
+    "account": "الحساب",
+    "admin": "المسؤول",
+    "signOut": "تسجيل الخروج",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "hi": "مرحباً، {{name}}",
+    "myActivity": "نشاطي",
+    "notifications": "الإشعارات",
+    "billing": "المدفوعات",
+    "deals": "صفقاتي",
+    "verification": "التوثيق",
+    "howItWorks": "كيف يعمل الموقع"
+  },
+  "auth": {
+    "suspendedNotice": "حسابك معلق. يمكنك تصفح الموقع، لكن المزايدة وإنشاء المزادات معطلة حتى يقوم المسؤول بإعادة تفعيل حسابك.",
+    "signIn": "تسجيل الدخول",
+    "signUp": "إنشاء حساب",
+    "email": "البريد الإلكتروني",
+    "password": "كلمة المرور",
+    "confirmPassword": "تأكيد كلمة المرور",
+    "fullName": "الاسم الكامل",
+    "phone": "رقم الهاتف",
+    "emailLogin": "تسجيل الدخول بالبريد",
+    "phoneLogin": "تسجيل الدخول بالهاتف",
+    "signInWithEmailPassword": "سجل الدخول بالبريد الإلكتروني/كلمة المرور أو الهاتف + رمز SMS.",
+    "signingIn": "جاري تسجيل الدخول...",
+    "signInButton": "تسجيل الدخول",
+    "registering": "جاري التسجيل...",
+    "registerButton": "تسجيل",
+    "showPassword": "إظهار",
+    "hidePassword": "إخفاء",
+    "sendLoginCode": "إرسال رمز تسجيل الدخول",
+    "sending": "جاري الإرسال...",
+    "verificationCode": "رمز التحقق",
+    "verifyAndSignIn": "التحقق وتسجيل الدخول",
+    "verifying": "جاري التحقق...",
+    "loginCodeSent": "تم إرسال رمز تسجيل الدخول عبر SMS.",
+    "newHere": "جديد هنا؟",
+    "createAccount": "إنشاء حساب",
+    "alreadyHaveAccount": "لديك حساب بالفعل؟",
+    "signInLink": "تسجيل الدخول",
+    "needCode": "تحتاج رمز؟",
+    "verifyAccount": "تحقق من حسابك",
+    "phoneRequired": "رقم الهاتف مطلوب.",
+    "codeRequired": "رمز التحقق مطلوب.",
+    "passwordPolicy": "يجب أن تكون كلمة المرور 8 أحرف على الأقل وتحتوي على حرف كبير وحرف صغير ورقم ورمز",
+    "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+    "loginFailed": "فشل تسجيل الدخول",
+    "registrationFailed": "فشل التسجيل",
+    "failedToSendCode": "فشل إرسال الرمز",
+    "phoneLoginFailed": "فشل تسجيل الدخول بالهاتف",
+    "weWillSendSMS": "سنرسل رمز SMS للتحقق منه.",
+    "accountCreatedEmailNotSent": "تم إنشاء الحساب لكن تعذر إرسال رسالة التفعيل",
+    "resendVerification": "إعادة إرسال التفعيل",
+    "forgotPassword": "نسيت كلمة المرور؟",
+    "passwordResetCodeSent": "إذا كان هناك حساب لهذا البريد، ستصلك رسالة تحتوي على رمز لإعادة تعيين كلمة المرور.",
+    "passwordResetRequestFailed": "تعذر بدء عملية إعادة تعيين كلمة المرور. حاول مرة أخرى.",
+    "passwordResetFailed": "فشلت عملية إعادة تعيين كلمة المرور. تحقق من الرمز وحاول مرة أخرى.",
+    "resetPassword": "إعادة تعيين كلمة المرور",
+    "newPassword": "كلمة مرور جديدة",
+    "sendResetCode": "إرسال رمز إعادة التعيين",
+    "verificationFailed": "فشل التحقق."
+  },
+  "home": {
+    "title": "منصة مزادات السيارات",
+    "subtitle": "تصفّح مزادات السيارات المباشرة والقادمة والمنتهية. سجّل الدخول للمزايدة وحفظ المفضلة والإبلاغ.",
+    "liveNow": "مباشر الآن",
+    "refreshing": "جاري التحديث...",
+    "liveAuctionsClimbing": "مزادات مباشرة الآن",
+    "realTimeBids": "عروض أسعار في الوقت الفعلي، عدادات تنازلية متزامنة",
+    "noLiveAuctions": "لا توجد مزادات مباشرة بعد. كن أول من يطلق واحدة.",
+    "upcoming": "قادم",
+    "scheduledDrops": "مزادات قادمة",
+    "notifyBookmark": "تابع المزادات القادمة وأضفها إلى قائمة المراقبة",
+    "noUpcomingAuctions": "لا توجد مزادات قادمة بعد — ترقبوا.",
+    "recentlyEnded": "انتهى مؤخراً",
+    "addToWatchlist": "إضافة إلى قائمة المراقبة",
+    "removeFromWatchlist": "إزالة من قائمة المراقبة",
+    "inWatchlist": "في قائمة المراقبة",
+    "pleaseLogInWatchlist": "يرجى تسجيل الدخول لإدارة قائمة المراقبة الخاصة بك.",
+    "couldNotUpdateWatchlist": "تعذر تحديث قائمة المراقبة",
+    "ended": "انتهى",
+    "left": "متبقي",
+    "bidderMomentum": "المزادات الأكثر نشاطاً",
+    "bids": "عروض",
+    "communitySignals": "آخر النشاطات",
+    "currentBid": "العرض الحالي",
+    "finalPrice": "السعر النهائي",
+    "liveAuctions": "المزادات المباشرة",
+    "leaderboard": {
+      "top3": "أعلى 3",
+      "bidsPlaced": "{{count}} عروض مقدّمة",
+      "currentPrice": "السعر الحالي",
+      "empty": "سيظهر الترتيب عندما تبدأ المزادات باستقبال عروض."
+    },
+    "activityEmpty": "سيظهر النشاط المباشر هنا عند وصول العروض.",
+    "noRecentResults": "لا توجد مزادات منتهية بعد.",
+    "howItWorks": {
+      "title": "كيف يعمل الموقع",
+      "link": "اقرأ الدليل الكامل",
+      "steps": {
+        "find": {
+          "title": "اعثر على سيارة",
+          "text": "تصفّح المزادات الجارية والمزادات التي ستبدأ قريباً. بيانات السيارة مأخوذة من سجل المركبات الحكومي."
+        },
+        "bid": {
+          "title": "زايِد بعربون مسترَد",
+          "text": "يُحجز العربون على بطاقتك ولا يُخصم، ويُحرَّر إذا لم تفز."
+        },
+        "complete": {
+          "title": "أتمّ البيع مع البائع مباشرة",
+          "text": "تدفع للبائع مباشرة عند نقل الملكية. الموقع لا يمسك ثمن السيارة أبداً."
+        }
+      }
+    }
+  },
+  "auctions": {
+    "liveAuctions": "المزادات المباشرة",
+    "upcomingAuctions": "المزادات القادمة",
+    "auctionResults": "نتائج المزاد",
+    "auctionControls": "عناصر تحكم المزاد",
+    "exploreAuctions": "استكشف المزادات",
+    "searchLots": "ابحث عن سيارة",
+    "allCategories": "جميع الفئات",
+    "minBid": "أقل عرض",
+    "maxBid": "أعلى عرض",
+    "createAuction": "إنشاء مزاد",
+    "auctionGrid": "شبكة المزادات",
+    "noAuctionsMatch": "لا توجد مزادات تطابق المرشحات الخاصة بك بعد.",
+    "loadMore": "عرض المزيد",
+    "joinLiveAuctions": "انضم إلى المزادات المباشرة",
+    "failedToLoad": "فشل تحميل المزادات",
+    "sortEndingSoon": "ينتهي قريباً",
+    "sortNewest": "الأحدث أولاً",
+    "sortPriceLowHigh": "السعر: من الأقل للأعلى",
+    "sortPriceHighLow": "السعر: من الأعلى للأقل"
+  },
+  "auctionDetail": {
+    "maxBidLabel": "مزايدة تلقائية حتى (اختياري)",
+    "maxBidHint": "نزايد عنك خطوة بخطوة فقط عندما يزايد شخص آخر. لا أحد يرى حدّك الأقصى.",
+    "maxBidPlaceholder": "حدّك الأقصى",
+    "yourMax": "حدّك الأقصى التلقائي: {{amount}}",
+    "maxSaved": "تم تحديد حدّك الأقصى التلقائي على {{amount}}.",
+    "outbidByAutoBid": "الحد الأقصى التلقائي لمزايد آخر أعلى. تم تجاوز عرضك.",
+    "youWereOutbid": "تم تجاوز عرضك. زايد من جديد لتستعيد الصدارة.",
+    "enterAmountOrMax": "أدخل عرضًا أو حدًّا أقصى.",
+    "youAreLeading": "أنت صاحب أعلى عرض. يمكنك تعديل حدّك الأقصى التلقائي.",
+    "updateMax": "تحديث الحد الأقصى",
+    "buyNow": "اشترِ الآن بـ {{amount}}",
+    "buyNowConfirm": "شراء هذه السيارة الآن بـ {{amount}}؟ ينتهي المزاد فورًا.",
+    "buying": "جاري الشراء...",
+    "failedToBuyNow": "تعذّر إتمام الشراء.",
+    "reserveNotMet": "لم يتم بلوغ السعر الاحتياطي بعد",
+    "reserveMet": "تم بلوغ السعر الاحتياطي",
+    "automaticBid": "تلقائي",
+    "lot": "السيارة",
+    "liveAuction": "مزاد مباشر",
+    "sold": "تم البيع",
+    "ended": "انتهى",
+    "suspended": "تم تعليق المزاد",
+    "suspendedMessage": "هذا المزاد معلق مؤقتاً من قبل المسؤول. المزايدة معطلة حتى يتم استئنافه.",
+    "highestBid": "أعلى مزايدة",
+    "leadingBidder": "المزايد المتصدر",
+    "anonymousBidder": "مزايد مجهول",
+    "timeRemaining": "الوقت المتبقي",
+    "totalBids": "إجمالي المزايدات",
+    "watchingNow": "يشاهدون الآن: {{count}}",
+    "extendedDueToLateBid": "تم تمديد المزاد بسبب مزايدة متأخرة",
+    "you": "أنت",
+    "endsIn": "ينتهي في",
+    "startsIn": "يبدأ في",
+    "adminOverride": "تجاوز المسؤول",
+    "loadingAuction": "جاري تحميل المزاد...",
+    "plate": "اللوحة",
+    "year": "السنة",
+    "mileage": "المسافة المقطوعة",
+    "roadworthy": "صالح للطريق",
+    "reportedDamage": "تم الإبلاغ عن ضرر",
+    "clear": "واضح",
+    "ownership": "الملكية",
+    "licenseValid": "الترخيص صالح",
+    "highBid": "أعلى عرض",
+    "currentBid": "العرض الحالي",
+    "openingBid": "العرض الافتتاحي",
+    "finalPrice": "السعر النهائي",
+    "startingBid": "العرض الابتدائي",
+    "bidsCount": "{{count}} عروض",
+    "bidsCount_one": "{{count}} عرض",
+    "bidsCount_other": "{{count}} عروض",
+    "placeBid": "تقديم عرض",
+    "enterAmount": "أدخل المبلغ",
+    "placingBid": "جاري تقديم العرض...",
+    "pleaseLogInBid": "يرجى تسجيل الدخول لتقديم عرض",
+    "cannotBidOwn": "لا يمكنك المزايدة على مزادك الخاص",
+    "cannotBidAsAdmin": "لا يمكن لحسابات الإدارة المزايدة على المزادات",
+    "biddingUnavailable": "تعذّر التحقق من بائع هذا المزاد، المزايدة معطّلة عليه",
+    "failedToPlaceBid": "فشل تقديم العرض",
+    "bidHistory": "العروض الأخيرة",
+    "noBidsYet": "لا توجد عروض بعد.",
+    "bidder": "مزايد",
+    "winner": "الفائز",
+    "chatWithSeller": "الدردشة مع البائع",
+    "chatWithWinner": "الدردشة مع الفائز",
+    "chatWithSellerWinner": "الدردشة مع البائع (الفائز فقط)",
+    "openChat": "فتح الدردشة",
+    "closeChat": "إخفاء الدردشة",
+    "messageWinner": "مراسلة الفائز",
+    "sendMessage": "إرسال رسالة",
+    "typeMessage": "اكتب رسالتك",
+    "sending": "جاري الإرسال...",
+    "reportIncorrectDetails": "الإبلاغ عن تفاصيل غير صحيحة",
+    "reportFraudScam": "الإبلاغ عن احتيال / احتيال",
+    "reportNoCompletion": "الإبلاغ عن عدم إتمام الصفقة",
+    "ownerActions": "إجراءات المالك",
+    "requestDataCorrection": "طلب تصحيح البيانات",
+    "requestCarRemoval": "طلب إزالة السيارة",
+    "cancelAuction": "إلغاء المزاد",
+    "within1Hour": "خلال ساعة واحدة",
+    "cancelAuctionDescription": "يمكنك إلغاء هذا المزاد خلال ساعة واحدة من النشر. سيتم الاحتفاظ بالعروض للتدقيق.",
+    "keepRunning": "الاستمرار",
+    "confirmCancel": "تأكيد الإلغاء",
+    "cancelAuctionConfirm": "هل أنت متأكد أنك تريد إلغاء هذا المزاد؟ لا يمكن التراجع عن هذا الإجراء.",
+    "cancelling": "جاري الإلغاء...",
+    "editCarDetails": "تعديل السيارة (الوصف والصور)",
+    "editCarTooltip": "يمكن تعديل الوصف والصور فقط",
+    "editCarDescription": "يمكن تعديل الوصف والصور فقط.",
+    "description": "الوصف",
+    "images": "الصور",
+    "imageUrls": "روابط الصور (واحد لكل سطر، حد أقصى 10)",
+    "updateCar": "تحديث السيارة",
+    "updating": "جاري التحديث...",
+    "saveChanges": "حفظ التغييرات",
+    "createTicket": "إنشاء تذكرة",
+    "ticketReason": "السبب",
+    "creatingTicket": "جاري إنشاء التذكرة...",
+    "requestAuctionRemoval": "طلب إزالة المزاد",
+    "requestAuctionRemovalDescription": "سيتم إرسال هذا الطلب إلى المسؤول للمراجعة.",
+    "requestSent": "تم إرسال الطلب",
+    "submitRequest": "إرسال الطلب",
+    "cancellationViaTicket": "الإلغاء متاح فقط عبر تذكرة الدعم",
+    "auctionSold": "تم بيع المزاد",
+    "auctionEnded": "انتهى المزاد",
+    "liveUpdates": "تحديثات مباشرة كل 5 ثوانٍ",
+    "liveUpdatesInstant": "تحديثات مباشرة",
+    "forceCancelAdmin": "إلغاء المزاد (مسؤول)",
+    "removeCarAdmin": "إزالة السيارة (مسؤول)",
+    "startingAt": "يبدأ من",
+    "bids": "عروض",
+    "start": "بداية",
+    "min": "الحد الأدنى",
+    "errors": {
+      "failedToLoad": "فشل تحميل المزاد",
+      "failedToCancel": "فشل إلغاء المزاد",
+      "failedToUpdateCar": "فشل تحديث السيارة",
+      "failedToSubmitRequest": "فشل إرسال الطلب",
+      "carNotFound": "لم يتم العثور على سيارة لهذا المزاد.",
+      "failedToRemoveCar": "فشلت إزالة السيارة",
+      "listingLocked": "توجد مزايدات على هذا الإعلان، لذلك لا يمكن تعديل تفاصيله."
+    },
+    "reportModal": {
+      "titleIncorrect": "الإبلاغ عن تفاصيل غير صحيحة",
+      "titleFraud": "الإبلاغ عن احتيال أو احتيال",
+      "titleNoCompletion": "الإبلاغ عن عدم إتمام الصفقة",
+      "description": "قدم التفاصيل حتى يتمكن فريقنا من مراجعة هذا المزاد.",
+      "describeIssue": "صف المشكلة...",
+      "submitReport": "إرسال التقرير",
+      "sent": "تم الإرسال",
+      "reasonRequired": "السبب مطلوب",
+      "failedToSubmit": "فشل إرسال التقرير"
+    },
+    "noDescription": "لم يقدّم البائع وصفاً لهذه السيارة.",
+    "notAvailable": "غير متوفر",
+    "color": "اللون",
+    "fuelType": "نوع الوقود",
+    "hand": "يد",
+    "vin": "VIN",
+    "commercialName": "الاسم التجاري",
+    "confirmLargeBid": "{{amount}} أعلى بكثير من السعر الحالي {{price}}. لا يمكن التراجع عن المزايدة. هل تريد وضعها؟",
+    "depositHeld": "عربونك المسترَد بقيمة {{amount}} محجوز لهذا المزاد.",
+    "depositNeeded": "المزايدة تحتاج عربوناً مسترَداً بقيمة {{amount}}. يُحجز على بطاقتك دون خصم، ويُحرَّر إذا لم تفز.",
+    "placeBidWithDeposit": "احجز عربون {{amount}} وزايد",
+    "featureListing": "ميّز هذا الإعلان ({{amount}})",
+    "featureConfirm": "تمييز هذا الإعلان مقابل {{amount}}؟ سيُخصم المبلغ الآن من بطاقتك المحفوظة.",
+    "featureFailed": "تعذّر تمييز الإعلان.",
+    "featuredNow": "هذا الإعلان مميّز: يظهر قبل غيره طوال مدة المزاد.",
+    "verifiedDealer": "تاجر موثّق: {{name}}",
+    "featureListingIncluded": "تمييز هذا الإعلان (مشمول في باقتك)",
+    "featureIncludedConfirm": "هل تريد تمييز هذا الإعلان؟ التمييز مشمول في باقة التاجر الخاصة بك ولن يُخصم أي مبلغ.",
+    "connection": {
+      "live": "مباشر: تصل التحديثات لحظة حدوثها",
+      "reconnecting": "جارٍ إعادة الاتصال: تُحدَّث الأسعار كل بضع ثوانٍ",
+      "polling": "تُحدَّث الأسعار كل بضع ثوانٍ"
+    },
+    "countdown": {
+      "lastMinute": "بقي أقل من دقيقة",
+      "timeExtended": "تم تمديد الوقت"
+    },
+    "announce": {
+      "newBid": "أعلى مزايدة الآن: {{amount}}"
+    },
+    "standing": {
+      "leading": "أنت في الصدارة",
+      "outbid": "لم تعد في الصدارة"
+    },
+    "deposit": {
+      "title": "قبل مزايدتك الأولى: عربون مسترَد",
+      "howItWorks": "كيف يعمل الموقع",
+      "steps": {
+        "blocked": "يُحجز مبلغ {{amount}} على بطاقتك دون خصمه.",
+        "released": "إذا لم تفز، يُحرَّر المبلغ تلقائياً عند انتهاء المزاد.",
+        "won": "إذا فزت، يغطّي العربون عمولتك ويُحرَّر الباقي."
+      },
+      "addCard": "أضف بطاقة",
+      "addCardHint": "تحتاج إلى بطاقة محفوظة في حسابك قبل أن تزايد. أضف بطاقة ثم عُد إلى هذه الصفحة لتقديم مزايدتك."
+    },
+    "seller": {
+      "title": "عن البائع",
+      "identityVerified": "الهوية موثّقة",
+      "registryVerified": "تم التحقق من بيانات السيارة في سجل المركبات",
+      "completedSales_zero": "لا توجد مبيعات مكتملة هنا بعد",
+      "completedSales_one": "عملية بيع مكتملة واحدة هنا",
+      "completedSales_two": "عمليتا بيع مكتملتان هنا",
+      "completedSales_few": "{{count}} عمليات بيع مكتملة هنا",
+      "completedSales_many": "{{count}} عملية بيع مكتملة هنا",
+      "completedSales_other": "المبيعات المكتملة هنا: {{count}}",
+      "memberSince": "عضو منذ {{date}}",
+      "directPayment": "الموقع لا يمسك ثمن السيارة أبداً: المشتري يدفع للبائع مباشرةً عند نقل الملكية."
+    },
+    "share": {
+      "button": "مشاركة",
+      "copied": "تم نسخ الرابط",
+      "failed": "تعذّرت مشاركة الرابط."
+    },
+    "confirm": {
+      "placeLargeBid": "نعم، ضع المزايدة",
+      "buyNow": "نعم، اشترِ الآن",
+      "feature": "نعم، ميّز الإعلان"
+    },
+    "gallery": {
+      "showPhoto": "عرض الصورة {{number}} من {{total}}"
+    }
+  },
+  "createAuction": {
+    "reservePrice": "السعر الاحتياطي (اختياري)",
+    "reservePriceHint": "يبقى سريًّا. إذا انتهت المزايدة دونه لا تُباع السيارة.",
+    "buyNowPrice": "سعر الشراء الفوري (اختياري)",
+    "buyNowPriceHint": "يستطيع المشتري إنهاء المزاد فورًا بدفع هذا السعر.",
+    "title": "إنشاء مزاد جديد",
+    "section1Title": "تعريف السيارة",
+    "section1Description": "أدخل رقم اللوحة وتحقق لتحميل بيانات السيارة من قاعدة البيانات الحكومية.",
+    "section2Title": "الصور والتفاصيل",
+    "section2Description": "أضف الصور وأكمل التفاصيل المتبقية.",
+    "platePlaceholder": "مثال 1234567",
+    "plateNumber": "رقم اللوحة",
+    "lookup": "بحث",
+    "looking": "جاري البحث...",
+    "category": "الفئة",
+    "select": "اختيار",
+    "brand": "العلامة التجارية",
+    "modelName": "الاسم التجاري",
+    "year": "السنة",
+    "mileage": "المسافة المقطوعة (كم)",
+    "color": "اللون",
+    "fuelType": "نوع الوقود",
+    "vin": "VIN",
+    "modelCode": "رمز الموديل",
+    "hand": "يد السيارة (عدد المالكين السابقين)",
+    "description": "الوصف",
+    "images": "الصور (حتى 10)",
+    "imagesCount": "{{count}}/10",
+    "pasteImageUrl": "الصق رابط الصورة",
+    "addUrl": "إضافة رابط",
+    "upload": "رفع",
+    "base64Preview": "معاينة",
+    "noImagesYet": "لا توجد صور بعد.",
+    "remove": "إزالة",
+    "startingBid": "العرض الابتدائي (مزاد)",
+    "startTime": "وقت البدء",
+    "startImmediately": "ابدأ فوراً (حوالي 5 دقائق بعد الإرسال)",
+    "startTimeInvalid": "يجب أن يكون وقت البدء على الأقل دقيقة واحدة في المستقبل.",
+    "duration": "المدة",
+    "days": "أيام",
+    "hours": "ساعات",
+    "minutes": "دقائق",
+    "totalDuration": "المدة الإجمالية: {{duration}}",
+    "durationInvalid": "يجب أن تكون المدة دقيقة واحدة على الأقل.",
+    "schedulePreview": "معاينة الجدول",
+    "starts": "يبدأ:",
+    "ends": "ينتهي:",
+    "ownership": "الملكية",
+    "licenseValidUntil": "الترخيص صالح حتى",
+    "submitting": "جاري الإرسال...",
+    "createAuctionButton": "إنشاء مزاد",
+    "pleaseLogInFirst": "يرجى تسجيل الدخول أولاً",
+    "addAtLeastOneImage": "أضف صورة واحدة على الأقل",
+    "durationMustBeAtLeast1Minute": "يجب أن تكون المدة دقيقة واحدة على الأقل",
+    "startTimeMustBeAtLeast1Minute": "يجب أن يكون وقت البدء على الأقل دقيقة واحدة في المستقبل",
+    "failedToCreateAuction": "فشل إنشاء المزاد",
+    "lookupFailed": "فشل البحث",
+    "pleaseEnterPlateNumber": "يرجى إدخال رقم اللوحة",
+    "failedToLoadCategories": "فشل تحميل الفئات",
+    "filledFromAPI": "مملوء من API",
+    "fromAPI": "من الـ API",
+    "notProvidedByAPI": "غير متوفر من الـ API",
+    "verifyingPlate": "جاري التحقق من اللوحة…",
+    "governmentVerified": "تم التحقق من الحكومة",
+    "plateNotFoundGovernment": "رقم اللوحة غير موجود في قاعدة البيانات الحكومية",
+    "plateFormatInvalid": "يجب أن يتكون رقم اللوحة من 5 إلى 8 أرقام (التنسيق الإسرائيلي)",
+    "verifyServiceUnavailable": "خدمة التحقق من رقم اللوحة غير متاحة حاليًا. حاول مرة أخرى لاحقًا.",
+    "verifyConnectionFailed": "تعذر الوصول إلى خدمة التحقق. تحقق من اتصالك وحاول مرة أخرى.",
+    "verifyTooManyAttempts": "محاولات تحقق كثيرة جدًا. انتظر دقيقة ثم حاول مرة أخرى.",
+    "pleaseVerifyPlateFirst": "تحقق من اللوحة أولاً",
+    "verify": "تحقق"
+  },
+  "account": {
+    "title": "الحساب",
+    "profile": "الملف الشخصي",
+    "name": "الاسم",
+    "email": "البريد الإلكتروني",
+    "phone": "الهاتف",
+    "updateProfile": "تحديث الملف الشخصي",
+    "updating": "جاري التحديث...",
+    "tickets": "التذاكر",
+    "noTickets": "لم تفتح أي تذاكر دعم بعد.",
+    "mySupportTickets": "تذاكر الدعم الخاصة بي",
+    "accountSettings": "إعدادات الحساب",
+    "changeEmail": "تغيير البريد الإلكتروني",
+    "changePassword": "تغيير كلمة المرور",
+    "phoneSms": "الهاتف و SMS",
+    "change": "تغيير",
+    "newEmail": "بريد إلكتروني جديد",
+    "currentPassword": "كلمة المرور الحالية",
+    "newPassword": "كلمة مرور جديدة",
+    "emailPlaceholder": "you@example.com",
+    "codePlaceholder": "رمز مكون من 6 أرقام",
+    "phoneNumberE164": "رقم الهاتف (E.164)",
+    "phonePlaceholder": "+972XXXXXXXXX",
+    "phoneNotSet": "غير محدد",
+    "verified": "محقق",
+    "pending": "قيد الانتظار",
+    "passwordIsSet": "تم تعيين كلمة المرور",
+    "sendVerificationCode": "إرسال رمز التحقق",
+    "confirming": "جاري التأكيد...",
+    "confirmEmailChange": "تأكيد تغيير البريد الإلكتروني",
+    "confirmPasswordChange": "تأكيد تغيير كلمة المرور",
+    "confirmPhone": "تأكيد الهاتف",
+    "preferredLanguage": "اللغة المفضلة",
+    "emailUpdated": "تم تحديث البريد الإلكتروني بنجاح.",
+    "passwordUpdated": "تم تحديث كلمة المرور بنجاح.",
+    "phoneVerified": "تم التحقق من الهاتف بنجاح.",
+    "verificationCodeSent": "تم إرسال رمز التحقق.",
+    "preferencesUpdated": "تم تحديث التفضيلات.",
+    "loginRequired": "سجل الدخول لعرض حسابك.",
+    "lastLogin": "آخر تسجيل دخول",
+    "emailAndPasswordRequired": "البريد الإلكتروني وكلمة المرور الحالية مطلوبان.",
+    "passwordsRequired": "كلمة المرور الحالية والجديدة مطلوبتان.",
+    "type": "النوع",
+    "status": "الحالة",
+    "created": "تم الإنشاء",
+    "relatedAuction": "المزاد المرتبط",
+    "lastUpdate": "آخر تحديث",
+    "view": "عرض",
+    "somethingWentWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "changePicture": "تغيير الصورة",
+    "profilePictureUpdated": "تم تحديث الصورة الشخصية بنجاح.",
+    "notifications": {
+      "title": "الإشعارات",
+      "email": "البريد الإلكتروني",
+      "emailHint": "نرسل إليك بريداً عندما يتجاوز أحدهم مزايدتك، وعندما تفوز أو تبيع، وعندما تصلك رسالة.",
+      "sms": "الرسائل النصية (SMS)",
+      "smsHint": "تُرسَل الرسائل النصية فقط عندما تفوز أو تُعرَض عليك سيارة.",
+      "alwaysSent": "رموز تسجيل الدخول والتحقق تُرسَل دائماً.",
+      "saved": "تم الحفظ.",
+      "failed": "تعذّر الحفظ. حاول مرة أخرى."
+    }
+  },
+  "tickets": {
+    "incorrectCarDetails": "تفاصيل سيارة غير صحيحة",
+    "fraudOrScam": "احتيال أو احتيال",
+    "requestAuctionStop": "طلب إيقاف المزاد",
+    "requestCarRemoval": "طلب إزالة السيارة",
+    "noCompletionOfDeal": "عدم إتمام الصفقة",
+    "other": "أخرى",
+    "open": "مفتوح",
+    "inReview": "قيد المراجعة",
+    "waitingForUser": "في انتظار المستخدم",
+    "resolved": "تم الحل",
+    "rejected": "مرفوض",
+    "unknown": "غير معروف",
+    "attachments": "المرفقات",
+    "openAttachment": "فتح المرفق {{index}}",
+    "attachmentAlt": "المرفق {{index}}",
+    "attachmentUnavailable": "غير متاح"
+  },
+  "contactSupport": {
+    "title": "تحتاج مساعدة؟",
+    "subtitle": "افتح تذكرة وسيستجيب فريقنا في أقرب وقت ممكن.",
+    "openTicket": "افتح تذكرة دعم",
+    "openTicketDescription": "صف المشكلة وسنعود إليك.",
+    "type": "النوع",
+    "reason": "تفاصيل المشكلة",
+    "carMakeModel": "علامة/موديل السيارة",
+    "carPlateOrVin": "اللوحة أو VIN (اختياري)",
+    "auctionRef": "رابط أو معرف المزاد (اختياري)",
+    "pleaseDescribeIssue": "يرجى وصف مشكلتك.",
+    "submitting": "جاري الإرسال...",
+    "submit": "إرسال التذكرة",
+    "ticketCreated": "تم إنشاء التذكرة. يمكنك تتبعها في حسابك.",
+    "somethingWentWrong": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "attachments": "مرفقات (لقطات شاشة أو صور)",
+    "uploadImages": "رفع الصور",
+    "attachmentsHint": "يمكنك إرفاق ما يصل إلى 5 صور. تُحفظ بشكل آمن وتظهر داخل التذكرة.",
+    "attachmentUploadFailed": "تعذّر رفع إحدى الصور. حاول مرة أخرى."
+  },
+  "watchlist": {
+    "title": "المزادات التي تتابعها",
+    "empty": "قائمة المراقبة الخاصة بك فارغة.",
+    "browseAuctions": "راجع السيارات التي تتابعها وعد إلى المزايدة فوراً."
+  },
+  "admin": {
+    "title": "المسؤول",
+    "control": "تحكم المسؤول",
+    "role": "الدور",
+    "loginRequired": "سجل الدخول لعرض بيانات المنصة.",
+    "description": {
+      "full": "تحكم كامل في المزادات والمستخدمين وصحة النظام. كل إجراء يتم تدقيقه."
+    },
+    "commandCenter": "مركز القيادة الإداري",
+    "marketplaceTitle": "السوق + المزادات + المستخدمين",
+    "commandCenterDesc": "إيقاف عام، إغلاق يدوي، إدارة الأدوار والإعدادات كلها في لوحة واحدة.",
+    "ticketsNav": "التذاكر",
+    "ticketsPanel": {
+      "description": "خيوط دعم المستخدمين وملاحظات التصعيد.",
+      "viewAuction": "عرض المزاد",
+      "table": {
+        "ticket": "التذكرة",
+        "user": "المستخدم",
+        "auction": "المزاد",
+        "lastReply": "آخر رد"
+      }
+    },
+    "noTickets": "لا توجد تذاكر بعد.",
+    "nav": {
+      "overview": "نظرة عامة",
+      "users": "المستخدمون",
+      "auctions": "المزادات",
+      "logs": "السجلات",
+      "settings": "الإعدادات",
+      "reports": "التقارير",
+      "risk": "المخاطر",
+      "deals": "الصفقات",
+      "money": "المالية",
+      "verification": "توثيق البائعين"
+    },
+    "stats": {
+      "totalUsers": "إجمالي المستخدمين",
+      "totalAuctions": "إجمالي المزادات",
+      "liveAuctions": "المزادات المباشرة",
+      "newUsersToday": "مستخدمون جدد اليوم"
+    },
+    "serverStatus": {
+      "title": "حالة الخادم",
+      "description": "صحة وحدات المحرك الخلفية."
+    },
+    "users": {
+      "description": "إدارة الأدوار والحظر أو حذف الحسابات.",
+      "role": "الدور",
+      "actions": "الإجراءات",
+      "ban": "حظر",
+      "unban": "إلغاء الحظر"
+    },
+    "auctions": {
+      "description": "تعديل، تعليق، أو حذف المزادات.",
+      "suspended": "معلق",
+      "resume": "استئناف",
+      "suspend": "تعليق",
+      "delete": "حذف المزاد",
+      "table": {
+        "car": "السيارة",
+        "price": "السعر",
+        "ends": "ينتهي",
+        "winner": "الفائز"
+      }
+    },
+    "logs": {
+      "audit": {
+        "title": "سجلات تدقيق المسؤول",
+        "description": "كل إجراء إداري عبر المنصة.",
+        "actor": "الفاعل",
+        "target": "الهدف",
+        "targetTypes": {
+          "user": "مستخدم",
+          "systemConfig": "إعدادات النظام",
+          "auction": "مزاد",
+          "car": "سيارة",
+          "ticket": "تذكرة",
+          "category": "فئة"
+        }
+      },
+      "api": {
+        "title": "سجلات API",
+        "description": "عمليات بحث السيارات وأخطاء التكامل.",
+        "code": "الكود"
+      }
+    },
+    "settings": {
+      "title": "إعدادات الخادم",
+      "description": "يمكن للمشرف تعديل الإعدادات الحية والأعلام العامة.",
+      "pauseAllAuctions": "إيقاف جميع المزادات",
+      "maintenanceMode": "وضع الصيانة",
+      "saveConfig": "حفظ الإعدادات"
+    },
+    "reports": {
+      "title": "التقارير والإشارات",
+      "description": "مؤشرات سريعة مستخرجة من السجلات والعدادات المباشرة.",
+      "pendingActions": "الإجراءات المعلقة",
+      "last200Events": "آخر 200 حدث إداري",
+      "apiErrors": "أخطاء API",
+      "recentLookups": "البحث والفحوصات الأخيرة",
+      "liveAuctions": "المزادات المباشرة",
+      "activeBidding": "جلسات المزايدة النشطة",
+      "pendingTitle": "الإجراءات المعلقة (آخر 200 حدث إداري)",
+      "pendingCleared": "الإجراءات المعلقة (تم مسحها محلياً)",
+      "errorsTitle": "أخطاء API (البحث والفحوصات الأخيرة)",
+      "errorsCleared": "أخطاء API (تم مسحها محلياً)",
+      "liveTitle": "المزادات المباشرة",
+      "liveCleared": "المزادات المباشرة (تم مسحها محلياً)",
+      "clearedRefresh": "تم المسح لهذا العرض. قم بالتحديث لإعادة التحميل.",
+      "noAdminActions": "لم يتم تسجيل أي إجراءات إدارية بعد.",
+      "noApiErrors": "لم يتم اكتشاف أخطاء API.",
+      "noLiveAuctions": "لا توجد مزادات مباشرة في الوقت الحالي.",
+      "noMessage": "لا توجد رسالة",
+      "car": "سيارة",
+      "endsAt": "ينتهي في",
+      "current": "الحالي",
+      "clearView": "مسح العرض"
+    },
+    "status": {
+      "healthy": "صحي",
+      "online": "متصل",
+      "running": "يعمل",
+      "draft": "مسودة",
+      "paused": "متوقف",
+      "cancelled": "ملغى",
+      "offline": "غير متصل",
+      "error": "خطأ",
+      "degraded": "متراجع",
+      "warning": "تحذير"
+    },
+    "actions": {
+      "pauseAllAuctions": "إيقاف جميع المزادات",
+      "resumeAuctions": "استئناف المزادات"
+    },
+    "flash": {
+      "userUpdated": "تم تحديث المستخدم",
+      "userDeleted": "تم حذف المستخدم",
+      "auctionSuspended": "تم تعليق المزاد",
+      "auctionResumed": "تم استئناف المزاد",
+      "auctionDeleted": "تم حذف المزاد",
+      "allAuctionsPaused": "تم إيقاف جميع المزادات",
+      "auctionsResumed": "تم استئناف المزادات",
+      "ticketUpdated": "تم تحديث التذكرة",
+      "configUpdated": "تم تحديث الإعدادات"
+    },
+    "errors": {
+      "failedToLoad": "فشل تحميل بيانات المسؤول",
+      "failedToUpdateUser": "فشل تحديث المستخدم",
+      "failedToDeleteUser": "فشل حذف المستخدم",
+      "failedToUpdateAuction": "فشل تحديث المزاد",
+      "failedToDeleteAuction": "فشل حذف المزاد",
+      "failedToPause": "فشل إيقاف المزادات",
+      "failedToResume": "فشل استئناف المزادات",
+      "failedToUpdateTicket": "فشل تحديث التذكرة",
+      "failedToUpdateConfig": "فشل تحديث الإعدادات",
+      "insufficientRole": "دور غير كافٍ"
+    },
+    "confirm": {
+      "deleteUser": "حذف هذا المستخدم؟",
+      "deleteAuction": "هل تريد حذف هذا المزاد نهائياً؟ سيتم حذف مزايداته أيضاً. لا يمكن التراجع عن هذا الإجراء."
+    },
+    "reasons": {
+      "manualSuspension": "تعليق يدوي"
+    },
+    "services": {
+      "database": "قاعدة البيانات",
+      "auctionEngine": "محرك المزادات",
+      "chat": "الدردشة",
+      "email": "البريد الإلكتروني (SendGrid)",
+      "sms": "الرسائل النصية (Twilio)",
+      "payments": "المدفوعات",
+      "media": "تخزين الملفات"
+    },
+    "risk": {
+      "title": "مراجعة المخاطر",
+      "description": "ما رصده محرك المخاطر. أكّد ما هو احتيال وتجاهل ما ليس كذلك.",
+      "empty": "لا يوجد شيء هنا.",
+      "failedToLoad": "تعذّر تحميل قائمة المخاطر.",
+      "failedToSave": "تعذّر حفظ القرار.",
+      "notePrompt": "أضف ملاحظة (اختياري)",
+      "confirm": "تأكيد الاحتيال",
+      "dismiss": "تجاهل",
+      "reopen": "إعادة فتح",
+      "seller": "البائع",
+      "score": "درجة الخطورة",
+      "byEngine": "تم التقييد تلقائياً من محرك المخاطر",
+      "memberSince": "عضو منذ",
+      "linkedAccounts": "حسابات أخرى على نفس الجهاز أو العنوان",
+      "noLinked": "لا يوجد.",
+      "signalsAbout": "إشارات تخص هذا الحساب",
+      "seenFrom": "شوهد من",
+      "noTraces": "لا شيء مسجّل بعد.",
+      "showing": "عرض {{shown}} من {{total}}",
+      "columns": {
+        "signal": "الإشارة",
+        "accounts": "الحسابات",
+        "auction": "المزاد",
+        "decision": "القرار"
+      },
+      "filter": {
+        "OPEN": "مفتوحة",
+        "CONFIRMED": "مؤكدة",
+        "DISMISSED": "متجاهَلة",
+        "ALL": "الكل"
+      },
+      "severity": {
+        "CRITICAL": "حرجة",
+        "HIGH": "عالية",
+        "MEDIUM": "متوسطة",
+        "LOW": "منخفضة"
+      },
+      "signalStatus": {
+        "OPEN": "مفتوحة",
+        "CONFIRMED": "مؤكدة",
+        "DISMISSED": "متجاهَلة"
+      },
+      "status": {
+        "ACTIVE": "نشط",
+        "LIMITED": "مقيّد",
+        "UNDER_REVIEW": "قيد المراجعة",
+        "SUSPENDED": "موقوف",
+        "BANNED": "محظور"
+      },
+      "shared": {
+        "device": "نفس الجهاز",
+        "ip": "نفس العنوان"
+      },
+      "types": {
+        "SELLER_BIDDER_LINK": "مزايد مرتبط بالبائع",
+        "LINKED_BIDDERS": "مزايدان على جهاز واحد",
+        "SHILL_BIDDING_RISK": "مزايد وهمي محتمل",
+        "SUSPICIOUS_BIDDING_PATTERN": "مزايدان يتبادلان المزايدات",
+        "MANY_ACCOUNTS_ONE_DEVICE": "عدة حسابات على جهاز واحد"
+      },
+      "explain": {
+        "SELLER_BIDDER_LINK": "مزايد في هذا المزاد والبائع يتشاركان: {{shared}}.",
+        "LINKED_BIDDERS": "مزايدان في هذا المزاد يستخدمان نفس الجهاز.",
+        "SHILL_BIDDING_RISK": "زايد على {{auctionsWithSeller}} من مزادات هذا البائع (من أصل {{auctionsTotal}} مزاداً) ولم يفز بأي منها.",
+        "SUSPICIOUS_BIDDING_PATTERN": "وضع هذان الاثنان {{pairBids}} من أصل {{bids}} مزايدة ({{percent}}%) وتبادلا الصدارة {{turns}} مرة.",
+        "MANY_ACCOUNTS_ONE_DEVICE": "استُخدمت {{accounts}} حسابات من جهاز واحد."
+      },
+      "activity": {
+        "bids": "{{bids}} مزايدة على {{auctions}} مزاداً",
+        "won": "مزادات فاز بها: {{count}}",
+        "listed": "مزادات عرضها: {{count}}"
+      },
+      "actions": {
+        "MARK_SAFE": "حساب سليم",
+        "LIMIT": "تقييد",
+        "UNDER_REVIEW": "حجز للمراجعة",
+        "SUSPEND": "إيقاف",
+        "BAN": "حظر"
+      },
+      "trace": {
+        "device": "جهاز",
+        "ip": "عنوان"
+      },
+      "strikes": "صفقات فشلت بسبب هذا الحساب: {{count}}"
+    },
+    "deals": {
+      "title": "الصفقات",
+      "description": "البيع بعد انتهاء المزاد. الصفقة المبلَّغ عنها تنتظر قرارك هنا.",
+      "failedToLoad": "تعذّر تحميل الصفقات.",
+      "failedToSave": "تعذّر حفظ القرار.",
+      "empty": "لا يوجد شيء هنا.",
+      "secondChance": "فرصة ثانية",
+      "reportedBy": "بلاغ من {{side}}:",
+      "notePlaceholder": "ملاحظة للسجل (اختياري)",
+      "filter": {
+        "disputed": "مبلَّغ عنها",
+        "open": "جارية",
+        "all": "الكل"
+      },
+      "outcome": {
+        "completed": "البيع تمّ",
+        "buyer_fault": "المشتري مخطئ",
+        "seller_fault": "البائع مخطئ",
+        "no_fault": "لا أحد مخطئ"
+      }
+    },
+    "money": {
+      "title": "الرسوم والعرابين",
+      "description": "هذه هي المبالغ التي يتقاضاها الموقع. يسري أي تغيير على الصفقات التي تكتمل بعده (تُحسب العمولات عند اكتمال الصفقة) وعلى العرابين التي تُحجز بعده.",
+      "schedule": "جدول الرسوم",
+      "failedToLoad": "تعذّر تحميل جدول الرسوم.",
+      "failedToSave": "تعذّر حفظ التغييرات.",
+      "save": "حفظ التغييرات",
+      "discard": "تجاهل التغييرات",
+      "saved": "تم الحفظ.",
+      "fixErrors": "صحّح الحقول المشار إليها لتتمكن من الحفظ.",
+      "summary": {
+        "title": "ما تم تحصيله حتى الآن",
+        "kind": "نوع الرسم",
+        "paid": "تم تحصيله",
+        "pending": "قيد التحصيل",
+        "failed": "لم يُحصَّل",
+        "count": "عدد الرسوم: {{n}}",
+        "total": "الإجمالي",
+        "empty": "لم تُفرض أي رسوم بعد.",
+        "waived": "رسوم مُعفاة: {{n}}، بقيمة {{amount}}",
+        "failedToLoad": "تعذّر تحميل ملخص التحصيل."
+      },
+      "kind": {
+        "buyer_commission": "عمولة المشتري",
+        "seller_commission": "عمولة البائع",
+        "buyer_cancellation": "رسوم إلغاء من المشتري (العربون المحتفَظ به)",
+        "seller_cancellation": "رسوم إلغاء من البائع",
+        "featured_listing": "إعلان مميّز",
+        "subscription": "خطة تاجر"
+      },
+      "enabled": {
+        "label": "تحصيل العرابين والرسوم",
+        "on": "مفعّل",
+        "off": "متوقف",
+        "provider": "مزوّد الدفع:",
+        "noProvider": "لم يتم إعداد مزوّد دفع.",
+        "sandbox": "هذا مزوّد تجريبي: لا يحصّل أموالاً حقيقية.",
+        "noProviderWarning": "لا يمكن تفعيل العرابين والرسوم قبل إعداد مزوّد دفع."
+      },
+      "tiers": {
+        "title": "عربون المزايدة",
+        "hint": "العربون المسترَد الذي يُحجز على بطاقة المزايد، حسب سعر السيارة.",
+        "upTo": "سعر السيارة حتى",
+        "deposit": "العربون",
+        "above": "أي سعر أعلى من ذلك",
+        "add": "إضافة شريحة"
+      },
+      "commission": {
+        "title": "العمولات",
+        "hint": "نسبة من سعر البيع، لا تقل عن الحد الأدنى ولا تزيد على الحد الأقصى.",
+        "buyer": "عمولة المشتري",
+        "seller": "عمولة البائع",
+        "rate": "النسبة",
+        "min": "الحد الأدنى",
+        "max": "الحد الأقصى"
+      },
+      "deadlines": {
+        "title": "المهل",
+        "dealDays": "عدد الأيام لإتمام البيع بعد انتهاء المزاد",
+        "secondChanceHours": "عدد الساعات المتاحة للمزايد التالي ليأخذ السيارة إذا انسحب الفائز",
+        "days": "أيام",
+        "hours": "ساعات"
+      },
+      "vat": {
+        "title": "ضريبة القيمة المضافة",
+        "label": "نسبة ضريبة القيمة المضافة",
+        "hint": "جميع الرسوم تشمل ضريبة القيمة المضافة."
+      },
+      "featured": {
+        "title": "الإعلانات المميّزة",
+        "label": "رسم تمييز الإعلان",
+        "hint": "القيمة 0 توقف الإعلانات المميّزة."
+      },
+      "plans": {
+        "title": "خطط التجار",
+        "hint": "خطط شهرية يستطيع التاجر الموثَّق الاشتراك فيها. من دون خطط تتوقف الاشتراكات.",
+        "empty": "لا توجد خطط للتجار.",
+        "untitled": "خطة جديدة",
+        "remove": "إزالة الخطة",
+        "name": "اسم الخطة",
+        "id": "معرّف الخطة",
+        "idHint": "أحرف إنجليزية صغيرة وأرقام وشرطات. الاشتراكات مرتبطة بهذا المعرّف، فلا تغيّره بعد اشتراك التجار.",
+        "monthlyFee": "الرسم لكل فترة",
+        "periodHint": "مدة الفترة 30 يوماً.",
+        "featuredPerMonth": "الإعلانات المميّزة المشمولة في كل فترة",
+        "sellerCommission": "عمولة البائع للمشتركين",
+        "add": "إضافة خطة"
+      },
+      "confirm": {
+        "on": "تفعيل هذا الخيار يعني أن المزايدين يحتاجون من الآن فصاعداً إلى بطاقة وعربون.",
+        "off": "إيقاف هذا الخيار يوقف العرابين والرسوم للمزايدات الجديدة؛ وما هو مستحق بالفعل يبقى مستحقاً.",
+        "yesOn": "تفعيل وحفظ",
+        "yesOff": "إيقاف وحفظ"
+      },
+      "errors": {
+        "required": "حقل مطلوب",
+        "wholeShekels": "أدخل مبلغاً بالشواكل الصحيحة من دون كسور",
+        "amountTooLarge": "الحد الأقصى للمبلغ 10,000,000 ₪",
+        "positiveAmount": "يجب أن يكون المبلغ أكبر من صفر",
+        "percentFormat": "أدخل نسبة مئوية بخانتين عشريتين على الأكثر، مثل 1.5",
+        "rateRange": "بين 0% و20%",
+        "vatRange": "بين 0% و50%",
+        "maxBelowMin": "لا يمكن أن يكون الحد الأقصى أقل من الحد الأدنى",
+        "duplicateTier": "توجد شريحة أخرى بالسعر نفسه",
+        "tooManyTiers": "12 شريحة على الأكثر، بما فيها الأخيرة",
+        "tooManyPlans": "6 خطط على الأكثر",
+        "daysRange": "عدد صحيح بين 1 و60",
+        "hoursRange": "عدد صحيح بين 1 و336",
+        "planIdFormat": "أحرف إنجليزية صغيرة وأرقام تفصل بينها شرطة واحدة، حتى 40 حرفاً",
+        "planIdDuplicate": "هذا المعرّف مستخدم في خطة أخرى",
+        "planNameLength": "60 حرفاً على الأكثر",
+        "featuredRange": "عدد صحيح بين 0 و100",
+        "noProvider": "لا يمكن تفعيل العرابين والرسوم قبل إعداد مزوّد دفع."
+      }
+    },
+    "verification": {
+      "title": "توثيق البائعين",
+      "description": "طلبات توثيق الهوية وحسابات التجار. راجع المستندات واتخذ القرار.",
+      "failedToLoad": "تعذّر تحميل طلبات التوثيق.",
+      "failedToSave": "تعذّر حفظ القرار.",
+      "empty": "لا يوجد شيء هنا.",
+      "filter": {
+        "pending": "قيد الانتظار",
+        "approved": "الموافَق عليها",
+        "rejected": "المرفوضة",
+        "all": "الكل"
+      },
+      "setting": {
+        "label": "يجب على البائعين الأفراد توثيق هويتهم قبل عرض سيارة",
+        "hint": "لا يشمل ذلك التجار: يجري التحقق منهم عند اعتمادهم تجاراً.",
+        "failedToSave": "تعذّر حفظ الإعداد.",
+        "uploadsOff": "رفع الملفات متوقف، ولن يتمكن أحد من إرسال مستند. فعّل رفع الملفات أولاً."
+      },
+      "account": "الحساب",
+      "entered": "البيانات المُدخلة",
+      "role": {
+        "user": "مستخدم",
+        "dealer": "تاجر",
+        "admin": "مدير"
+      },
+      "memberSince": "فُتح الحساب في {{date}} ({{ago}})",
+      "memberToday": "فُتح الحساب اليوم",
+      "details": {
+        "fullName": "الاسم الكامل",
+        "businessName": "اسم المصلحة التجارية",
+        "businessNumber": "رقم المصلحة التجارية",
+        "licenceNumber": "رقم رخصة التجارة"
+      },
+      "documents": {
+        "title": "المستندات",
+        "open": "فتح المستند {{number}}",
+        "pdf": "PDF",
+        "deleted": "حُذفت المستندات بعد 30 يوماً من صدور القرار.",
+        "none": "لم تُرفق أي مستندات.",
+        "linksExpire": "الروابط صالحة لمدة 15 دقيقة. حدّث القائمة إذا لم يُفتح أحد المستندات."
+      },
+      "sent": "أُرسل في {{date}}",
+      "decided": "صدر القرار في {{date}}",
+      "note": "ملاحظة",
+      "notePlaceholder": "ملاحظة للبائع (مطلوبة عند الرفض)",
+      "noteHint": "يرى البائع هذه الملاحظة عند رفض الطلب.",
+      "approve": "موافقة",
+      "reject": "رفض",
+      "errors": {
+        "ALREADY_DECIDED": "سبق اتخاذ قرار في هذا الطلب."
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} سوق المزادات · منصة مزادات فقط.",
+    "linksLabel": "روابط الموقع",
+    "howItWorks": "كيف يعمل الموقع",
+    "auctions": "المزادات",
+    "contactSupport": "تواصل مع الدعم",
+    "terms": "شروط الاستخدام",
+    "privacy": "سياسة الخصوصية",
+    "accessibility": "بيان إتاحة الوصول"
+  },
+  "auctionCard": {
+    "lot": "السيارة",
+    "noImage": "لا توجد صورة متاحة",
+    "unverifiedPlate": "لوحة غير محققة",
+    "plate": "اللوحة {{plate}}",
+    "mileageNA": "المسافة المقطوعة غير متاحة",
+    "mileage": "{{mileage}} كم",
+    "highBid": "أعلى عرض",
+    "unknownCar": "سيارة غير معروفة",
+    "featured": "مميّز",
+    "verifiedDealer": "تاجر موثّق"
+  },
+  "language": {
+    "switch": "تبديل اللغة",
+    "english": "English",
+    "arabic": "العربية",
+    "hebrew": "עברית",
+    "current": "اللغة الحالية: {{lang}}"
+  },
+  "validation": {
+    "required": "هذا الحقل مطلوب",
+    "emailInvalid": "عنوان بريد إلكتروني غير صالح",
+    "phoneInvalid": "رقم هاتف غير صالح",
+    "minLength": "يجب أن يكون {{min}} أحرف على الأقل",
+    "maxLength": "يجب أن يكون {{max}} أحرف على الأكثر",
+    "passwordsDoNotMatch": "كلمات المرور غير متطابقة",
+    "mediaRequired": "يرجى التأكد من رفع جميع الصور بشكل صحيح. حاول رفعها مرة أخرى.",
+    "mediaKeyRequired": "فشل رفع الصور. يرجى محاولة رفع الصور مرة أخرى.",
+    "mediaUploadFailed": "فشل رفع الصور. يرجى محاولة رفعها مرة أخرى باستخدام زر الرفع.",
+    "error": "حدث خطأ في التحقق من البيانات",
+    "identityRequired": "يجب توثيق هويتك قبل عرض سيارة. يمكنك ذلك من صفحة التوثيق في قائمة الحساب."
+  },
+  "messages": {
+    "failedToLoad": "فشل تحميل الرسائل",
+    "failedToSend": "فشل إرسال الرسالة",
+    "failedToLoadConversations": "فشل تحميل المحادثات",
+    "noMessages": "لا توجد رسائل بعد. ابدأ المحادثة.",
+    "typeMessage": "اكتب رسالتك",
+    "send": "إرسال",
+    "sending": "جاري الإرسال...",
+    "chatWithSeller": "الدردشة مع البائع",
+    "chatWithWinner": "الدردشة مع الفائز",
+    "pleaseLogIn": "يرجى تسجيل الدخول للدردشة مع البائع.",
+    "selectConversation": "اختر محادثة للرد على المشتري.",
+    "conversations": "المحادثات",
+    "noBuyersYet": "لم يرسل لك أي مشترين رسائل بعد.",
+    "selectBuyerConversation": "اختر محادثة مشتري لعرض الرسائل.",
+    "winnerContact": "جهة اتصال الفائز",
+    "sellerContact": "جهة اتصال البائع",
+    "noContactDetails": "لا توجد تفاصيل اتصال بعد.",
+    "loadingContact": "جاري تحميل جهة الاتصال…",
+    "participant": "مشارك",
+    "phoneUnavailable": "الهاتف غير متاح",
+    "pleaseLogInToChat": "يرجى تسجيل الدخول لبدء الدردشة.",
+    "you": "أنت",
+    "seller": "البائع",
+    "selectConversationToReply": "اختر محادثة للرد",
+    "messageCount": "{{count}} رسالة",
+    "messageCount_one": "{{count}} رسالة",
+    "messageCount_other": "{{count}} رسائل",
+    "autoRefresh": "تحديث الرسائل تلقائياً كل بضع ثوانٍ.",
+    "closed": "لم تكتمل هذه الصفقة. المحادثة مغلقة."
+  },
+  "heroSlider": {
+    "auctionFeature": "ميزة المزاد",
+    "auctionResult": "نتيجة المزاد",
+    "bidders": "المزايدات",
+    "checkBackSoon": "تحقق مرة أخرى قريباً أو ابدأ مزاداً جديداً.",
+    "currentBid": "العرض الحالي",
+    "liveAuctionFeature": "ميزة المزاد المباشر",
+    "noAuctions": "لا توجد مزادات منشورة مع صور بعد.",
+    "startingBid": "سعر البداية",
+    "startsOn": "يبدأ في {{date}}",
+    "upcomingAuction": "مزاد قادم",
+    "viewAuction": "عرض المزاد"
+  },
+  "activity": {
+    "title": "نشاطي",
+    "subtitle": "مزايداتك، والسيارات التي ربحتها، والسيارات التي تبيعها.",
+    "tabBids": "مزايداتي",
+    "tabPurchases": "ربحتها",
+    "tabSales": "مبيعاتي",
+    "emptyBids": "لم تقدّم أي مزايدة بعد.",
+    "emptyPurchases": "لم تربح أي مزاد بعد.",
+    "emptySales": "لم تعرض أي سيارة بعد.",
+    "myHighest": "أعلى مزايدة لي",
+    "myBidsCount": "عدد المزايدات: {{count}}",
+    "standing": {
+      "leading": "في الصدارة",
+      "outbid": "تم تجاوزك",
+      "won": "ربحت",
+      "lost": "خسرت",
+      "closed": "مغلق"
+    }
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "empty": "لا توجد إشعارات بعد.",
+    "viewAll": "عرض نشاطي",
+    "outbid": "زايد أحدهم فوقك على {{title}}: {{amount}}",
+    "won": "ربحت {{title}} بسعر {{amount}}",
+    "sold": "تم بيع {{title}} بسعر {{amount}}",
+    "endedNoBids": "انتهى مزاد {{title}} بدون مزايدات",
+    "dealOffer": "الفائز انسحب. يمكنك شراء {{title}} بمبلغ {{amount}}",
+    "dealConfirmNeeded": "الطرف الآخر أكّد إتمام بيع {{title}}. يرجى التأكيد من جهتك",
+    "dealDisputed": "صفقة {{title}} قيد المراجعة",
+    "dealCompleted": "اكتملت صفقة {{title}}",
+    "dealCancelled": "أُلغيت صفقة {{title}}",
+    "message": "رسالة جديدة بخصوص {{title}}"
+  },
+  "money": {
+    "title": "المدفوعات",
+    "subtitle": "بطاقاتك وما عليك أو ما دفعته للموقع. ثمن السيارة يُدفع للبائع مباشرة، وليس هنا أبداً.",
+    "goToBilling": "إلى صفحة المدفوعات",
+    "settleInBilling": "يمكنك تسوية ذلك من صفحة المدفوعات.",
+    "unpaidBanner": "تعذّر تحصيل رسم من بطاقتك. لا يمكنك المزايدة أو عرض سيارة حتى تدفعه.",
+    "cards": "بطاقات الدفع",
+    "noCards": "لا توجد بطاقة محفوظة بعد.",
+    "defaultCard": "المستخدَمة",
+    "makeDefault": "استخدم هذه البطاقة",
+    "noProvider": "الدفع بالبطاقة غير متاح بعد.",
+    "testMode": "وضع تجريبي",
+    "testModeHint": "لا تتحرك أموال حقيقية والبطاقات الحقيقية مرفوضة. اختر إحدى البطاقات التجريبية أدناه.",
+    "cardNumber": "رقم البطاقة",
+    "expMonth": "الشهر",
+    "expYear": "السنة",
+    "addCard": "أضف البطاقة",
+    "cardFailed": "تعذّرت إضافة البطاقة.",
+    "failedToLoad": "تعذّر تحميل مدفوعاتك.",
+    "fees": "الرسوم",
+    "noFees": "لا توجد رسوم حتى الآن.",
+    "feeFailedHint": "بطاقتك رفضت هذا الرسم. غيّر البطاقة إن لزم ثم ادفع.",
+    "payNow": "ادفع الآن",
+    "receipts": "الإيصالات",
+    "noReceipts": "لا توجد إيصالات بعد.",
+    "receiptNumber": "إيصال رقم {{number}}",
+    "includesVat": "يشمل ضريبة القيمة المضافة {{vat}}",
+    "receiptsNote": "هذه إيصالات دفع. الفواتير الضريبية تصدر بشكل منفصل.",
+    "testCard": {
+      "4242424242424242": "مقبولة دائماً",
+      "5555555555554444": "مقبولة دائماً",
+      "4000000000000002": "ترفض كل شيء",
+      "4000000000009995": "تقبل العربون وترفض الخصم"
+    },
+    "terms": {
+      "title": "كيف تُحسب الرسوم",
+      "off": "لا يُطلب عربون ولا تُخصم رسوم حالياً.",
+      "intro": "الموقع لا يمسك ثمن السيارة أبداً. يحجز عربوناً مسترَداً على بطاقة المزايد، ويخصم عمولة عند إتمام البيع.",
+      "deposit": "عربون المزايدة، حسب سعر السيارة عند انضمامك",
+      "tierUpTo": "حتى {{price}}: {{deposit}}",
+      "tierAbove": "أعلى من ذلك: {{deposit}}",
+      "buyerCommission": "عمولة المشتري: {{rate}} من السعر، بحد أدنى {{min}} وحد أقصى {{max}}، وتُؤخذ من العربون أولاً.",
+      "sellerCommission": "عمولة البائع: {{rate}} من السعر، بحد أدنى {{min}} وحد أقصى {{max}}.",
+      "cancellation": "المشتري الذي ينسحب يخسر عربونه. البائع الذي ينسحب يُخصم منه مبلغ عربون تلك السيارة. وكلاهما يحصل على مخالفة.",
+      "deadline": "يجب إتمام البيع خلال {{days}} أيام من انتهاء المزاد."
+    },
+    "feeKind": {
+      "buyer_commission": "عمولة المشتري",
+      "seller_commission": "عمولة البائع",
+      "buyer_cancellation": "رسوم إلغاء (العربون المحتفَظ به)",
+      "seller_cancellation": "رسوم إلغاء",
+      "featured_listing": "إعلان مميّز",
+      "subscription": "باقة التجّار"
+    },
+    "feeStatus": {
+      "pending": "قيد التحصيل",
+      "paid": "مدفوع",
+      "failed": "غير مدفوع",
+      "waived": "مُعفى"
+    },
+    "errors": {
+      "DEPOSIT_REQUIRED": "يلزم عربون مسترَد قبل المزايدة.",
+      "PAYMENT_METHOD_REQUIRED": "أضف بطاقة دفع أولاً.",
+      "OUTSTANDING_FEES": "عليك رسم غير مدفوع. ادفعه أولاً.",
+      "CARD_DECLINED": "البطاقة رُفضت.",
+      "INSUFFICIENT_FUNDS": "رصيد البطاقة غير كافٍ.",
+      "INVALID_CARD": "لا يمكن استخدام هذه البطاقة. تحقق من الرقم وتاريخ الانتهاء.",
+      "INVALID_SETUP_TOKEN": "تعذّر تأكيد البطاقة. يرجى إدخالها من جديد.",
+      "PAYMENTS_UNAVAILABLE": "الدفع غير متاح مؤقتاً. حاول بعد قليل.",
+      "CARD_IN_USE": "هذه البطاقة تضمن عربوناً أو إعلاناً أو صفقة جارية. أضف بطاقة أخرى أولاً أو انتظر حتى تنتهي.",
+      "TOO_MANY_CARDS": "وصلت إلى الحد الأقصى من البطاقات. احذف واحدة أولاً.",
+      "DEPOSIT_IN_PROGRESS": "عربونك قيد المعالجة. حاول بعد لحظة.",
+      "OFFER_CLOSED": "هذا العرض لم يعد متاحاً.",
+      "DEAL_NOT_OPEN": "هذه الصفقة لم تعد بانتظار الطرفين.",
+      "ALREADY_CONFIRMED": "سبق أن أكّدت إتمام هذا البيع.",
+      "ALREADY_FEATURED": "هذا الإعلان مميّز بالفعل.",
+      "FEATURE_NOT_AVAILABLE": "الإعلانات المميّزة غير متاحة حالياً.",
+      "DEALERS_ONLY": "الباقات مخصّصة للتجّار المعتمدين. أرسل رخصة التجارة أولاً.",
+      "ALREADY_SUBSCRIBED": "لديك باقة بالفعل.",
+      "PLAN_NOT_AVAILABLE": "هذه الباقة غير متاحة حالياً.",
+      "NO_SUBSCRIPTION": "ليس لديك باقة."
+    },
+    "plan": {
+      "title": "باقة التجّار",
+      "intro": "رسم ثابت كل 30 يوماً مقابل عمولة بائع أقل وعدد من الإعلانات المميّزة دون رسم إضافي.",
+      "price": "{{amount}} كل 30 يوماً، شاملة ضريبة القيمة المضافة",
+      "period": "كل 30 يوماً، شاملة ضريبة القيمة المضافة",
+      "renewsOn": "تتجدّد في {{date}}",
+      "endsOn": "تنتهي في {{date}} ولن تتجدّد",
+      "featuredLeft": "الإعلانات المميّزة المتبقية في هذه الفترة: {{count}}",
+      "featuredIncluded": "الإعلانات المميّزة المشمولة في كل فترة: {{count}}",
+      "stop": "إيقاف التجديد",
+      "resume": "متابعة التجديد",
+      "stopTitle": "هل تريد إيقاف التجديد؟",
+      "stopBody": "تبقى الباقة سارية حتى {{date}} ولن يُخصم منك شيء بعد ذلك. يمكنك إعادة تفعيل التجديد حتى ذلك التاريخ.",
+      "stopYes": "نعم، أوقف التجديد",
+      "stopNo": "متابعة التجديد",
+      "take": "اشترك في هذه الباقة",
+      "confirmTitle": "الاشتراك في باقة {{name}}؟",
+      "confirmBody": "سيُخصم مبلغ {{amount}} الآن من البطاقة المستخدَمة، ثم كل 30 يوماً إلى أن توقف التجديد.",
+      "confirmYes": "نعم، اشترك",
+      "started": "بدأت باقتك.",
+      "startedPending": "تم إنشاء الباقة. تصبح سارية عند تحصيل الرسم من بطاقتك.",
+      "startedUnpaid": "تم إنشاء الباقة، لكن بطاقتك رفضت الرسم.",
+      "stopped": "تم إيقاف التجديد. تبقى الباقة سارية حتى {{date}}.",
+      "resumed": "ستتجدّد الباقة في {{date}}.",
+      "unpaid": "رسم هذه الفترة غير مدفوع، ولذلك لا تمنحك الباقة شيئاً بعد. ادفعه من قائمة الرسوم.",
+      "collecting": "رسم هذه الفترة قيد التحصيل. تصبح الباقة سارية عند دفعه.",
+      "withdrawn": "هذه الباقة لم تعد معروضة. لا تمنحك شيئاً ولن تتجدّد.",
+      "toFees": "إلى قائمة الرسوم",
+      "dealersOnly": "الباقات مخصّصة للتجّار المعتمدين.",
+      "getVerified": "اطلب اعتمادك تاجراً",
+      "failed": "لم ينجح ذلك. حاول مرة أخرى."
+    }
+  },
+  "deals": {
+    "title": "صفقاتي",
+    "subtitle": "عمليات البيع التي أنت طرف فيها بعد المزاد، مشترياً أو بائعاً.",
+    "empty": "لا توجد صفقات بعد. تُفتح الصفقة عندما ينتهي مزاد بفائز.",
+    "failedToLoad": "تعذّر تحميل الصفقة.",
+    "actionFailed": "لم ينجح ذلك. حاول مرة أخرى.",
+    "room": "غرفة الصفقة",
+    "openRoom": "افتح غرفة الصفقة",
+    "viewOffer": "شاهد العرض المقدَّم لك",
+    "allDeals": "كل صفقاتي",
+    "backToAuction": "العودة إلى المزاد",
+    "price": "سعر البيع",
+    "youAreBuyer": "أنت المشتري",
+    "youAreSeller": "أنت البائع",
+    "until": "حتى {{until}}",
+    "confirmed": "أكّد",
+    "waiting": "بالانتظار",
+    "theSeller": "البائع",
+    "theBuyer": "المشتري",
+    "buyerSide": "المشتري",
+    "sellerSide": "البائع",
+    "moneyTitle": "العربون والرسوم",
+    "deposit": "العربون",
+    "depositStatus": {
+      "pending": "قيد المعالجة",
+      "held": "محجوز على بطاقتك",
+      "captured": "استُخدم للرسوم وحُرِّر الباقي",
+      "released": "تم تحريره",
+      "failed": "لم يُحجز"
+    },
+    "state": {
+      "offered": "عرض",
+      "pending": "جارية",
+      "disputed": "قيد المراجعة",
+      "completed": "مكتملة",
+      "cancelled": "ملغاة",
+      "declined": "لم تُقبل"
+    },
+    "outcome": {
+      "confirmed": "أكّد الطرفان. اكتمل البيع.",
+      "confirmed_by_deadline": "اكتملت: أكّد أحد الطرفين ولم يعترض الآخر في الوقت المحدد.",
+      "admin_completed": "فريق الموقع قرّر أن البيع قد تمّ.",
+      "buyer_cancelled": "المشتري ألغى البيع.",
+      "seller_cancelled": "البائع ألغى البيع.",
+      "buyer_fault": "أُلغيت: فريق الموقع حمّل المشتري المسؤولية.",
+      "seller_fault": "أُلغيت: فريق الموقع حمّل البائع المسؤولية.",
+      "no_fault": "ألغاها فريق الموقع. لم يُخصم شيء من أحد.",
+      "expired": "لم يؤكّد أي طرف في الوقت المحدد. سقطت الصفقة ولم يُخصم شيء من أحد.",
+      "offer_declined": "رُفض العرض.",
+      "offer_expired": "لم يُرَدّ على العرض في الوقت المحدد."
+    },
+    "offer": {
+      "title": "السيارة قد تكون لك",
+      "body": "الفائز بهذا المزاد انسحب. بصفتك المزايد التالي يمكنك شراء السيارة بمزايدتك أنت: {{amount}}. العرض متاح حتى {{until}}.",
+      "deposit": "القبول يحجز عربوناً مسترَداً بقيمة {{amount}} على بطاقتك.",
+      "accept": "أقبل وأشتري",
+      "decline": "لا، شكراً"
+    },
+    "pending": {
+      "title": "أتمّ البيع",
+      "bodyBuyer": "تواصل مع البائع، عاين السيارة، وادفع للبائع مباشرة عند نقل الملكية. لا تدفع أبداً عبر من يدّعي أنه الموقع.",
+      "bodySeller": "تواصل مع المشتري ورتّب التسليم. المشتري يدفع لك مباشرة عند نقل الملكية.",
+      "deadline": "يجب الإتمام قبل {{until}}.",
+      "youConfirmed": "لقد أكّدت. بانتظار الطرف الآخر."
+    },
+    "disputed": {
+      "title": "قيد المراجعة لدى فريق الموقع",
+      "byYou": "لقد بلّغت عن مشكلة. سنراجعها ونتخذ القرار.",
+      "byOther": "الطرف الآخر بلّغ عن مشكلة. سنراجعها وقد نتواصل معك."
+    },
+    "actions": {
+      "confirm": "السيارة انتقلت: أكّد إتمام البيع",
+      "confirmHint": "عند تأكيد الطرفين تُخصم عمولتك البالغة {{amount}}.",
+      "confirmHintFree": "يكتمل البيع عندما يؤكّد الطرفان.",
+      "report": "بلّغ عن مشكلة",
+      "cancel": "انسحب من البيع"
+    },
+    "cancel": {
+      "title": "الانسحاب من هذا البيع؟",
+      "costBuyer": "الانسحاب يكلّفك عربونك البالغ {{amount}} ومخالفة على حسابك. مخالفتان توقفان الحساب للمراجعة.",
+      "costSeller": "الانسحاب يكلّفك رسماً بقيمة {{amount}} من بطاقتك ومخالفة على حسابك. مخالفتان توقفان الحساب للمراجعة.",
+      "costFree": "الانسحاب يسجّل مخالفة على حسابك. مخالفتان توقفان الحساب للمراجعة.",
+      "yes": "نعم، أنسحب",
+      "no": "أُبقي على البيع"
+    },
+    "report": {
+      "title": "ماذا حدث؟",
+      "hint": "استخدم هذا عندما لا يلتزم الطرف الآخر بالبيع. فريق الموقع يقرّر؛ الطرف الآخر يرى أنك بلّغت، لا ما كتبته.",
+      "placeholder": "صف ما حدث (10 أحرف على الأقل)",
+      "send": "أرسل البلاغ"
+    },
+    "documents": {
+      "title": "المستندات",
+      "intro": "بعد نقل الملكية يمكنك إرفاق إثبات نقل الملكية هنا. يرى الطرفان وفريق الموقع ما يُرفَق.",
+      "empty": "لا توجد مستندات بعد.",
+      "pdf": "PDF",
+      "open": "فتح",
+      "added": "أُضيف المستند.",
+      "removed": "أُزيل المستند.",
+      "addFailed": "تعذّرت إضافة المستند. حاول مرة أخرى.",
+      "removeFailed": "تعذّرت إزالة المستند. حاول مرة أخرى.",
+      "removeConfirm": "هل تريد إزالة هذا المستند؟ لن يراه الطرف الآخر بعد ذلك.",
+      "removeYes": "نعم، أزِله",
+      "removeNo": "أبقِه",
+      "kind": {
+        "transfer_proof": "إثبات نقل الملكية",
+        "other": "مستند آخر"
+      },
+      "by": {
+        "you": "أضفتَه أنت",
+        "buyer": "أضافه المشتري",
+        "seller": "أضافه البائع"
+      },
+      "add": {
+        "title": "إضافة مستند",
+        "kind": "نوع المستند",
+        "file": "الملف",
+        "hint": "صورة (JPEG أو PNG أو WebP) أو ملف PDF، بحجم لا يتجاوز 8 ميغابايت.",
+        "submit": "رفع",
+        "uploading": "جاري الرفع..."
+      },
+      "errors": {
+        "UNSUPPORTED_FILE_TYPE": "هذا النوع من الملفات غير مقبول. اختر صورة JPEG أو PNG أو WebP، أو ملف PDF.",
+        "FILE_TOO_LARGE": "الملف كبير جداً. الحد الأقصى 8 ميغابايت.",
+        "TOO_MANY_UPLOADS": "عمليات رفع كثيرة في وقت قصير. انتظر قليلاً ثم حاول مرة أخرى.",
+        "MEDIA_UNAVAILABLE": "رفع الملفات غير متاح حالياً. حاول بعد قليل.",
+        "INVALID_UPLOAD": "تعذّر استخدام الملف المرفوع. اختر الملف من جديد.",
+        "TOO_MANY_DOCUMENTS": "بلغت هذه الصفقة الحد الأقصى من المستندات (10). أزِل واحداً أولاً."
+      }
+    },
+    "chat": {
+      "withSeller": "المحادثة مع البائع",
+      "withBuyer": "المحادثة مع المشتري"
+    }
+  },
+  "verification": {
+    "title": "توثيق البائع",
+    "subtitle": "عرّف بنفسك ليثق المشترون بالسيارات التي تعرضها للبيع.",
+    "failedToLoad": "تعذّر تحميل حالة التوثيق.",
+    "privacy": "لا يطّلع على المستندات سوى مديري الموقع، وتُحذف بعد 30 يوماً من صدور القرار.",
+    "requiredToList": "يجب أن توثّق هويتك قبل أن تتمكن من عرض سيارة للبيع.",
+    "unavailable": "التوثيق غير متاح حالياً. حاول مرة أخرى لاحقاً.",
+    "submitted": "تم إرسال طلبك. سنُعلمك بعد أن يراجعه أحد المديرين.",
+    "summary": {
+      "identity": "الهوية",
+      "identityVerified": "موثّقة",
+      "identityNotVerified": "غير موثّقة",
+      "dealer": "حساب تاجر",
+      "dealerVerified": "تاجر معتمد",
+      "dealerNamed": "تاجر معتمد · {{name}}",
+      "dealerNone": "ليس حساب تاجر",
+      "underReview": "قيد المراجعة"
+    },
+    "identity": {
+      "title": "توثيق هويتي",
+      "intro": "للبائعين الأفراد. أرفق صورة لبطاقة الهوية (תעודת זהות) أو لرخصة القيادة."
+    },
+    "dealer": {
+      "title": "أنا تاجر سيارات",
+      "intro": "لمعارض ومحالّ تجارة السيارات. أرفق رخصة تجارة المركبات (רישיון סחר) وشهادة تسجيل المصلحة التجارية.",
+      "alsoIdentity": "اعتمادك تاجراً يوثّق هويتك أيضاً."
+    },
+    "fields": {
+      "fullName": "الاسم الكامل (كما يظهر في المستند)",
+      "businessName": "اسم المصلحة التجارية",
+      "businessNumber": "رقم المصلحة التجارية",
+      "businessNumberHint": "من 4 إلى 20 خانة: أحرف إنجليزية أو أرقام أو (-) أو (/).",
+      "licenceNumber": "رقم رخصة التجارة",
+      "licenceNumberHint": "من 4 إلى 30 خانة: أحرف إنجليزية أو أرقام أو (-) أو (/)."
+    },
+    "documents": {
+      "label": "المستندات",
+      "hint": "حتى 4 ملفات: JPEG أو PNG أو WebP أو PDF، بحجم لا يتجاوز 8 ميغابايت للملف الواحد.",
+      "choose": "اختر الملفات",
+      "addMore": "أضف ملفاً آخر",
+      "remove": "إزالة {{name}}",
+      "size": "{{size}} ميغابايت"
+    },
+    "submit": {
+      "send": "إرسال للمراجعة",
+      "uploading": "جارٍ رفع المستند {{current}} من {{total}}…",
+      "sending": "جارٍ إرسال الطلب…"
+    },
+    "validation": {
+      "fullName": "أدخل اسمك الكامل.",
+      "businessName": "أدخل اسم المصلحة التجارية (حرفان على الأقل).",
+      "businessNumber": "يجب أن يتكوّن رقم المصلحة التجارية من 4 إلى 20 خانة: أحرف إنجليزية أو أرقام أو (-) أو (/).",
+      "licenceNumber": "يجب أن يتكوّن رقم الرخصة من 4 إلى 30 خانة: أحرف إنجليزية أو أرقام أو (-) أو (/).",
+      "noFiles": "أرفق مستنداً واحداً على الأقل.",
+      "tooManyFiles": "يمكن إرفاق 4 مستندات كحدّ أقصى.",
+      "fileTooLarge": "حجم الملف {{name}} أكبر من 8 ميغابايت.",
+      "fileType": "نوع الملف {{name}} غير مدعوم. أرفق ملف JPEG أو PNG أو WebP أو PDF."
+    },
+    "errors": {
+      "REQUEST_PENDING": "لديك طلب قيد المراجعة بالفعل.",
+      "ALREADY_VERIFIED": "هذا الحساب موثّق بالفعل.",
+      "INVALID_UPLOAD": "تعذّر قبول أحد المستندات. أرفق الملفات من جديد وحاول مرة أخرى.",
+      "ACCOUNT_NOT_VERIFIED": "يجب أولاً تأكيد بريدك الإلكتروني ورقم هاتفك.",
+      "UNSUPPORTED_FILE_TYPE": "نوع الملف غير مدعوم. أرفق ملف JPEG أو PNG أو WebP أو PDF.",
+      "FILE_TOO_LARGE": "الملف كبير جداً. الحدّ الأقصى 8 ميغابايت.",
+      "TOO_MANY_UPLOADS": "رفعتَ ملفات كثيرة في وقت قصير. انتظر قليلاً ثم حاول مرة أخرى.",
+      "MEDIA_UNAVAILABLE": "رفع الملفات غير متاح حالياً. حاول مرة أخرى لاحقاً.",
+      "generic": "تعذّر إرسال الطلب. حاول مرة أخرى."
+    },
+    "requests": {
+      "title": "طلباتي",
+      "empty": "لم ترسل أي طلب بعد.",
+      "sent": "أُرسل في {{date}}",
+      "note": "ملاحظة المدير",
+      "resendHint": "يمكنك تصحيح الطلب وإرساله من جديد."
+    },
+    "kind": {
+      "identity": "توثيق الهوية",
+      "dealer": "حساب تاجر"
+    },
+    "requestStatus": {
+      "pending": "بانتظار المراجعة",
+      "approved": "تمت الموافقة",
+      "rejected": "مرفوض"
+    }
+  },
+  "a11y": {
+    "pages": {
+      "actionOn": "{{action}}: {{target}}",
+      "admin": {
+        "sectionsNav": "أقسام لوحة الإدارة",
+        "users": {
+          "caption": "حسابات المستخدمين، مع دور كل حساب وحالته والإجراءات المتاحة عليه",
+          "roleOf": "دور {{name}}",
+          "statusOf": "حالة {{name}}",
+          "ban": "حظر {{name}}",
+          "unban": "إلغاء الحظر عن {{name}}",
+          "delete": "حذف حساب {{name}}",
+          "deleteTitle": "هل تريد حذف حساب {{name}}؟",
+          "deleteBody": "سيُغلق الحساب وتُمحى بياناته الشخصية. تبقى مزايداته ومبيعاته محفوظة في السجل.",
+          "deleteYes": "نعم، احذف الحساب"
+        },
+        "auctions": {
+          "caption": "المزادات، مع حالة كل مزاد وسعره وموعد انتهائه والفائز به والإجراءات المتاحة عليه",
+          "deleteTitle": "هل تريد حذف مزاد {{title}}؟",
+          "deleteBody": "سيُحذف المزاد نهائياً مع مزايداته. لا يمكن التراجع عن هذا الإجراء.",
+          "deleteYes": "نعم، احذف المزاد"
+        },
+        "risk": {
+          "caption": "إشارات المخاطر، مع الحسابات المعنية والمزاد والقرار"
+        },
+        "money": {
+          "summaryCaption": "الرسوم حسب النوع: ما تم تحصيله، وما هو قيد التحصيل، وما لم يُحصَّل",
+          "tier": "الشريحة {{number}}"
+        },
+        "verification": {
+          "documentAlt": "المستند {{number}} من {{name}} ({{kind}})"
+        }
+      },
+      "billing": {
+        "card": "بطاقة {{brand}} المنتهية بالرقم {{last4}}"
+      }
+    },
+    "shell": {
+      "mainNav": "التنقل الرئيسي",
+      "menu": "القائمة",
+      "openMenu": "فتح القائمة",
+      "closeMenu": "إغلاق القائمة",
+      "accountMenu": "{{greeting}} – قائمة الحساب",
+      "notificationsUnread_zero": "الإشعارات، لا توجد إشعارات غير مقروءة",
+      "notificationsUnread_one": "الإشعارات، إشعار واحد غير مقروء",
+      "notificationsUnread_two": "الإشعارات، إشعاران غير مقروءين",
+      "notificationsUnread_few": "الإشعارات، {{count}} إشعارات غير مقروءة",
+      "notificationsUnread_many": "الإشعارات، {{count}} إشعارًا غير مقروء",
+      "notificationsUnread_other": "الإشعارات، {{count}} إشعار غير مقروء",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور",
+      "profilePicture": "صورة الملف الشخصي",
+      "imageAlt": "الصورة {{index}}",
+      "viewImage": "عرض الصورة {{index}} بالحجم الكامل",
+      "removeImage": "إزالة الصورة {{index}}",
+      "auctionStatus": "حالة المزاد",
+      "sortBy": "الترتيب حسب",
+      "actions": "الإجراءات",
+      "ticketStatus": "حالة التذكرة رقم {{id}}",
+      "opensInNewTab": "يُفتح في علامة تبويب جديدة",
+      "chatMessages": "رسائل المحادثة",
+      "signInMethod": "طريقة تسجيل الدخول"
+    }
+  },
+  "dealer": {
+    "verifiedBadge": "تاجر موثّق",
+    "verifiedOn": "تم التوثيق في {{date}}",
+    "memberSince": "عضو منذ {{date}}",
+    "completedSales_zero": "لا توجد مبيعات مكتملة بعد",
+    "completedSales_one": "عملية بيع مكتملة واحدة",
+    "completedSales_two": "عمليتا بيع مكتملتان",
+    "completedSales_few": "{{count}} عمليات بيع مكتملة",
+    "completedSales_many": "{{count}} عملية بيع مكتملة",
+    "completedSales_other": "المبيعات المكتملة: {{count}}",
+    "auctionsTitle": "مزادات هذا التاجر",
+    "filterLabel": "تصفية المزادات حسب الحالة",
+    "filter": {
+      "live": "جارية الآن",
+      "upcoming": "قادمة",
+      "sold": "مُباعة",
+      "ended": "منتهية",
+      "all": "الكل"
+    },
+    "empty": {
+      "live": "لا توجد مزادات جارية الآن.",
+      "upcoming": "لا توجد مزادات قادمة.",
+      "sold": "لم تُبَع أي سيارة بعد.",
+      "ended": "لا توجد مزادات منتهية بعد.",
+      "all": "لم يعرض هذا التاجر أي سيارة بعد."
+    },
+    "failedToLoad": "تعذّر تحميل صفحة التاجر.",
+    "retry": "أعد المحاولة",
+    "notFound": {
+      "title": "صفحة التاجر هذه غير موجودة",
+      "text": "قد يكون الرابط خاطئاً، أو أن التاجر لم يعد موجوداً في الموقع.",
+      "back": "العودة إلى المزادات"
+    },
+    "pagination": {
+      "label": "الصفحات",
+      "previous": "السابق",
+      "next": "التالي",
+      "status": "الصفحة {{page}} من {{pages}}"
+    }
+  },
+  "howItWorks": {
+    "pageTitle": "كيف يعمل الموقع",
+    "title": "كيف يعمل الموقع",
+    "lead": "ما يحتاج المشتري أو البائع إلى معرفته قبل أول مزايدة: الخطوات والقواعد والتكاليف.",
+    "onThisPage": "في هذه الصفحة",
+    "buyers": {
+      "title": "للمشترين",
+      "register": {
+        "title": "سجّل وأكّد بياناتك",
+        "text": "أنشئ حساباً، ثم أكّد بريدك الإلكتروني ورقم هاتفك بالرمزين اللذين نرسلهما إليك."
+      },
+      "deposit": {
+        "title": "عربون مسترَد قبل أول مزايدة",
+        "text": "قبل أول مزايدة لك على سيارة يُحجز عربون على بطاقتك. المبلغ يُحجز ولا يُخصم، وتتحدد قيمته حسب سعر السيارة."
+      },
+      "bid": {
+        "title": "زايِد يدوياً أو حدّد حداً أقصى",
+        "text": "قدّم كل مزايدة بنفسك، أو حدّد أقصى مبلغ تقبل دفعه فيزايد الموقع عنك خطوة بخطوة، وفقط عندما يزايد شخص آخر. لا أحد يرى حدّك الأقصى."
+      },
+      "extension": {
+        "title": "لا مزايدات خاطفة في اللحظة الأخيرة",
+        "text": "المزايدة في اللحظات الأخيرة تمدّد المزاد قليلاً، ليجد الجميع وقتاً للرد."
+      },
+      "win": {
+        "title": "إذا فزت",
+        "text": "تجد بيانات الاتصال بالبائع في غرفة الصفقة. تدفع ثمن السيارة للبائع مباشرة عند نقل الملكية. الموقع لا يمسك ثمن السيارة أبداً."
+      },
+      "confirm": {
+        "title": "الطرفان يؤكدان",
+        "text": "بعد أن تنتقل السيارة إليك، تؤكد أنت والبائع إتمام البيع. عندها تُؤخذ عمولة المشتري من عربونك."
+      },
+      "lose": {
+        "title": "إذا لم تفز",
+        "text": "يُحرَّر عربونك ولا يُخصم منك شيء."
+      }
+    },
+    "sellers": {
+      "title": "للبائعين",
+      "registry": {
+        "title": "البيانات من السجل مباشرة",
+        "text": "أدخل رقم اللوحة فتُجلب بيانات السيارة من سجل المركبات الحكومي."
+      },
+      "prices": {
+        "title": "أنت تحدد الأسعار",
+        "text": "حدّد سعر البداية. ويمكنك إضافة سعر احتياطي سرّي لا تُباع السيارة بأقل منه، وسعر «اشترِ الآن» لمن يريد الشراء دون مزايدة."
+      },
+      "commission": {
+        "title": "عمولة عند إتمام البيع فقط",
+        "text": "لا تُخصم عمولة البائع إلا بعد إتمام البيع."
+      },
+      "backingOut": {
+        "title": "للانسحاب من البيع ثمن",
+        "text": "البائع الذي ينسحب من البيع بعد انتهاء المزاد تُخصم منه رسوم إلغاء وتُسجَّل على حسابه مخالفة."
+      },
+      "featured": {
+        "title": "الإعلانات المميّزة",
+        "text": "يمكنك تمييز إعلانك مقابل رسم، فيُعرض قبل غيره ما دام مزاده جارياً."
+      }
+    },
+    "dealers": {
+      "title": "للتجّار",
+      "verification": {
+        "title": "التوثيق برخصة التجارة",
+        "text": "أرسل رخصة تجارة المركبات وشهادة تسجيل المصلحة التجارية. بعد الموافقة يصبح حسابك حساب تاجر موثّق."
+      },
+      "page": {
+        "title": "صفحة عامة للتاجر",
+        "text": "تحصل مصلحتك التجارية على صفحة خاصة بها تعرض شارة التوثيق وجميع مزاداتك، وتظهر الشارة على كل إعلان من إعلاناتك."
+      },
+      "plans": {
+        "title": "باقات التجّار"
+      }
+    },
+    "safety": {
+      "title": "الثقة والأمان",
+      "registry": {
+        "title": "سيارات مطابِقة للسجل",
+        "text": "تُؤخذ بيانات السيارة من سجل المركبات الحكومي حسب رقم لوحتها، ولا يكتبها البائع بنفسه."
+      },
+      "verified": {
+        "title": "تجّار وهويات موثّقة",
+        "text": "يُوثَّق التجّار برخصة التجارة ويحملون شارة. ويمكن للبائعين الأفراد توثيق هويتهم بوثيقة تعريف."
+      },
+      "neverPay": {
+        "title": "لا تدفع لمن يدّعي أنه الموقع",
+        "text": "الموقع لا يطلب منك أبداً تحويل ثمن السيارة إليه، ولا يحق لأحد تحصيله باسمه. ثمن السيارة ينتقل من المشتري إلى البائع فقط، عند نقل الملكية. العربون والرسوم لا تُخصم إلا من البطاقة التي أضفتها في صفحة المدفوعات."
+      },
+      "report": {
+        "title": "كيف تبلّغ عن مشكلة",
+        "text": "بعد تسجيل الدخول يمكنك التبليغ من المزاد نفسه عن بيانات غير صحيحة أو عن اشتباه في احتيال، والتبليغ من غرفة الصفقة عن بيع لا يتقدّم. ويمكنك أيضاً مراسلة الدعم."
+      },
+      "contactSupport": "تواصل مع الدعم"
+    },
+    "numbers": {
+      "title": "العربون والرسوم",
+      "failed": "تعذّر تحميل الرسوم الحالية.",
+      "retry": "أعد المحاولة",
+      "carPrice": "سعر السيارة",
+      "deposit": "العربون",
+      "priceUpTo": "حتى {{price}}",
+      "priceAbove": "أكثر من {{price}}",
+      "priceAny": "أيّاً كان السعر",
+      "noBuyerCommission": "لا يدفع المشتري عمولة.",
+      "noSellerCommission": "لا يدفع البائع عمولة.",
+      "secondChance_zero": "إذا انسحب الفائز، تُعرض السيارة على المزايد التالي بقيمة مزايدته هو. مدة العرض بالساعات: {{count}}.",
+      "secondChance_one": "إذا انسحب الفائز، فأمام المزايد التالي ساعة واحدة لأخذ السيارة بقيمة مزايدته هو.",
+      "secondChance_two": "إذا انسحب الفائز، فأمام المزايد التالي ساعتان لأخذ السيارة بقيمة مزايدته هو.",
+      "secondChance_few": "إذا انسحب الفائز، فأمام المزايد التالي {{count}} ساعات لأخذ السيارة بقيمة مزايدته هو.",
+      "secondChance_many": "إذا انسحب الفائز، فأمام المزايد التالي {{count}} ساعة لأخذ السيارة بقيمة مزايدته هو.",
+      "secondChance_other": "إذا انسحب الفائز، تُعرض السيارة على المزايد التالي بقيمة مزايدته هو. مدة العرض بالساعات: {{count}}.",
+      "featured": "الإعلان المميّز: {{amount}} للإعلان الواحد. يُعرض قبل غيره ما دام مزاده جارياً.",
+      "plans": "باقات التجّار",
+      "vatNote": "جميع المبالغ تشمل ضريبة القيمة المضافة ({{rate}})."
+    },
+    "faq": {
+      "title": "أسئلة شائعة",
+      "backOut": {
+        "q": "ماذا لو انسحب الفائز؟",
+        "a": "يخسر الفائز عربونه وتُسجَّل عليه مخالفة. ثم تُعرض السيارة على المزايد التالي بقيمة مزايدته هو ولمدة محدودة، وله أن يقبل العرض أو يرفضه."
+      },
+      "deposit": {
+        "q": "هل يُخصم العربون؟",
+        "a": "لا. يُحجز المبلغ على بطاقتك ولا يُخصم. إذا لم تفز يُحرَّر. وإذا فزت تُؤخذ منه عمولة المشتري عند إتمام البيع ويُحرَّر الباقي. ولا تخسره إلا إذا فزت ثم انسحبت من البيع."
+      },
+      "pay": {
+        "q": "كيف أدفع ثمن السيارة؟",
+        "a": "للبائع مباشرة، بالطريقة التي تتفقان عليها، عند نقل الملكية. ثمن السيارة لا يمرّ عبر الموقع أبداً."
+      },
+      "reserve": {
+        "q": "ما معنى «السعر الاحتياطي»؟",
+        "a": "السعر الاحتياطي هو أدنى سعر يقبل البائع البيع به. قيمته سرّية: صفحة المزاد تبيّن فقط هل تم بلوغه أم لا. إذا انتهى المزاد دون بلوغه فلا تُباع السيارة."
+      },
+      "problem": {
+        "q": "ماذا لو حدثت مشكلة في البيع؟",
+        "a": "يستطيع أيٌّ من الطرفين التبليغ عن المشكلة من غرفة الصفقة. عندها يُعلَّق البيع، ويراجع فريق الموقع الحالة ويقرر كيف تُحسم."
+      }
+    },
+    "cta": {
+      "title": "هل أنت مستعد للبدء؟",
+      "browse": "تصفّح المزادات",
+      "register": "أنشئ حساباً",
+      "sell": "بِع سيارة"
+    }
+  },
+  "security": {
+    "twoFactor": {
+      "title": "التحقق بخطوتين",
+      "copyFailed": "تعذّر النسخ. حدّد النص وانسخه يدوياً.",
+      "signIn": {
+        "title": "التحقق بخطوتين",
+        "intro": "افتح تطبيق المصادقة وأدخل الرمز المكوّن من 6 أرقام الظاهر لهذا الحساب.",
+        "recoveryIntro": "أدخل أحد رموز الاسترداد التي حفظتها عند تفعيل التحقق بخطوتين.",
+        "codeLabel": "الرمز من تطبيق المصادقة",
+        "recoveryLabel": "رمز الاسترداد",
+        "codeHint": "لا يمكنك الوصول إلى التطبيق؟ يمكنك إدخال أحد رموز الاسترداد هنا بدلاً من ذلك.",
+        "recoveryHint": "يبدو الرمز هكذا: ABCDE-FGHIJ. كل رمز استرداد يُستخدم مرة واحدة فقط.",
+        "useRecovery": "استخدام رمز استرداد بدلاً من ذلك",
+        "useApp": "استخدام رمز من التطبيق بدلاً من ذلك",
+        "startOver": "البدء من جديد"
+      },
+      "errors": {
+        "invalidCode": "الرمز غير صحيح. تحقق منه وحاول مرة أخرى.",
+        "challengeExpired": "مرّ وقت طويل منذ الخطوة الأولى. يرجى تسجيل الدخول من جديد.",
+        "verifyFailed": "تعذّر التحقق من الرمز. يرجى المحاولة مرة أخرى.",
+        "locked": "أُدخل عدد كبير من الرموز الخاطئة. انتظر بضع دقائق ثم حاول مرة أخرى.",
+        "wrongPassword": "كلمة المرور غير صحيحة.",
+        "alreadyOn": "التحقق بخطوتين مفعّل بالفعل.",
+        "notStarted": "يجب بدء الإعداد من جديد. أدخل كلمة المرور.",
+        "alreadyOff": "التحقق بخطوتين متوقف بالفعل.",
+        "loadFailed": "تعذّر تحميل إعدادات التحقق بخطوتين."
+      },
+      "card": {
+        "requiredTitle": "إلزامي للمسؤولين",
+        "requiredBody": "تبقى أدوات الإدارة مقفلة إلى أن تفعّل التحقق بخطوتين.",
+        "retry": "حاول مرة أخرى",
+        "off": "متوقف.",
+        "offIntro": "أضف خطوة ثانية إلى تسجيل الدخول: بعد كلمة المرور تُدخل رمزاً من تطبيق مصادقة على هاتفك. حتى من يعرف كلمة مرورك لن يتمكن من الدخول إلى حسابك.",
+        "setUp": "إعداد التحقق بخطوتين",
+        "on": "مفعّل.",
+        "onIntro": "عند تسجيل الدخول يُطلب منك رمز من تطبيق المصادقة بعد كلمة المرور.",
+        "codesLeft": "رموز الاسترداد المتبقية: {{left}}",
+        "codesLow": "رموز الاسترداد لديك على وشك النفاد. للحصول على مجموعة جديدة، أوقف التحقق بخطوتين ثم أعد إعداده.",
+        "turnOff": "إيقاف التحقق بخطوتين",
+        "turnedOn": "تم تفعيل التحقق بخطوتين.",
+        "adminLocked": "حسابات المديرين يجب أن تُبقي التحقق بخطوتين مفعّلاً، لذلك لا يمكن إيقافه من هنا."
+      },
+      "setup": {
+        "passwordTitle": "تأكيد هويتك",
+        "passwordIntro": "أدخل كلمة المرور الحالية لبدء الإعداد.",
+        "starting": "جاري التحقق...",
+        "continue": "متابعة",
+        "scanTitle": "أضف هذا الحساب إلى تطبيق المصادقة",
+        "scanIntro": "افتح تطبيق مصادقة على هاتفك (مثل Google Authenticator أو Microsoft Authenticator أو Authy) وامسح رمز QR هذا.",
+        "qrAlt": "رمز QR يضيف هذا الحساب إلى تطبيق المصادقة",
+        "qrFailed": "تعذّر عرض رمز QR. اكتب المفتاح الظاهر أدناه في التطبيق بدلاً منه.",
+        "manualIntro": "لا تستطيع المسح؟ اكتب هذا المفتاح في التطبيق:",
+        "copyKey": "نسخ المفتاح",
+        "keyCopied": "تم نسخ المفتاح.",
+        "codeLabel": "الرمز المكوّن من 6 أرقام من التطبيق",
+        "codeHint": "أدخل الرمز الذي يعرضه التطبيق الآن، للتأكد من أن التطبيق أُعدّ بشكل صحيح.",
+        "turningOn": "جاري التفعيل...",
+        "turnOn": "تفعيل"
+      },
+      "recovery": {
+        "title": "تم تفعيل التحقق بخطوتين. احفظ رموز الاسترداد",
+        "intro": "احتفظ بهذه الرموز في مكان آمن، مثل مدير كلمات المرور أو ورقة مطبوعة. إذا فقدت هاتفك، يمكّنك رمز الاسترداد من تسجيل الدخول بدلاً من التطبيق. كل رمز يُستخدم مرة واحدة فقط.",
+        "onceOnly": "تُعرض هذه الرموز هذه المرة فقط. احفظها قبل المتابعة.",
+        "listLabel": "رموز الاسترداد",
+        "copyAll": "نسخ جميع الرموز",
+        "copied": "تم نسخ الرموز.",
+        "devices": "تم تسجيل الخروج من أجهزتك الأخرى. سيُطلب منها رمز عند تسجيل الدخول التالي.",
+        "done": "تم"
+      },
+      "disable": {
+        "title": "إيقاف التحقق بخطوتين",
+        "intro": "أدخل كلمة المرور ورمزاً للتأكيد. بعد ذلك تكفي كلمة المرور وحدها لتسجيل الدخول.",
+        "codeLabel": "رمز من التطبيق أو رمز استرداد",
+        "codeHint": "رمز الاسترداد يبدو هكذا: ABCDE-FGHIJ.",
+        "turningOff": "جاري الإيقاف...",
+        "confirm": "إيقاف",
+        "done": "تم إيقاف التحقق بخطوتين."
+      }
+    },
+    "adminNotice": {
+      "title": "أدوات الإدارة مقفلة",
+      "body": "حسابات المسؤولين ملزمة بالتحقق بخطوتين: رمز من تطبيق مصادقة إضافةً إلى كلمة المرور. تبقى أدوات الإدارة مقفلة إلى أن تفعّله.",
+      "next": "يستغرق الإعداد نحو دقيقتين. فور تفعيله تُفتح الأدوات مباشرة.",
+      "action": "إعداد التحقق بخطوتين"
+    },
+    "terms": {
+      "accept": "قرأتُ وأوافق على <terms>شروط الاستخدام</terms> و<privacy>سياسة الخصوصية</privacy>.",
+      "required": "لإنشاء حساب يجب الموافقة على شروط الاستخدام وسياسة الخصوصية."
+    },
+    "captcha": {
+      "label": "فحص الأمان",
+      "unavailable": "تسجيل الدخول وإنشاء الحساب غير متاحين مؤقتاً بسبب مشكلة في الإعدادات من جهتنا. يرجى المحاولة لاحقاً.",
+      "failed": "لم ينجح فحص الأمان. يرجى إكماله من جديد ثم المحاولة مرة أخرى.",
+      "loadFailed": "تعذّر تحميل فحص الأمان. تحقق من اتصالك بالإنترنت وحاول مرة أخرى.",
+      "retry": "حاول مرة أخرى",
+      "error": "حدثت مشكلة في فحص الأمان. انتظر لحظة أو أعد تحميل الصفحة."
+    },
+    "phoneCountry": "تُقبل أرقام الهواتف الإسرائيلية فقط (⁦+972⁩)."
+  },
+  "legal": {
+    "common": {
+      "onThisPage": "في هذه الصفحة",
+      "lastUpdated": "آخر تحديث: {{date}}",
+      "draftNotice": "مسودة: لم يعتمد المستشار القانوني هذا النص بعد.",
+      "toBeCompleted": "[يُستكمل قبل الإطلاق]",
+      "pendingCounsel": "بانتظار المستشار القانوني",
+      "pendingOwner": "بانتظار صاحب الموقع",
+      "feesLink": "المبالغ الحالية للعربون والرسوم، في صفحة «كيف يعمل الموقع»",
+      "privacyLink": "سياسة الخصوصية",
+      "supportLink": "تواصل مع الدعم (للمستخدمين المسجّلين دخولهم)",
+      "details": {
+        "operatorName": "مشغّل الموقع",
+        "operatorId": "رقم الشركة أو المشتغل المرخّص",
+        "address": "العنوان",
+        "email": "البريد الإلكتروني",
+        "phone": "الهاتف",
+        "coordinatorName": "منسّق إتاحة الوصول",
+        "coordinatorPhone": "هاتف منسّق إتاحة الوصول",
+        "coordinatorEmail": "البريد الإلكتروني لمنسّق إتاحة الوصول",
+        "statementDate": "تاريخ البيان"
+      }
+    },
+    "terms": {
+      "pageTitle": "شروط الاستخدام",
+      "title": "شروط الاستخدام",
+      "lead": "قواعد استخدام الموقع: ما يفعله الموقع، وما لا يفعله، وما يلتزم به المشترون والبائعون عند استخدامه.",
+      "operator": {
+        "title": "من يشغّل الموقع",
+        "intro": "تشغّل الموقعَ الجهةُ المبيّنة بياناتها هنا. في هذه الشروط تعني «الموقع» و«نحن» هذا المشغّل، وتعني «أنت» كل من يستخدم الموقع: للتصفح أو للمزايدة أو للبيع."
+      },
+      "service": {
+        "title": "ما هي الخدمة، وما ليست",
+        "marketplace": "الموقع سوق إلكترونية. يعرض فيها البائعون، وهم تجّار موثّقون أو أفراد، سيارات مستعملة في مزادات محدّدة المدة، ويزايد عليها المستخدمون المسجّلون.",
+        "notParty": "الموقع ليس طرفاً في البيع. البيع اتفاق بين البائع والمشتري وحدهما.",
+        "price": "ثمن السيارة لا يمرّ عبر الموقع أبداً، والموقع لا يمسكه أبداً. يدفع المشتري الثمن للبائع مباشرة عند نقل الملكية.",
+        "income": "دخل الموقع نفسه هو الرسوم الموصوفة في بند «العربون والرسوم».",
+        "registry": "الشركة المصنّعة والطراز وسنة الصنع واللون ونوع الوقود ونوع الملكية وصلاحية رخصة السيارة تُؤخذ من سجل المركبات الحكومي (data.gov.il) حسب رقم اللوحة، وتُعرض كما وردت من السجل. ويضيف البائع الوصف والمسافة المقطوعة والصور.",
+        "noInspection": "الموقع لا يفحص السيارات، ولا يتحقق مما كتبه البائع أو صوّره، ولا يتحقق من أن البائع يملك السيارة أو يحق له بيعها.",
+        "noWarranty": "لذلك لا يقدّم الموقع أي ضمان بشأن أي سيارة: لا بشأن حالتها، ولا بشأن صحة الإعلان أو بيانات السجل، ولا بشأن حق البائع في بيعها.",
+        "inspect": "افحص السيارة ووثائقها بنفسك قبل أن تدفع ثمنها."
+      },
+      "accounts": {
+        "title": "الأهلية والحسابات",
+        "register": "تحتاج إلى حساب لكي تزايد أو تبيع. يُطلب عند التسجيل اسمك وبريدك الإلكتروني ورقم هاتفك وكلمة مرور، وموافقتك على هذه الشروط. وتُسجَّل في حسابك نسخة الشروط التي وافقت عليها ووقت الموافقة.",
+        "verify": "تؤكّد البريد الإلكتروني ورقم الهاتف برمزين يُرسلان إليهما. الحساب الذي لا يكتمل تأكيده يُحذف تلقائياً.",
+        "signIn": "تسجّل الدخول بكلمة المرور، أو برمز لمرة واحدة يُرسل إلى هاتفك. ويمكنك إضافة خطوة ثانية لتسجيل الدخول عبر تطبيق مصادقة؛ وهذه الخطوة إلزامية لمديري الموقع.",
+        "session": "ينتهي تسجيل الدخول تلقائياً بعد مدة من عدم الاستخدام، وفور تغيير كلمة المرور.",
+        "yourDuties": "قدّم بيانات صحيحة وحدّثها عند تغيّرها. احتفظ بكلمة المرور والرموز لنفسك، وأبلغنا إذا ظننت أن شخصاً آخر استخدم حسابك.",
+        "eligibility": "من يحق له فتح حساب (الحد الأدنى للعمر، الأهلية القانونية، الشركات): يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "listing": {
+        "title": "عرض سيارة للبيع",
+        "who": "يستطيع عرضَ سيارة للبيع كلُّ مستخدم مسجّل أكّد بريده الإلكتروني وهاتفه وكان حسابه فعّالاً. وللموقع أن يشترط على البائع الفرد توثيق هويته أولاً. أما التاجر فيرسل رخصة التجارة وبيانات مصلحته التجارية، ويظهر بعد الموافقة تاجراً موثّقاً.",
+        "card": "ما دامت الرسوم سارية، يحتاج البائع إلى بطاقة دفع محفوظة في حسابه قبل عرض سيارة للبيع.",
+        "registry": "يبدأ الإعلان من رقم لوحة السيارة: تُجلب بيانات السيارة من سجل المركبات الحكومي، ولا يستطيع البائع تغييرها. ويضيف البائع ما لا يعرفه السجل: الوصف والمسافة المقطوعة والصور.",
+        "dutiesIntro": "البائع الذي يعرض سيارة للبيع يؤكّد أنه:",
+        "duties": {
+          "right": "يملك السيارة، أو يحق له بيعها؛",
+          "accurate": "قدّم وصفاً ومسافة مقطوعة وصوراً صحيحة وحديثة وتخص السيارة نفسها؛",
+          "material": "لم يُغفل أي أمر جوهري يعلمه عن حالة السيارة أو عن وضعها القانوني؛",
+          "complete": "سيبيع السيارة للفائز بالسعر الذي أُغلق عليه المزاد، إذا انتهى المزاد ببيع."
+        },
+        "prices": "يحدّد البائع سعر البداية. وله أن يضيف سعراً احتياطياً سرّياً لا تُباع السيارة بأقل منه، وسعر «اشترِ الآن».",
+        "cancel": "يستطيع البائع إلغاء المزاد بنفسه بعد نشره بوقت قصير فقط، وما دام لم يزايد أحد. بعد ذلك يحتاج الإلغاء إلى قرار من مدير الموقع.",
+        "ownBid": "لا يجوز للبائع أن يزايد في مزاده، لا بنفسه ولا عبر غيره.",
+        "dealerName": "الاسم التجاري للتاجر الموثّق يُعرض علناً في إعلاناته وفي صفحة التاجر الخاصة به. أما أرقام التسجيل فلا تُعرض.",
+        "featured": "يستطيع البائع أن يدفع مقابل إعلان مميّز، يُعرض قبل غيره ما دام مزاده جارياً."
+      },
+      "bidding": {
+        "title": "المزايدة",
+        "who": "يستطيع المزايدةَ كلُّ مستخدم مسجّل أكّد بريده الإلكتروني وهاتفه وكان حسابه فعّالاً. وما دامت الرسوم سارية يُحجز عربون أولاً (انظر «العربون والرسوم»).",
+        "binding": "المزايدة ملزِمة ولا يمكن سحبها. إذا فازت مزايدتك فقد التزمت بشراء السيارة من البائع بهذا السعر.",
+        "largeBid": "المزايدة التي تفوق السعر الحالي بكثير لا تُقبل إلا بعد أن تؤكّدها مرة ثانية، لأنها في الغالب خطأ في الكتابة.",
+        "auto": "يمكنك تحديد حدّ أقصى بدل المزايدة خطوة بخطوة. الحدّ الأقصى سرّي. عندما يزايد شخص آخر يزايد النظام عنك، بخطوة واحدة فوق مزايدته، حتى حدّك الأقصى. وإذا حدّد مزايدان الحدّ الأقصى نفسه، يتقدّم من حدّده أولاً.",
+        "extension": "المزايدة في الدقائق الأخيرة من المزاد تمدّده بضع دقائق، ليجد الآخرون وقتاً للرد. وعدد التمديدات محدود.",
+        "reserve": "إذا حدّد البائع سعراً احتياطياً، تبيّن صفحة المزاد أن هناك سعراً احتياطياً وهل تم بلوغه؛ أما قيمته فسرّية. المزاد الذي ينتهي دون بلوغ السعر الاحتياطي ينتهي بلا بيع.",
+        "buyNow": "إذا حدّد البائع سعر «اشترِ الآن»، يستطيع المزايد إنهاء المزاد بالشراء بهذا السعر، ما دامت المزايدات لم تبلغه بعد. والشروط هي شروط المزايدة نفسها.",
+        "pause": "يستطيع مديرو الموقع تعليق مزاد أو إيقاف السوق كلها مؤقتاً. لا يمكن المزايدة في هذه المدة، وعند استئناف المزادات يُعاد إليها الوقت.",
+        "label": "يرى المستخدمون الآخرون المزايد بلقب يختلف من مزاد إلى آخر، لا باسمه.",
+        "win": "عندما ينتهي المزاد وقد تم بلوغ السعر الاحتياطي، إن حُدّد، يفوز صاحب أعلى مزايدة وتُفتح صفقة بينه وبين البائع (انظر «بعد المزاد»)."
+      },
+      "fees": {
+        "title": "العربون والرسوم",
+        "schedule": "جميع المبالغ محدّدة في جدول رسوم يحق للموقع تغييره. المبالغ السارية معروضة دائماً في صفحة «كيف يعمل الموقع». جميع الرسوم تشمل ضريبة القيمة المضافة.",
+        "scheduleWhen": "يُحدَّد العربون حسب جدول الرسوم الساري لحظة حجزه. وتُحدَّد العمولة حسب جدول الرسوم الساري لحظة إتمام البيع.",
+        "off": "يستطيع الموقع إيقاف آلية العربون والرسوم كلها. ما دامت متوقفة لا يُحجز أي مبلغ ولا يُخصم أي مبلغ.",
+        "deposit": "قبل أول مزايدة لك على سيارة يُحجز على بطاقة الدفع الخاصة بك عربون مسترَد. المبلغ يُحجز ولا يُخصم. وتتحدد قيمته حسب سعر السيارة في تلك اللحظة.",
+        "release": "عند انتهاء المزاد يُحرَّر تلقائياً عربون جميع المزايدين ما عدا الفائز.",
+        "buyerCommission": "بعد إتمام البيع يدفع المشتري عمولة: نسبة من السعر، لها حد أدنى وحد أقصى. تُؤخذ العمولة من العربون أولاً ويُحرَّر باقي العربون. وإذا لم يكفِ العربون، يُخصم الفرق من بطاقة المشتري.",
+        "sellerCommission": "بعد إتمام البيع يدفع البائع عمولة، وهي أيضاً نسبة من السعر لها حد أدنى وحد أقصى. تُخصم من بطاقة البائع.",
+        "expired": "إذا انتهت صلاحية الحجز على البطاقة قبل موعد أخذ رسم منه، يُخصم الرسم من البطاقة نفسها.",
+        "featured": "الإعلان المميّز اختياري، ويُخصم رسمه من بطاقة البائع عند طلبه.",
+        "dealerPlan": "يحق للتاجر الموثّق الاشتراك في باقة للتجّار: رسم عن كل مدة من 30 يوماً، مقابل عمولة بائع أقل وعدد من الإعلانات المميّزة. يُخصم رسم كل مدة عند بدايتها، وتتجدّد الباقة إلى أن يوقفها التاجر. وما دام رسم المدة غير مدفوع لا تمنح الباقة شيئاً.",
+        "cards": "أرقام البطاقات لا تصل إلى خوادم الموقع أبداً. يتولّى البطاقات مزوّد خدمات دفع؛ ولا يحتفظ الموقع إلا برمز مميّز (token) ونوع البطاقة وآخر أربعة أرقام منها وتاريخ انتهائها.",
+        "receipts": "يصدر إيصال عن كل رسم مدفوع. أما الفواتير الضريبية فتصدر على حدة، عبر مزوّد فواتير.",
+        "unpaid": "المستخدم الذي عليه رسم غير مدفوع لا يستطيع المزايدة ولا عرض سيارة للبيع إلى أن يدفعه."
+      },
+      "deal": {
+        "title": "بعد المزاد",
+        "open": "عندما ينتهي المزاد ببيع تُفتح للفائز والبائع غرفة صفقة. يرى فيها كل طرف اسم الطرف الآخر ورقم هاتفه وبريده الإلكتروني، وفيها محادثة خاصة ومكان للمستندات، مثل إثبات نقل الملكية.",
+        "deadline": "أمام الطرفين عدد محدّد من الأيام لإتمام البيع. عدد الأيام معروض في صفحة «كيف يعمل الموقع»، والموعد نفسه معروض في غرفة الصفقة.",
+        "payment": "يدفع المشتري للبائع مباشرة، بالطريقة التي يتفقان عليها، عند نقل الملكية. الموقع لا يستلم ثمن السيارة ولا يمسكه ولا يحوّله.",
+        "confirm": "يؤكّد كل طرف في غرفة الصفقة أن السيارة انتقلت إلى المشتري. عندما يؤكّد الطرفان يكتمل البيع وتُخصم العمولات.",
+        "oneConfirm": "إذا أكّد طرف واحد فقط حتى الموعد، يُعدّ البيع مكتملاً وتُخصم العمولات. وإذا لم يؤكّد أي من الطرفين، تسقط الصفقة ولا يُخصم شيء.",
+        "buyerBacksOut": "المشتري الذي ينسحب من البيع يخسر عربونه رسماً للإلغاء، وتُسجَّل عليه مخالفة.",
+        "sellerBacksOut": "البائع الذي ينسحب من البيع تُخصم منه رسوم إلغاء تساوي العربون المحدّد لسيارة بهذا السعر، وتُسجَّل عليه مخالفة.",
+        "strikes": "الانسحاب من البيع، أو قرار المدير بأن أحد الطرفين هو المسؤول عن عدم إتمام البيع، يُسجَّل مخالفة. مخالفتان خلال سنة واحدة تعلّقان الحساب إلى أن يراجعه مدير. وتُسجَّل المخالفة حتى عندما تكون آلية الرسوم متوقفة.",
+        "secondChance": "إذا انسحب المشتري، تُعرض السيارة على المزايد التالي له بقيمة أعلى مزايدة قدّمها ذلك المزايد، لعدد محدّد من الساعات، بشرط أن تبلغ هذه المزايدة السعر الاحتياطي وألا تكون السيارة قد اشتُريت بسعر «اشترِ الآن». وللمزايد أن يقبل العرض، وعندها يُحجز عربون جديد، أو أن يرفضه بلا تكلفة. وإذا لم يقبله أحد، ينتهي المزاد بلا فائز ويمكن عرض السيارة للبيع من جديد.",
+        "report": "يستطيع أيٌّ من الطرفين التبليغ في غرفة الصفقة عن أن الطرف الآخر لا يمضي في البيع. الصفقة المبلَّغ عنها ليس لها موعد نهائي. يراجعها مدير، وله أن يقرأ محادثة الصفقة ومستنداتها، ويقرّر واحداً من أربعة: البيع اكتمل، أو المشتري هو المسؤول، أو البائع هو المسؤول، أو لا أحد من الطرفين مسؤول.",
+        "fault": "الطرف الذي يتقرر أنه المسؤول يتحمّل رسوم الإلغاء نفسها والمخالفة نفسها التي يتحمّلها الطرف المنسحب."
+      },
+      "conduct": {
+        "title": "السلوك المحظور، وما يحق للموقع فعله",
+        "intro": "يُحظر عليك:",
+        "list": {
+          "shill": "أن تزايد على سيارتك، أو أن تجعل شخصاً مرتبطاً بك يزايد عليها، لرفع السعر (المزايدة الصورية)؛",
+          "accounts": "أن تفتح أكثر من حساب واحد، أو أن تستخدم أكثر من حساب واحد؛",
+          "false": "أن تقدّم بيانات كاذبة أو مستندات كاذبة، عنك أو عن سيارة؛",
+          "fees": "أن تتحايل على رسوم الموقع، كأن تُتمّ خارج الموقع بيعاً بدأ فيه."
+        },
+        "detection": "لكشف هذا السلوك يسجّل الموقع عناوين الإنترنت التي يتصل منها الحساب ومعرّف جهازه، ويسجّل كل محاولة مزايدة (انظر سياسة الخصوصية). ويبحث نظام آلي عن علامات هذا السلوك، ويستطيع تقييد الحساب، فلا يزايد ولا يعرض سيارة للبيع، إلى أن يراجعه مدير. النظام الآلي لا يحظر أي حساب من تلقاء نفسه أبداً.",
+        "measures": "عند مخالفة هذه الشروط يحق لمديري الموقع تقييد الحساب أو تعليقه أو حظره، وتعليق المزاد أو إلغاؤه، وإزالة الإعلان."
+      },
+      "content": {
+        "title": "المحتوى الذي ترفعه",
+        "what": "ترفع إلى الموقع محتوى: صور السيارات وأوصافها، وصورة الملف الشخصي، ورسائل إلى الطرف الآخر في الصفقة، ومستندات، وملفات مرفقة بطلبات الدعم.",
+        "public": "صور السيارات وأوصافها علنية. عند الرفع تُزال من الصورة البيانات المضمّنة فيها، مثل مكان التقاطها. يجب أن تكون صور الإعلان ملفات مرفوعة إلى الموقع؛ ولا تُقبل روابط إلى مواقع أخرى.",
+        "private": "مستندات التوثيق ومستندات الصفقة والملفات المرفقة بطلبات الدعم ليست علنية؛ وسياسة الخصوصية تبيّن من يراها.",
+        "duties": "لا ترفع إلا محتوى يحق لك رفعه، ويكون صحيحاً وقانونياً.",
+        "removal": "يحق لمديري الموقع إزالة إعلان أو محتوى يخالف هذه الشروط. السيارة التي أُزيلت تبقى في سجلات المزادات التي انتهت.",
+        "licence": "الإذن الذي تمنحه للموقع بعرض ما ترفعه وحفظه: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "changes": {
+        "title": "تغيير هذه الشروط",
+        "text": "يحق للموقع تغيير هذه الشروط. تُنشر النسخة الجديدة في هذه الصفحة مع تاريخها، وتُسجَّل في كل حساب النسخة التي وافق عليها صاحبه.",
+        "notice": "كيف يُبلَّغ المستخدمون بالنسخة الجديدة، ومتى تبدأ بالسريان عليهم: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "liability": {
+        "title": "تحديد المسؤولية",
+        "pending": "يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "consumer": {
+        "title": "إلغاء الصفقة وفق قوانين حماية المستهلك",
+        "pending": "هل تسري حقوق الإلغاء الواردة في قوانين حماية المستهلك على رسوم الموقع، وعلى الشراء من بائع تاجر، وكيف: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "law": {
+        "title": "القانون الساري والاختصاص القضائي",
+        "pending": "يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "licence": {
+        "title": "ترخيص نشاط الموقع",
+        "pending": "هل يحتاج نشاط الموقع إلى ترخيص، مثل رخصة الوساطة في المركبات: هذه مسألة للمستشار القانوني للموقع. يُستكمل هذا البند قبل الإطلاق."
+      },
+      "contact": {
+        "title": "الاتصال بنا",
+        "intro": "يمكن توجيه الأسئلة عن هذه الشروط إلى مشغّل الموقع:",
+        "support": "يستطيع المستخدم المسجّل دخوله أيضاً فتح طلب دعم."
+      }
+    },
+    "privacy": {
+      "pageTitle": "سياسة الخصوصية",
+      "title": "سياسة الخصوصية",
+      "lead": "ما المعلومات التي يحتفظ بها الموقع عنك، ولماذا، ومن يراها، وكم تُحفظ، وما الذي يمكنك طلبه.",
+      "controller": {
+        "title": "من المسؤول عن معلوماتك",
+        "intro": "يحتفظ بالمعلومات مشغّل الموقع:",
+        "registration": "هل يجب تسجيل قاعدة بيانات الموقع، وهل يجب تعيين مسؤول عن حماية الخصوصية وذكره هنا: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "collected": {
+        "title": "ما نجمعه، ولماذا، ومن يراه، وكم يُحفظ",
+        "intro": "يعرض الجدول كل أنواع المعلومات الشخصية التي يحتفظ بها الموقع.",
+        "source": "معظم المعلومات تقدّمها أنت: عند التسجيل، وعند عرض سيارة للبيع، وعند المزايدة، وعند الكتابة إلى الطرف الآخر في الصفقة أو إلى الدعم. أما عناوين الإنترنت ومعرّف الجهاز فتُسجَّل تلقائياً عند تسجيل الدخول أو المزايدة.",
+        "table": {
+          "caption": "المعلومات الشخصية التي يحتفظ بها الموقع",
+          "columns": {
+            "data": "المعلومات",
+            "purpose": "لماذا",
+            "access": "من يراها",
+            "retention": "مدة الحفظ"
+          },
+          "rows": {
+            "account": {
+              "name": "الحساب",
+              "data": "الاسم، البريد الإلكتروني، رقم الهاتف، كلمة المرور (تُحفظ مجزّأة فقط، hash، لا كما كُتبت)، اللغة، صورة الملف الشخصي، دور الحساب وحالته، ونسخة الشروط التي وافقت عليها ووقت الموافقة.",
+              "purpose": "لفتح الحساب وإدارته، ولتمكينك من تسجيل الدخول، ولإبلاغك بما يجري في مزاداتك وصفقاتك.",
+              "access": "أنت ومديرو الموقع. اسمك ورقم هاتفك وبريدك الإلكتروني تُعرض على الطرف الآخر في صفقة أنت طرف فيها. صورة الملف الشخصي، إن أضفتها، يستطيع تحميلها كل من لديه عنوانها. والاسم التجاري للتاجر الموثّق علني.",
+              "retention": "إلى أن يُحذف الحساب. الحساب الذي لم يُؤكَّد بريده وهاتفه يُحذف تلقائياً."
+            },
+            "verification": {
+              "name": "مستندات توثيق البائع",
+              "data": "البائع الفرد: صورة أو ملف PDF لوثيقة هوية. التاجر: رخصة التجارة وبيانات المصلحة التجارية.",
+              "purpose": "للتحقق من هوية البائع قبل أن يبيع في الموقع.",
+              "access": "أنت ومديرو الموقع فقط. الاسم التجاري للتاجر يُعرض علناً بعد الموافقة؛ أما أرقام التسجيل فلا تُعرض.",
+              "retention": "تُحذف الملفات بعد 30 يوماً من القرار. أما القرار نفسه فيُحفظ."
+            },
+            "traces": {
+              "name": "عناوين الإنترنت ومعرّف الجهاز",
+              "data": "عناوين الإنترنت (IP) التي اتصل منها الحساب، ومعرّف جهاز عشوائي محفوظ في المتصفح. تُسجَّل عند كل تسجيل دخول ومع كل محاولة مزايدة.",
+              "purpose": "لكشف المزايدة الصورية (بائع، أو شخص مرتبط به، يرفع سعر سيارة البائع نفسه) واستخدام شخص واحد لعدة حسابات.",
+              "access": "مديرو الموقع.",
+              "retention": "تُحذف بعد 180 يوماً من آخر مرة شوهدت فيها."
+            },
+            "auctions": {
+              "name": "الإعلانات والمزايدات والصفقات",
+              "data": "السيارات التي عرضتها للبيع، والمزايدات والحدود القصوى التي حدّدتها، والمزادات التي فزت بها أو بعت فيها، والصفقات التي تلتها وكيف انتهت، والمخالفات.",
+              "purpose": "لإدارة المزادات ولحفظ سجل بما بيع ولمن وبكم.",
+              "access": "الإعلان علني. المزايدة علنية بلقب يتغيّر من مزاد إلى آخر، لا باسمك؛ وحدّك الأقصى لا يراه أحد. هوية الفائز يراها البائع والفائز ومديرو الموقع.",
+              "retention": "تُحفظ بوصفها سجلات تجارية. يحدّد المدة المستشار القانوني للموقع ومحاسبه قبل الإطلاق."
+            },
+            "payments": {
+              "name": "بطاقة الدفع والرسوم والإيصالات",
+              "data": "عن البطاقة: رمز مميّز (token) من مزوّد خدمات الدفع، ونوع البطاقة، وآخر أربعة أرقام منها، وتاريخ انتهائها. رقم البطاقة نفسه لا يصل إلى الموقع أبداً. وكذلك: العرابين التي حُجزت، والرسوم التي خُصمت، والإيصالات التي صدرت.",
+              "purpose": "لحجز العرابين، وتحصيل رسوم الموقع، وإصدار الإيصالات.",
+              "access": "أنت ومديرو الموقع ومزوّد خدمات الدفع.",
+              "retention": "بيانات البطاقة: البطاقة التي تزيلها لا تُستخدم بعد ذلك، ويبقى سجلّها محفوظاً إلى أن يُحذف الحساب. الرسوم والإيصالات: تُحفظ بوصفها سجلات تجارية، لمدة يحدّدها المستشار القانوني للموقع ومحاسبه قبل الإطلاق."
+            },
+            "messages": {
+              "name": "الرسائل ومستندات الصفقة",
+              "data": "ما يكتبه المشتري والبائع أحدهما للآخر في الصفقة، والمستندات التي يضيفانها إليها.",
+              "purpose": "ليتمكن الطرفان من ترتيب البيع وتوثيقه، وليتمكن المدير من الفصل في نزاع.",
+              "access": "طرفا الصفقة. ويستطيع مديرو الموقع فتح المستندات، وقراءة الرسائل للفصل في نزاع.",
+              "retention": "تُحفظ مع الصفقة، بوصفها سجلات تجارية، لمدة يحدّدها المستشار القانوني للموقع ومحاسبه قبل الإطلاق."
+            },
+            "support": {
+              "name": "طلبات الدعم",
+              "data": "ما تكتبه إلى الدعم، والملفات التي ترفقها.",
+              "purpose": "للرد عليك ومعالجة ما بلّغت عنه.",
+              "access": "أنت ومديرو الموقع.",
+              "retention": "يحدّد المدة صاحب الموقع قبل الإطلاق."
+            },
+            "photos": {
+              "name": "صور السيارات",
+              "data": "الصور التي ترفعها للسيارة. تُزال عند الرفع البيانات المضمّنة في الصورة، مثل مكان التقاطها.",
+              "purpose": "لعرض السيارة على المزايدين.",
+              "access": "الجميع: صور السيارات علنية.",
+              "retention": "تُحفظ مع الإعلان (انظر «الإعلانات والمزايدات والصفقات»)."
+            }
+          }
+        },
+        "businessRecords": "مدة حفظ السجلات التجارية (الإعلانات، المزايدات، الصفقات، الرسوم، الإيصالات، الرسائل ومستندات الصفقة): يستكملها المستشار القانوني للموقع ومحاسبه قبل الإطلاق."
+      },
+      "notifications": {
+        "title": "رسائل البريد الإلكتروني والرسائل النصية التي يرسلها الموقع",
+        "what": "يرسل الموقع رسائل بريد إلكتروني ورسائل نصية عن نشاطك أنت فقط: زايد أحدهم بأكثر منك، فزت، بيعت سيارتك أو لم تُبَع، أحداث في صفقة، رسالة جديدة من الطرف الآخر، رد من الدعم، قرار في طلب توثيقك، ورموز تسجيل الدخول وتأكيد بياناتك.",
+        "off": "يمكنك إيقاف رسائل البريد الإلكتروني والرسائل النصية من إعدادات الحساب. أما رموز تسجيل الدخول والتأكيد فتُرسل في كل الأحوال.",
+        "noMarketing": "لا يرسل الموقع رسائل تسويقية."
+      },
+      "automated": {
+        "title": "القرارات الآلية",
+        "engine": "يقارن نظام آلي عناوين الإنترنت ومعرّفات الأجهزة الخاصة بالحسابات، وأنماط مزايداتها، بحثاً عن علامات المزايدة الصورية واستخدام شخص واحد لعدة حسابات. وما يجده يُسجَّل ليطّلع عليه مديرو الموقع.",
+        "restrict": "عندما تكون العلامات ضد حساب خطيرة بما يكفي، يقيّده النظام من تلقاء نفسه: يبقى تسجيل الدخول والتصفح ممكنين، لكن لا يمكن المزايدة ولا عرض سيارة للبيع، وتتوقف الحدود القصوى المحدّدة في الحساب عن المزايدة. النظام لا يحظر أي حساب أبداً.",
+        "review": "يراجع مدير ما وجده النظام، فيؤكّده أو يرفضه. وإذا رفضه رُفع التقييد.",
+        "strikes": "وبمعزل عن ذلك، الحساب الذي سُجّلت عليه مخالفتان خلال سنة واحدة يُعلَّق تلقائياً إلى أن يراجعه مدير.",
+        "ask": "إذا قُيّد حسابك وترى أن ذلك خطأ، فاكتب إلينا على بيانات الاتصال المذكورة في هذه الصفحة."
+      },
+      "processors": {
+        "title": "مزوّدو الخدمات الخارجيون",
+        "intro": "ينقل الموقع معلومات إلى هؤلاء المزوّدين الخارجيين، لكلٍّ منهم ما تتطلبه مهمته فقط:",
+        "list": {
+          "email": "البريد الإلكتروني: SendGrid. يتلقى بريدك الإلكتروني ومحتوى الرسائل التي يرسلها الموقع إليك.",
+          "sms": "الرسائل النصية: Twilio. يتلقى رقم هاتفك ومحتوى الرسائل النصية التي يرسلها الموقع إليك.",
+          "payment": "المدفوعات: مزوّد خدمات دفع. يتلقى بيانات البطاقة من متصفحك مباشرة، وينفّذ عمليات الحجز والخصم التي يطلبها الموقع. اسم المزوّد:",
+          "storage": "تخزين الملفات: مزوّد تخزين يحفظ الملفات المرفوعة إلى الموقع. اسم المزوّد:",
+          "cloudflare": "Cloudflare: من المخطط أن يقف أمام الموقع، فتمرّ عبره حركة الاتصال بالموقع، ومنها عنوان الإنترنت الخاص بك. وقد تُفعَّل حمايته من البرامج الآلية (Turnstile) في نماذج تسجيل الدخول.",
+          "registry": "سجل المركبات الحكومي (data.gov.il): يرسل إليه الموقع رقم لوحة السيارة للبحث عن بياناتها. لا يُرسل إلا رقم اللوحة."
+        },
+        "abroad": "هل تُنقل معلومات إلى خارج إسرائيل، وإلى أين، وعلى أي أساس: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "cookies": {
+        "title": "ملفات تعريف الارتباط وتخزين المتصفح",
+        "session": "يضع الموقع ملف تعريف ارتباط واحداً، وهو ضروري: يبقيك مسجّلاً دخولك. لا تستطيع السكربتات في الصفحة قراءته. ينتهي تسجيل الدخول بعد 7 أيام من عدم الاستخدام، وبعد 30 يوماً في كل الأحوال، وفور تسجيل خروجك أو تغيير كلمة المرور.",
+        "local": "يحفظ التخزين المحلي في المتصفح شيئين: اللغة التي اخترتها، ومعرّف الجهاز العشوائي المذكور أعلاه.",
+        "none": "لا يضع الموقع ملفات تعريف ارتباط إعلانية، ولا ملفات تعريف ارتباط تحليلية."
+      },
+      "security": {
+        "title": "كيف تُحمى المعلومات",
+        "intro": "هذه هي الوسائل المطبّقة فعلاً:",
+        "list": {
+          "passwords": "تُحفظ كلمات المرور مجزّأة (hash) بخوارزمية Argon2id فقط؛ ولا يستطيع الموقع استرجاعها.",
+          "session": "لا تستطيع السكربتات في الصفحة قراءة ملف تعريف ارتباط الدخول (httpOnly)، ولا تحفظ قاعدة بيانات الموقع إلا تجزئة له.",
+          "twoStep": "مفاتيح تسجيل الدخول بخطوتين تُحفظ مشفّرة.",
+          "documents": "الملفات الخاصة، مثل مستندات التوثيق ومستندات الصفقة، ليس لها عنوان عام؛ ولا تُقدَّم إلا عبر روابط موقّعة تنتهي صلاحيتها بعد وقت قصير.",
+          "cards": "أرقام البطاقات لا يحفظها الموقع ولا تصل إلى خوادمه.",
+          "photos": "تُزال من الصور بياناتها المضمّنة عند رفعها."
+        }
+      },
+      "rights": {
+        "title": "حقوقك، وكيف تمارسها",
+        "self": "يمكنك رؤية بياناتك في إعدادات الحساب، وأن تغيّر هناك بريدك الإلكتروني ورقم هاتفك وكلمة المرور واللغة وصورة الملف الشخصي وخيارات الإشعارات.",
+        "requests": "لطلب الاطلاع على المعلومات المحفوظة عنك، أو تصحيحها، أو حذفها، راسل مشغّل الموقع:",
+        "deletion": "عند حذف الحساب تُمحى منه البيانات التي تعرّف بك: الاسم، البريد الإلكتروني، رقم الهاتف، كلمة المرور، الصورة، بطاقات الدفع وجلسات الدخول الفعّالة. وتبقى مزايداتك ومبيعاتك ورسومك محفوظة بدون هذه البيانات. لا يمكن حذف الحساب ما دام له مزاد مفتوح، أو مزايدة في مزاد مفتوح، أو صفقة جارية، أو رسم لم يُسوَّ.",
+        "legal": "صياغة حقوقك وفق قوانين حماية الخصوصية في إسرائيل، والمدة التي يُرد فيها على الطلب: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "legalBasis": {
+        "title": "الأساس القانوني",
+        "pending": "الأساس القانوني للاحتفاظ بالمعلومات واستخدامها، وهل عليك واجب قانوني بتقديمها: يستكمل المستشار القانوني للموقع هذا البند قبل الإطلاق."
+      },
+      "changes": {
+        "title": "تغيير هذه السياسة",
+        "text": "عندما تتغيّر هذه السياسة تُنشر النسخة الجديدة في هذه الصفحة مع تاريخها."
+      }
+    },
+    "accessibility": {
+      "pageTitle": "بيان إتاحة الوصول",
+      "title": "بيان إتاحة الوصول",
+      "lead": "ما الذي أُنجز ليتمكن الأشخاص ذوو الإعاقة من استخدام الموقع، وما الذي ما زال محدوداً، وبمن تتصل إذا واجهت مشكلة.",
+      "standard": {
+        "title": "المعيار الذي يسعى الموقع إلى استيفائه",
+        "text": "يسعى الموقع إلى استيفاء المعيار الإسرائيلي 5568 وإرشادات WCAG 2.1 بالمستوى AA.",
+        "status": "لم يفحص الموقعَ بعدُ خبير خارجي في إتاحة الوصول. لذلك يصف هذا البيان ما أُنجز، ولا يقرّر أن الموقع يستوفي المعيار كاملاً."
+      },
+      "done": {
+        "title": "ما الذي أُنجز",
+        "list": {
+          "keyboard": "يمكن تشغيل الموقع كله من لوحة المفاتيح، مع مؤشر تركيز ظاهر ورابط «تخطَّ إلى المحتوى».",
+          "dialogs": "النوافذ الحوارية والقوائم تُبقي التركيز داخلها ما دامت مفتوحة، وتعيده عند إغلاقها، وتُغلق بمفتاح Escape.",
+          "forms": "لكل حقل في النماذج تسمية تستطيع التقنيات المساعدة قراءتها، ويُعلَن عن الأخطاء.",
+          "headings": "لكل صفحة عنوان صفحة خاص بها وعنوان رئيسي واحد.",
+          "live": "المزايدات الجديدة وحالة الاتصال والرسائل الجديدة تُعلَن لقارئات الشاشة فور حدوثها.",
+          "direction": "تُعرض العبرية والعربية من اليمين إلى اليسار والإنجليزية من اليسار إلى اليمين، ويمكن تبديل اللغة في أي لحظة.",
+          "motion": "يحترم الموقع إعداد «تقليل الحركة» في جهازك.",
+          "contrast": "فُحص تباين النصوص في الصفحات الرئيسية آلياً وفق المستوى AA.",
+          "targets": "عناصر التحكم الرئيسية لا يقل حجمها عن 44 بكسل، لتسهيل اللمس.",
+          "images": "للصور نصوص بديلة."
+        }
+      },
+      "limits": {
+        "title": "قيود معروفة",
+        "intro": "هذه الأجزاء ليست متاحة بالكامل بعد:",
+        "list": {
+          "photos": "صور السيارات التي يرفعها البائعون لها نص بديل عام فقط (عنوان السيارة)، لا وصف لما يظهر في كل صورة.",
+          "pdf": "ملفات PDF التي يرفعها المستخدمون قد لا تكون متاحة الوصول.",
+          "overlay": "النصوص المعروضة فوق الصور وفوق تدرّجات الألوان، كما في بطاقات المزادات، لم يشملها فحص التباين الآلي.",
+          "audit": "لم يفحص الموقعَ بعدُ خبير خارجي في إتاحة الوصول، ولم يُختبر مع أشخاص يستخدمون تقنيات مساعدة.",
+          "admin": "في أجزاء من منطقة مديري الموقع نصوص بالإنجليزية لم تُترجم."
+        }
+      },
+      "contact": {
+        "title": "التبليغ عن مشكلة في إتاحة الوصول",
+        "intro": "إذا واجهت مشكلة في إتاحة الوصول في الموقع، فاتصل بمنسّق إتاحة الوصول:",
+        "include": "يفيد أن تذكر الصفحة التي حدثت فيها المشكلة، وما كنت تحاول فعله، والمتصفح والتقنية المساعدة اللذين تستخدمهما.",
+        "answer": "سيُرَدّ على كل طلب.",
+        "responseTime": "المدة التي يُرد فيها على الطلب: يستكملها صاحب الموقع قبل الإطلاق.",
+        "support": "يستطيع المستخدم المسجّل دخوله أيضاً فتح طلب دعم."
+      },
+      "premises": {
+        "title": "إتاحة الوصول في مقر المشغّل",
+        "pending": "هل يستقبل المشغّل الجمهور في مقره، وما ترتيبات إتاحة الوصول هناك: يستكملها صاحب الموقع قبل الإطلاق."
+      },
+      "date": {
+        "title": "تاريخ البيان",
+        "text": "حُدّث هذا البيان آخر مرة في التاريخ المبيّن هنا."
+      }
+    }
+  }
+}

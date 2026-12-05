@@ -1,0 +1,2152 @@
+{
+  "common": {
+    "appName": "Market Auction",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success",
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "save": "Save",
+    "delete": "Delete",
+    "edit": "Edit",
+    "close": "Close",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "search": "Search",
+    "filter": "Filter",
+    "all": "All",
+    "yes": "Yes",
+    "no": "No",
+    "confirm": "Confirm",
+    "remove": "Remove",
+    "add": "Add",
+    "update": "Update",
+    "create": "Create",
+    "view": "View",
+    "select": "Select",
+    "required": "Required",
+    "optional": "Optional",
+    "open": "Open",
+    "refresh": "Refresh",
+    "saving": "Saving...",
+    "skipToContent": "Skip to content"
+  },
+  "nav": {
+    "live": "Live",
+    "upcoming": "Upcoming",
+    "results": "Results",
+    "watchlist": "Watchlist",
+    "sellViaAuction": "Sell via Auction",
+    "contactSupport": "Contact Support",
+    "account": "Account",
+    "admin": "Admin",
+    "signOut": "Sign out",
+    "login": "Login",
+    "register": "Register",
+    "hi": "Hi, {{name}}",
+    "myActivity": "My activity",
+    "notifications": "Notifications",
+    "billing": "Payments",
+    "deals": "My deals",
+    "verification": "Verification",
+    "howItWorks": "How it works"
+  },
+  "auth": {
+    "suspendedNotice": "Your account is suspended. You can browse the site, but bidding and creating auctions are disabled until an administrator reactivates your account.",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "fullName": "Full name",
+    "phone": "Phone number",
+    "emailLogin": "Email login",
+    "phoneLogin": "Phone login",
+    "signInWithEmailPassword": "Sign in with email/password or phone + SMS code.",
+    "signingIn": "Signing in...",
+    "signInButton": "Sign in",
+    "registering": "Registering...",
+    "registerButton": "Register",
+    "showPassword": "Show",
+    "hidePassword": "Hide",
+    "sendLoginCode": "Send login code",
+    "sending": "Sending...",
+    "verificationCode": "Verification code",
+    "verifyAndSignIn": "Verify and sign in",
+    "verifying": "Verifying...",
+    "loginCodeSent": "Login code sent via SMS.",
+    "newHere": "New here?",
+    "createAccount": "Create an account",
+    "alreadyHaveAccount": "Already have an account?",
+    "signInLink": "Sign in",
+    "needCode": "Need a code?",
+    "verifyAccount": "Verify your account",
+    "phoneRequired": "Phone number is required.",
+    "codeRequired": "Verification code is required.",
+    "passwordPolicy": "Password must be at least 8 characters with upper and lower case letters, a number and a symbol",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "loginFailed": "Login failed",
+    "registrationFailed": "Registration failed",
+    "failedToSendCode": "Failed to send code",
+    "phoneLoginFailed": "Phone login failed",
+    "weWillSendSMS": "We will send an SMS code to verify it.",
+    "accountCreatedEmailNotSent": "Account created, but verification email could not be sent.",
+    "resendVerification": "Resend verification",
+    "forgotPassword": "Forgot password?",
+    "passwordResetCodeSent": "If an account exists, you will receive a password reset code shortly.",
+    "passwordResetRequestFailed": "Could not start password reset. Please try again.",
+    "passwordResetFailed": "Password reset failed. Please check the code and try again.",
+    "resetPassword": "Reset password",
+    "newPassword": "New password",
+    "sendResetCode": "Send reset code",
+    "verificationFailed": "Verification failed."
+  },
+  "home": {
+    "title": "Car Auction Marketplace",
+    "subtitle": "Browse live, upcoming, and ended car auctions. Sign in to bid, save favorites, and report listings.",
+    "liveNow": "Live Now",
+    "refreshing": "Refreshing...",
+    "liveAuctionsClimbing": "Live auctions climbing now",
+    "realTimeBids": "Real-time bids, synchronized countdowns",
+    "noLiveAuctions": "No live auctions yet. Be the first to launch one.",
+    "upcoming": "Upcoming",
+    "scheduledDrops": "Scheduled drops",
+    "notifyBookmark": "Notify and bookmark tomorrow's inventory",
+    "noUpcomingAuctions": "No upcoming auctions yet — stay tuned.",
+    "recentlyEnded": "Recently Ended",
+    "addToWatchlist": "Add to watchlist",
+    "removeFromWatchlist": "Remove from watchlist",
+    "inWatchlist": "In watchlist",
+    "pleaseLogInWatchlist": "Please log in to manage your watchlist.",
+    "couldNotUpdateWatchlist": "Could not update watchlist",
+    "ended": "Ended",
+    "left": "left",
+    "bidderMomentum": "Most Active Auctions",
+    "bids": "bids",
+    "communitySignals": "Community Signals",
+    "currentBid": "Current bid",
+    "finalPrice": "Final price",
+    "liveAuctions": "Live Auctions",
+    "leaderboard": {
+      "top3": "Top 3",
+      "bidsPlaced": "{{count}} bids placed",
+      "currentPrice": "Current price",
+      "empty": "Rankings will appear once auctions start receiving bids."
+    },
+    "activityEmpty": "Live activity will appear here as bids come in.",
+    "noRecentResults": "No ended auctions yet.",
+    "howItWorks": {
+      "title": "How it works",
+      "link": "Read the full guide",
+      "steps": {
+        "find": {
+          "title": "Find a car",
+          "text": "Browse the auctions running now and the ones about to open. A car's details come from the national vehicle registry."
+        },
+        "bid": {
+          "title": "Bid with a refundable deposit",
+          "text": "The deposit is blocked on your card, not charged, and released if you do not win."
+        },
+        "complete": {
+          "title": "Complete the sale with the seller",
+          "text": "You pay the seller directly when ownership is transferred. The site never holds the price of the car."
+        }
+      }
+    }
+  },
+  "auctions": {
+    "liveAuctions": "Live Auctions",
+    "upcomingAuctions": "Upcoming Auctions",
+    "auctionResults": "Auction Results",
+    "auctionControls": "Auction Controls",
+    "exploreAuctions": "Explore auctions",
+    "searchLots": "Search lots",
+    "allCategories": "All categories",
+    "minBid": "Min bid",
+    "maxBid": "Max bid",
+    "createAuction": "Create auction",
+    "auctionGrid": "Auction Grid",
+    "noAuctionsMatch": "No auctions match your filters yet.",
+    "loadMore": "Load more",
+    "joinLiveAuctions": "Join Live Auctions",
+    "failedToLoad": "Failed to load auctions",
+    "sortEndingSoon": "Ending soon",
+    "sortNewest": "Newest first",
+    "sortPriceLowHigh": "Price: low to high",
+    "sortPriceHighLow": "Price: high to low"
+  },
+  "auctionDetail": {
+    "maxBidLabel": "Automatic bidding up to (optional)",
+    "maxBidHint": "We bid for you, one step at a time, only when someone else bids. Nobody sees your maximum.",
+    "maxBidPlaceholder": "Your maximum",
+    "yourMax": "Your automatic maximum: {{amount}}",
+    "maxSaved": "Your automatic maximum is set to {{amount}}.",
+    "outbidByAutoBid": "Another bidder's automatic maximum is higher. You have been outbid.",
+    "youWereOutbid": "You have been outbid. Bid again to take the lead back.",
+    "enterAmountOrMax": "Enter a bid or a maximum.",
+    "youAreLeading": "You are the highest bidder. You can still change your automatic maximum.",
+    "updateMax": "Update maximum",
+    "buyNow": "Buy now for {{amount}}",
+    "buyNowConfirm": "Buy this car now for {{amount}}? The auction ends immediately.",
+    "buying": "Buying...",
+    "failedToBuyNow": "Could not complete the purchase.",
+    "reserveNotMet": "Reserve price not met yet",
+    "reserveMet": "Reserve price met",
+    "automaticBid": "automatic",
+    "lot": "Lot",
+    "liveAuction": "Live Auction",
+    "sold": "Sold",
+    "ended": "Ended",
+    "suspended": "Auction suspended",
+    "suspendedMessage": "This auction is temporarily suspended by an administrator. Bidding is disabled until it is resumed.",
+    "highestBid": "Highest bid",
+    "leadingBidder": "Leading bidder",
+    "anonymousBidder": "Anonymous bidder",
+    "timeRemaining": "Time remaining",
+    "totalBids": "Total bids",
+    "watchingNow": "Watching now: {{count}}",
+    "extendedDueToLateBid": "Auction extended due to a late bid",
+    "you": "You",
+    "endsIn": "Ends in",
+    "startsIn": "Starts in",
+    "adminOverride": "Admin override",
+    "loadingAuction": "Loading auction...",
+    "plate": "Plate",
+    "year": "Year",
+    "mileage": "Mileage",
+    "roadworthy": "Roadworthy",
+    "reportedDamage": "Reported damage",
+    "clear": "Clear",
+    "ownership": "Ownership",
+    "licenseValid": "License valid",
+    "highBid": "High Bid",
+    "currentBid": "Current Bid",
+    "openingBid": "Opening Bid",
+    "finalPrice": "Final Price",
+    "startingBid": "Starting Bid",
+    "startingAt": "Starting at",
+    "bids": "Bids",
+    "start": "start",
+    "bidsCount": "{{count}} bids",
+    "bidsCount_one": "{{count}} bid",
+    "bidsCount_other": "{{count}} bids",
+    "placeBid": "Place Bid",
+    "enterAmount": "Enter amount",
+    "min": "Min",
+    "placingBid": "Placing bid...",
+    "pleaseLogInBid": "Please log in to place a bid",
+    "cannotBidOwn": "You cannot bid on your own auction",
+    "cannotBidAsAdmin": "Administrator accounts cannot place bids",
+    "biddingUnavailable": "This auction's seller could not be verified, so bidding is disabled",
+    "failedToPlaceBid": "Failed to place bid",
+    "bidHistory": "Recent bids",
+    "noBidsYet": "No bids yet.",
+    "bidder": "Bidder",
+    "winner": "Winner",
+    "chatWithSeller": "Chat with seller",
+    "chatWithWinner": "Chat with winner",
+    "chatWithSellerWinner": "Chat with seller (winner only)",
+    "openChat": "Open Chat",
+    "closeChat": "Hide chat",
+    "messageWinner": "Message the winner",
+    "sendMessage": "Send message",
+    "typeMessage": "Type a message...",
+    "sending": "Sending...",
+    "reportIncorrectDetails": "Report incorrect details",
+    "reportFraudScam": "Report fraud / scam",
+    "reportNoCompletion": "Report no completion of deal",
+    "ownerActions": "Owner actions",
+    "requestDataCorrection": "Request data correction",
+    "requestCarRemoval": "Request car removal",
+    "cancelAuction": "Cancel auction",
+    "within1Hour": "within 1 hour",
+    "cancelAuctionDescription": "You can cancel this auction within 1 hour of publishing. Bids will be preserved for audit.",
+    "keepRunning": "Keep running",
+    "confirmCancel": "Confirm cancel",
+    "cancelAuctionConfirm": "Are you sure you want to cancel this auction? This action cannot be undone.",
+    "cancelling": "Cancelling...",
+    "editCarDetails": "Edit car (description & images)",
+    "editCarTooltip": "Only description and images can be edited",
+    "editCarDescription": "Only description and images can be edited.",
+    "description": "Description",
+    "images": "Images",
+    "imageUrls": "Image URLs (one per line, max 10)",
+    "updateCar": "Update Car",
+    "updating": "Updating...",
+    "saveChanges": "Save changes",
+    "createTicket": "Create Ticket",
+    "ticketReason": "Reason",
+    "creatingTicket": "Creating ticket...",
+    "requestAuctionRemoval": "Request auction removal",
+    "requestAuctionRemovalDescription": "This request will be sent to an administrator for review.",
+    "requestSent": "Request sent",
+    "submitRequest": "Submit request",
+    "cancellationViaTicket": "Cancellation available via support ticket only",
+    "auctionSold": "Auction sold",
+    "auctionEnded": "Auction ended",
+    "liveUpdates": "Live updates every 5s",
+    "liveUpdatesInstant": "Live updates",
+    "forceCancelAdmin": "Cancel auction (admin)",
+    "removeCarAdmin": "Remove car (admin)",
+    "errors": {
+      "failedToLoad": "Failed to load auction",
+      "failedToCancel": "Failed to cancel auction",
+      "failedToUpdateCar": "Failed to update car",
+      "failedToSubmitRequest": "Failed to submit request",
+      "carNotFound": "Car not found for this auction.",
+      "failedToRemoveCar": "Failed to remove car",
+      "listingLocked": "This listing already has bids, so its details can no longer be changed."
+    },
+    "reportModal": {
+      "titleIncorrect": "Report incorrect details",
+      "titleFraud": "Report fraud or scam",
+      "titleNoCompletion": "Report no completion of deal",
+      "description": "Provide details so our team can review this auction.",
+      "describeIssue": "Describe the issue...",
+      "submitReport": "Submit report",
+      "sent": "Sent",
+      "reasonRequired": "Reason is required",
+      "failedToSubmit": "Failed to submit report"
+    },
+    "noDescription": "The seller has not provided a description for this car.",
+    "notAvailable": "Not available",
+    "color": "Color",
+    "fuelType": "Fuel type",
+    "hand": "Hand",
+    "vin": "VIN",
+    "commercialName": "Commercial name",
+    "confirmLargeBid": "{{amount}} is far above the current price of {{price}}. A bid cannot be taken back. Place it?",
+    "depositHeld": "Your refundable deposit of {{amount}} is in place for this auction.",
+    "depositNeeded": "Bidding needs a refundable deposit of {{amount}}. It is blocked on your card, not charged, and released if you do not win.",
+    "placeBidWithDeposit": "Hold {{amount}} deposit and place bid",
+    "featureListing": "Feature this listing ({{amount}})",
+    "featureConfirm": "Feature this listing for {{amount}}? Your card on file will be charged now.",
+    "featureFailed": "The listing could not be featured.",
+    "featuredNow": "This listing is featured: it is shown ahead of the others while it runs.",
+    "verifiedDealer": "Verified dealer: {{name}}",
+    "featureListingIncluded": "Feature this listing (included in your plan)",
+    "featureIncludedConfirm": "Feature this listing? It is included in your dealer plan, so nothing is charged.",
+    "connection": {
+      "live": "Live: updates arrive the moment they happen",
+      "reconnecting": "Reconnecting: prices refresh every few seconds",
+      "polling": "Prices refresh every few seconds"
+    },
+    "countdown": {
+      "lastMinute": "Less than a minute left",
+      "timeExtended": "Time extended"
+    },
+    "announce": {
+      "newBid": "New highest bid: {{amount}}"
+    },
+    "standing": {
+      "leading": "You are leading",
+      "outbid": "You were outbid"
+    },
+    "deposit": {
+      "title": "Before your first bid: a refundable deposit",
+      "howItWorks": "How it works",
+      "steps": {
+        "blocked": "{{amount}} is blocked on your card. It is not charged.",
+        "released": "If you do not win, it is released automatically when the auction ends.",
+        "won": "If you win, it covers your commission and the rest is released."
+      },
+      "addCard": "Add a card",
+      "addCardHint": "You need a card on file before you can bid. Add one, then come back to this page to place your bid."
+    },
+    "seller": {
+      "title": "About the seller",
+      "identityVerified": "Identity verified",
+      "registryVerified": "Vehicle details verified with the registry",
+      "completedSales_one": "{{count}} completed sale here",
+      "completedSales_other": "{{count}} completed sales here",
+      "memberSince": "Member since {{date}}",
+      "directPayment": "The site never holds the price of the car: the buyer pays the seller directly when ownership is transferred."
+    },
+    "share": {
+      "button": "Share",
+      "copied": "Link copied",
+      "failed": "The link could not be shared."
+    },
+    "confirm": {
+      "placeLargeBid": "Yes, place the bid",
+      "buyNow": "Yes, buy now",
+      "feature": "Yes, feature it"
+    },
+    "gallery": {
+      "showPhoto": "Show photo {{number}} of {{total}}"
+    }
+  },
+  "createAuction": {
+    "reservePrice": "Reserve price (optional)",
+    "reservePriceHint": "Kept secret. If bidding ends below it, the car is not sold.",
+    "buyNowPrice": "Buy-now price (optional)",
+    "buyNowPriceHint": "A buyer can end the auction at once by paying this price.",
+    "title": "Create new auction",
+    "section1Title": "Identify your car",
+    "section1Description": "Enter the plate number and verify to load car details from the government database.",
+    "section2Title": "Photos & details",
+    "section2Description": "Add images and complete the remaining details.",
+    "platePlaceholder": "e.g. 1234567",
+    "plateNumber": "Plate number",
+    "lookup": "Lookup",
+    "looking": "Looking...",
+    "category": "Category",
+    "select": "Select",
+    "brand": "Brand",
+    "modelName": "Trade name",
+    "year": "Year",
+    "mileage": "Mileage (km)",
+    "color": "Color",
+    "fuelType": "Fuel type",
+    "vin": "VIN",
+    "modelCode": "Model Code",
+    "hand": "Ownership hand (number of previous owners)",
+    "description": "Description",
+    "images": "Images (up to 10)",
+    "imagesCount": "{{count}}/10",
+    "pasteImageUrl": "Paste image URL",
+    "addUrl": "Add URL",
+    "upload": "Upload",
+    "base64Preview": "Preview",
+    "noImagesYet": "No images yet.",
+    "remove": "Remove",
+    "startingBid": "Starting bid (auction)",
+    "startTime": "Start time",
+    "startImmediately": "Start immediately (about 5 minutes after submission)",
+    "startTimeInvalid": "Start time must be at least 1 minute in the future.",
+    "duration": "Duration",
+    "days": "Days",
+    "hours": "Hours",
+    "minutes": "Minutes",
+    "totalDuration": "Total duration: {{duration}}",
+    "durationInvalid": "Duration must be at least 1 minute.",
+    "schedulePreview": "Schedule preview",
+    "starts": "Starts:",
+    "ends": "Ends:",
+    "ownership": "Ownership",
+    "licenseValidUntil": "License valid until",
+    "submitting": "Submitting...",
+    "createAuctionButton": "Create auction",
+    "pleaseLogInFirst": "Please log in first",
+    "addAtLeastOneImage": "Add at least one image",
+    "durationMustBeAtLeast1Minute": "Duration must be at least 1 minute",
+    "startTimeMustBeAtLeast1Minute": "Start time must be at least 1 minute in the future",
+    "failedToCreateAuction": "Failed to create auction",
+    "lookupFailed": "Lookup failed",
+    "pleaseEnterPlateNumber": "Please enter a plate number",
+    "failedToLoadCategories": "Failed to load categories",
+    "filledFromAPI": "Filled from API",
+    "fromAPI": "From API",
+    "notProvidedByAPI": "Not provided by the API",
+    "verifyingPlate": "Verifying plate…",
+    "governmentVerified": "Government verified",
+    "plateNotFoundGovernment": "Plate number not found in government database",
+    "plateFormatInvalid": "Plate number must be 5–8 digits (Israeli format)",
+    "verifyServiceUnavailable": "Plate verification service is unavailable right now. Please try again later.",
+    "verifyConnectionFailed": "Could not reach the verification service. Check your connection and try again.",
+    "verifyTooManyAttempts": "Too many verification attempts. Please wait a minute and try again.",
+    "pleaseVerifyPlateFirst": "Please verify the plate first",
+    "verify": "Verify"
+  },
+  "account": {
+    "title": "Account",
+    "profile": "Profile",
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "updateProfile": "Update Profile",
+    "updating": "Updating...",
+    "tickets": "Tickets",
+    "noTickets": "You have not opened any support tickets yet.",
+    "mySupportTickets": "My Support Tickets",
+    "accountSettings": "Account Settings",
+    "changeEmail": "Change Email",
+    "changePassword": "Change Password",
+    "phoneSms": "Phone & SMS",
+    "change": "Change",
+    "newEmail": "New email",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "emailPlaceholder": "you@example.com",
+    "codePlaceholder": "6-digit code",
+    "phoneNumberE164": "Phone number (E.164)",
+    "phonePlaceholder": "+972XXXXXXXXX",
+    "phoneNotSet": "Not set",
+    "verified": "verified",
+    "pending": "pending",
+    "passwordIsSet": "Password is set",
+    "sendVerificationCode": "Send verification code",
+    "confirming": "Confirming...",
+    "confirmEmailChange": "Confirm email change",
+    "confirmPasswordChange": "Confirm password change",
+    "confirmPhone": "Confirm phone",
+    "preferredLanguage": "Preferred language",
+    "emailUpdated": "Email updated successfully.",
+    "passwordUpdated": "Password updated successfully.",
+    "phoneVerified": "Phone verified successfully.",
+    "verificationCodeSent": "Verification code sent.",
+    "preferencesUpdated": "Preferences updated.",
+    "loginRequired": "Log in to view your account.",
+    "lastLogin": "Last login",
+    "emailAndPasswordRequired": "Email and current password are required.",
+    "passwordsRequired": "Current and new password are required.",
+    "type": "Type",
+    "status": "Status",
+    "created": "Created",
+    "relatedAuction": "Related auction",
+    "lastUpdate": "Last update",
+    "view": "View",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "changePicture": "Change picture",
+    "profilePictureUpdated": "Profile picture updated successfully.",
+    "notifications": {
+      "title": "Notifications",
+      "email": "Email",
+      "emailHint": "Emails tell you when you are outbid, when you win or sell, and when you get a message.",
+      "sms": "Text messages (SMS)",
+      "smsHint": "Texts are sent only when you win or are offered a car.",
+      "alwaysSent": "Sign-in and verification codes are always sent.",
+      "saved": "Saved.",
+      "failed": "Could not save. Please try again."
+    }
+  },
+  "tickets": {
+    "incorrectCarDetails": "Incorrect car details",
+    "fraudOrScam": "Fraud or scam",
+    "requestAuctionStop": "Request auction stop",
+    "requestCarRemoval": "Request car removal",
+    "noCompletionOfDeal": "No completion of deal",
+    "other": "Other",
+    "open": "Open",
+    "inReview": "In review",
+    "waitingForUser": "Waiting for user",
+    "resolved": "Resolved",
+    "rejected": "Rejected",
+    "unknown": "unknown",
+    "attachments": "Attachments",
+    "openAttachment": "Open attachment {{index}}",
+    "attachmentAlt": "Attachment {{index}}",
+    "attachmentUnavailable": "Unavailable"
+  },
+  "contactSupport": {
+    "title": "NEED HELP?",
+    "subtitle": "Open a ticket and our team will respond as soon as possible.",
+    "openTicket": "Open a support ticket",
+    "openTicketDescription": "Describe the issue and we will get back to you.",
+    "type": "Type",
+    "reason": "Issue details",
+    "carMakeModel": "Car make / model",
+    "carPlateOrVin": "Plate or VIN (optional)",
+    "auctionRef": "Auction link or ID (optional)",
+    "pleaseDescribeIssue": "Please describe your issue.",
+    "submitting": "Submitting...",
+    "submit": "Submit ticket",
+    "ticketCreated": "Ticket created. You can track it in your account.",
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "attachments": "Attachments (screenshots or photos)",
+    "uploadImages": "Upload images",
+    "attachmentsHint": "You can attach up to 5 images. They are stored securely and shown inside the ticket.",
+    "attachmentUploadFailed": "One of the images could not be uploaded. Please try again."
+  },
+  "watchlist": {
+    "title": "Your watched auctions",
+    "empty": "Your watchlist is empty.",
+    "browseAuctions": "Revisit the lots you track and jump back into bidding instantly."
+  },
+  "admin": {
+    "title": "Admin",
+    "control": "Admin Control",
+    "role": "Role",
+    "loginRequired": "Log in to view platform data.",
+    "description": {
+      "full": "Full control over auctions, users, and system health. Every action is audited."
+    },
+    "commandCenter": "Administrative Command Center",
+    "marketplaceTitle": "Marketplace + Auctions + Users",
+    "commandCenterDesc": "Global pause, manual closes, role and config management all in one panel.",
+    "ticketsNav": "Tickets",
+    "ticketsPanel": {
+      "description": "User support threads and escalation notes.",
+      "viewAuction": "View auction",
+      "table": {
+        "ticket": "Ticket",
+        "user": "User",
+        "auction": "Auction",
+        "lastReply": "Last reply"
+      }
+    },
+    "noTickets": "No tickets yet.",
+    "nav": {
+      "overview": "Overview",
+      "users": "Users",
+      "auctions": "Auctions",
+      "logs": "Logs",
+      "settings": "Settings",
+      "reports": "Reports",
+      "risk": "Risk",
+      "deals": "Deals",
+      "money": "Money",
+      "verification": "Verification"
+    },
+    "stats": {
+      "totalUsers": "Total Users",
+      "totalAuctions": "Total Auctions",
+      "liveAuctions": "Live Auctions",
+      "newUsersToday": "New Users Today"
+    },
+    "serverStatus": {
+      "title": "Server Status",
+      "description": "Health of backend modules and engines."
+    },
+    "users": {
+      "description": "Manage roles, ban, or delete accounts.",
+      "role": "Role",
+      "actions": "Actions",
+      "ban": "Ban",
+      "unban": "Unban"
+    },
+    "auctions": {
+      "description": "Edit, suspend, or delete auctions.",
+      "suspended": "Suspended",
+      "resume": "Resume",
+      "suspend": "Suspend",
+      "delete": "Delete Auction",
+      "table": {
+        "car": "Car",
+        "price": "Price",
+        "ends": "Ends",
+        "winner": "Winner"
+      }
+    },
+    "logs": {
+      "audit": {
+        "title": "Admin Audit Logs",
+        "description": "Every administrative action across the platform.",
+        "actor": "Actor",
+        "target": "Target",
+        "targetTypes": {
+          "user": "User",
+          "systemConfig": "System Settings",
+          "auction": "Auction",
+          "car": "Car",
+          "ticket": "Ticket",
+          "category": "Category"
+        }
+      },
+      "api": {
+        "title": "API Logs",
+        "description": "Car lookups and integration errors.",
+        "code": "Code"
+      }
+    },
+    "settings": {
+      "title": "Server Configuration",
+      "description": "Admins can edit live configuration and global flags.",
+      "pauseAllAuctions": "Pause all auctions",
+      "maintenanceMode": "Maintenance mode",
+      "saveConfig": "Save Config"
+    },
+    "reports": {
+      "title": "Reports & Signals",
+      "description": "Quick indicators pulled from logs and live counters.",
+      "pendingActions": "Pending Actions",
+      "last200Events": "Last 200 admin events",
+      "apiErrors": "API Errors",
+      "recentLookups": "Recent lookups & checks",
+      "liveAuctions": "Live Auctions",
+      "activeBidding": "Active bidding sessions",
+      "pendingTitle": "Pending Actions (last 200 admin events)",
+      "pendingCleared": "Pending Actions (cleared locally)",
+      "errorsTitle": "API Errors (recent lookups & checks)",
+      "errorsCleared": "API Errors (cleared locally)",
+      "liveTitle": "Live Auctions",
+      "liveCleared": "Live Auctions (cleared locally)",
+      "clearedRefresh": "Cleared for this view. Refresh to reload.",
+      "noAdminActions": "No admin actions recorded yet.",
+      "noApiErrors": "No API errors detected.",
+      "noLiveAuctions": "No live auctions at the moment.",
+      "noMessage": "No message",
+      "car": "Car",
+      "endsAt": "Ends at",
+      "current": "Current",
+      "clearView": "Clear view"
+    },
+    "status": {
+      "healthy": "Healthy",
+      "online": "Online",
+      "running": "Running",
+      "draft": "Draft",
+      "paused": "Paused",
+      "cancelled": "Cancelled",
+      "offline": "Offline",
+      "error": "Error",
+      "degraded": "Degraded",
+      "warning": "Warning"
+    },
+    "actions": {
+      "pauseAllAuctions": "Pause All Auctions",
+      "resumeAuctions": "Resume Auctions"
+    },
+    "flash": {
+      "userUpdated": "User updated",
+      "userDeleted": "User deleted",
+      "auctionSuspended": "Auction suspended",
+      "auctionResumed": "Auction resumed",
+      "auctionDeleted": "Auction deleted",
+      "allAuctionsPaused": "All auctions paused",
+      "auctionsResumed": "Auctions resumed",
+      "ticketUpdated": "Ticket updated",
+      "configUpdated": "Configuration updated"
+    },
+    "errors": {
+      "failedToLoad": "Failed to load admin data",
+      "failedToUpdateUser": "Failed to update user",
+      "failedToDeleteUser": "Failed to delete user",
+      "failedToUpdateAuction": "Failed to update auction",
+      "failedToDeleteAuction": "Failed to delete auction",
+      "failedToPause": "Failed to pause auctions",
+      "failedToResume": "Failed to resume auctions",
+      "failedToUpdateTicket": "Failed to update ticket",
+      "failedToUpdateConfig": "Failed to update configuration",
+      "insufficientRole": "Insufficient role"
+    },
+    "confirm": {
+      "deleteUser": "Delete this user?",
+      "deleteAuction": "Delete this auction permanently? Its bids will also be removed. This cannot be undone."
+    },
+    "reasons": {
+      "manualSuspension": "Manual suspension"
+    },
+    "services": {
+      "database": "Database",
+      "auctionEngine": "Auction Engine",
+      "chat": "Chat",
+      "email": "Email (SendGrid)",
+      "sms": "SMS (Twilio)",
+      "payments": "Payments",
+      "media": "File storage"
+    },
+    "risk": {
+      "title": "Risk review",
+      "description": "What the risk engine noticed. Confirm what is fraud, dismiss what is not.",
+      "empty": "Nothing here.",
+      "failedToLoad": "Could not load the risk queue.",
+      "failedToSave": "Could not save the decision.",
+      "notePrompt": "Add a note (optional)",
+      "confirm": "Confirm fraud",
+      "dismiss": "Dismiss",
+      "reopen": "Reopen",
+      "seller": "seller",
+      "score": "Risk score",
+      "byEngine": "Restricted automatically by the risk engine",
+      "memberSince": "Member since",
+      "linkedAccounts": "Other accounts on the same device or address",
+      "noLinked": "None found.",
+      "signalsAbout": "Signals about this account",
+      "seenFrom": "Seen from",
+      "noTraces": "Nothing recorded yet.",
+      "showing": "Showing {{shown}} of {{total}}",
+      "columns": {
+        "signal": "Signal",
+        "accounts": "Accounts",
+        "auction": "Auction",
+        "decision": "Decision"
+      },
+      "filter": {
+        "OPEN": "Open",
+        "CONFIRMED": "Confirmed",
+        "DISMISSED": "Dismissed",
+        "ALL": "All"
+      },
+      "severity": {
+        "CRITICAL": "Critical",
+        "HIGH": "High",
+        "MEDIUM": "Medium",
+        "LOW": "Low"
+      },
+      "signalStatus": {
+        "OPEN": "Open",
+        "CONFIRMED": "Confirmed",
+        "DISMISSED": "Dismissed"
+      },
+      "status": {
+        "ACTIVE": "Active",
+        "LIMITED": "Limited",
+        "UNDER_REVIEW": "Under review",
+        "SUSPENDED": "Suspended",
+        "BANNED": "Banned"
+      },
+      "shared": {
+        "device": "Same device",
+        "ip": "Same address"
+      },
+      "types": {
+        "SELLER_BIDDER_LINK": "Bidder linked to the seller",
+        "LINKED_BIDDERS": "Bidders on one device",
+        "SHILL_BIDDING_RISK": "Possible shill bidder",
+        "SUSPICIOUS_BIDDING_PATTERN": "Two bidders trading bids",
+        "MANY_ACCOUNTS_ONE_DEVICE": "Several accounts on one device"
+      },
+      "explain": {
+        "SELLER_BIDDER_LINK": "A bidder on this auction and its seller share: {{shared}}.",
+        "LINKED_BIDDERS": "Two bidders on this auction use the same device.",
+        "SHILL_BIDDING_RISK": "Bid on {{auctionsWithSeller}} of this seller's auctions ({{auctionsTotal}} auctions in all) and never won one.",
+        "SUSPICIOUS_BIDDING_PATTERN": "These two placed {{pairBids}} of the {{bids}} bids ({{percent}}%) and took the lead from each other {{turns}} times.",
+        "MANY_ACCOUNTS_ONE_DEVICE": "{{accounts}} accounts were used from one device."
+      },
+      "activity": {
+        "bids": "{{bids}} bids on {{auctions}} auctions",
+        "won": "Auctions won: {{count}}",
+        "listed": "Auctions listed: {{count}}"
+      },
+      "actions": {
+        "MARK_SAFE": "Mark safe",
+        "LIMIT": "Limit",
+        "UNDER_REVIEW": "Hold for review",
+        "SUSPEND": "Suspend",
+        "BAN": "Ban"
+      },
+      "trace": {
+        "device": "Device",
+        "ip": "Address"
+      },
+      "strikes": "Sales that fell through because of this account: {{count}}"
+    },
+    "deals": {
+      "title": "Deals",
+      "description": "Sales after an auction. A reported deal waits here for your decision.",
+      "failedToLoad": "Could not load the deals.",
+      "failedToSave": "Could not save the decision.",
+      "empty": "Nothing here.",
+      "secondChance": "second chance",
+      "reportedBy": "Reported by {{side}}:",
+      "notePlaceholder": "Note for the record (optional)",
+      "filter": {
+        "disputed": "Reported",
+        "open": "In progress",
+        "all": "All"
+      },
+      "outcome": {
+        "completed": "The sale happened",
+        "buyer_fault": "Buyer at fault",
+        "seller_fault": "Seller at fault",
+        "no_fault": "Nobody at fault"
+      }
+    },
+    "money": {
+      "title": "Fees and deposits",
+      "description": "These numbers are what the site charges. A change applies to deals that complete after it (commissions are worked out when a deal completes) and to deposits placed after it.",
+      "schedule": "Fee schedule",
+      "failedToLoad": "Could not load the fee schedule.",
+      "failedToSave": "Could not save the changes.",
+      "save": "Save changes",
+      "discard": "Discard changes",
+      "saved": "Saved.",
+      "fixErrors": "Fix the marked fields to save.",
+      "summary": {
+        "title": "Collected so far",
+        "kind": "Fee",
+        "paid": "Collected",
+        "pending": "Being collected",
+        "failed": "Not collected",
+        "count": "Fees: {{n}}",
+        "total": "Total",
+        "empty": "No fees have been charged yet.",
+        "waived": "Waived fees: {{n}}, worth {{amount}}",
+        "failedToLoad": "Could not load the summary."
+      },
+      "kind": {
+        "buyer_commission": "Buyer commission",
+        "seller_commission": "Seller commission",
+        "buyer_cancellation": "Buyer cancellation (deposit kept)",
+        "seller_cancellation": "Seller cancellation",
+        "featured_listing": "Featured listing",
+        "subscription": "Dealer plan"
+      },
+      "enabled": {
+        "label": "Charge deposits and fees",
+        "on": "On",
+        "off": "Off",
+        "provider": "Payment provider:",
+        "noProvider": "No payment provider is configured.",
+        "sandbox": "This is a test provider: it takes no real money.",
+        "noProviderWarning": "Deposits and fees cannot be switched on until a payment provider is configured."
+      },
+      "tiers": {
+        "title": "Deposit to bid",
+        "hint": "The refundable deposit blocked on a bidder's card, by the price of the car.",
+        "upTo": "Car price up to",
+        "deposit": "Deposit",
+        "above": "Any price above that",
+        "add": "Add a tier"
+      },
+      "commission": {
+        "title": "Commissions",
+        "hint": "A percent of the sale price, never less than the minimum and never more than the maximum.",
+        "buyer": "Buyer commission",
+        "seller": "Seller commission",
+        "rate": "Rate",
+        "min": "Minimum",
+        "max": "Maximum"
+      },
+      "deadlines": {
+        "title": "Deadlines",
+        "dealDays": "Days to complete a sale after the auction",
+        "secondChanceHours": "Hours the next bidder has to take the car when the winner backs out",
+        "days": "days",
+        "hours": "hours"
+      },
+      "vat": {
+        "title": "VAT",
+        "label": "VAT rate",
+        "hint": "All fees include VAT."
+      },
+      "featured": {
+        "title": "Featured listings",
+        "label": "Fee for featuring a listing",
+        "hint": "0 turns featured listings off."
+      },
+      "plans": {
+        "title": "Dealer plans",
+        "hint": "Monthly plans a verified dealer can subscribe to. With no plans, subscriptions are off.",
+        "empty": "No dealer plans.",
+        "untitled": "New plan",
+        "remove": "Remove plan",
+        "name": "Plan name",
+        "id": "Plan ID",
+        "idHint": "Lowercase letters, digits and hyphens. Subscriptions are tied to this ID, so do not change it once dealers have subscribed.",
+        "monthlyFee": "Fee per period",
+        "periodHint": "A period is 30 days.",
+        "featuredPerMonth": "Featured listings included in each period",
+        "sellerCommission": "Seller commission for subscribers",
+        "add": "Add a plan"
+      },
+      "confirm": {
+        "on": "Switching this on means bidders need a card and a deposit from now on.",
+        "off": "Switching this off stops deposits and fees for new bids; what is already owed stays owed.",
+        "yesOn": "Switch on and save",
+        "yesOff": "Switch off and save"
+      },
+      "errors": {
+        "required": "Required",
+        "wholeShekels": "Enter whole shekels, without decimals",
+        "amountTooLarge": "At most ₪10,000,000",
+        "positiveAmount": "Must be more than 0",
+        "percentFormat": "Enter a percent with at most two decimals, such as 1.5",
+        "rateRange": "Between 0% and 20%",
+        "vatRange": "Between 0% and 50%",
+        "maxBelowMin": "The maximum cannot be lower than the minimum",
+        "duplicateTier": "Another tier already has this price",
+        "tooManyTiers": "At most 12 tiers, the last one included",
+        "tooManyPlans": "At most 6 plans",
+        "daysRange": "A whole number from 1 to 60",
+        "hoursRange": "A whole number from 1 to 336",
+        "planIdFormat": "Lowercase letters and digits, with single hyphens between them, up to 40 characters",
+        "planIdDuplicate": "Another plan already uses this ID",
+        "planNameLength": "At most 60 characters",
+        "featuredRange": "A whole number from 0 to 100",
+        "noProvider": "Deposits and fees cannot be switched on while no payment provider is configured."
+      }
+    },
+    "verification": {
+      "title": "Seller verification",
+      "description": "Identity and dealer requests. Look at the documents and decide.",
+      "failedToLoad": "Could not load the verification requests.",
+      "failedToSave": "Could not save the decision.",
+      "empty": "Nothing here.",
+      "filter": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "all": "All"
+      },
+      "setting": {
+        "label": "Private sellers must verify their identity before listing",
+        "hint": "Dealers are not affected: they are checked when they become dealers.",
+        "failedToSave": "Could not save the setting.",
+        "uploadsOff": "File uploads are off, so nobody could send in a document. Turn uploads on first."
+      },
+      "account": "Account",
+      "entered": "What they entered",
+      "role": {
+        "user": "User",
+        "dealer": "Dealer",
+        "admin": "Administrator"
+      },
+      "memberSince": "Account opened {{date}} ({{ago}})",
+      "memberToday": "Account opened today",
+      "details": {
+        "fullName": "Full name",
+        "businessName": "Business name",
+        "businessNumber": "Business number",
+        "licenceNumber": "Trade licence number"
+      },
+      "documents": {
+        "title": "Documents",
+        "open": "Open document {{number}}",
+        "pdf": "PDF",
+        "deleted": "The documents were deleted, 30 days after the decision.",
+        "none": "No documents attached.",
+        "linksExpire": "The links work for 15 minutes. Refresh if a document does not open."
+      },
+      "sent": "Sent {{date}}",
+      "decided": "Decided {{date}}",
+      "note": "Note",
+      "notePlaceholder": "Note to the seller (required to reject)",
+      "noteHint": "The seller sees this note when the request is rejected.",
+      "approve": "Approve",
+      "reject": "Reject",
+      "errors": {
+        "ALREADY_DECIDED": "This request was already decided."
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} Market Auction · Auction-only platform.",
+    "linksLabel": "Site links",
+    "howItWorks": "How it works",
+    "auctions": "Auctions",
+    "contactSupport": "Contact support",
+    "terms": "Terms of use",
+    "privacy": "Privacy policy",
+    "accessibility": "Accessibility statement"
+  },
+  "auctionCard": {
+    "lot": "Lot",
+    "noImage": "No image available",
+    "unverifiedPlate": "Unverified plate",
+    "plate": "Plate {{plate}}",
+    "mileageNA": "Mileage N/A",
+    "mileage": "{{mileage}} km",
+    "highBid": "High Bid",
+    "unknownCar": "Unknown car",
+    "featured": "Featured",
+    "verifiedDealer": "Verified dealer"
+  },
+  "language": {
+    "switch": "Switch Language",
+    "english": "English",
+    "arabic": "العربية",
+    "hebrew": "עברית",
+    "current": "Current language: {{lang}}"
+  },
+  "validation": {
+    "required": "This field is required",
+    "emailInvalid": "Invalid email address",
+    "phoneInvalid": "Invalid phone number",
+    "minLength": "Must be at least {{min}} characters",
+    "maxLength": "Must be at most {{max}} characters",
+    "passwordsDoNotMatch": "Passwords do not match",
+    "mediaRequired": "Please ensure all images are uploaded correctly. Try uploading them again.",
+    "mediaKeyRequired": "Image upload failed. Please try uploading images again.",
+    "mediaUploadFailed": "Failed to upload images. Please try uploading them again using the upload button.",
+    "error": "Validation error occurred",
+    "identityRequired": "Verify your identity before listing a car. You can do it from the Verification page in your account menu."
+  },
+  "messages": {
+    "failedToLoad": "Failed to load messages",
+    "failedToSend": "Failed to send message",
+    "failedToLoadConversations": "Failed to load conversations",
+    "noMessages": "No messages yet. Start the conversation.",
+    "typeMessage": "Type your message",
+    "send": "Send",
+    "sending": "Sending...",
+    "chatWithSeller": "Chat with seller",
+    "chatWithWinner": "Chat with winner",
+    "pleaseLogIn": "Please log in to chat with the seller.",
+    "selectConversation": "Select a conversation to reply to a buyer.",
+    "conversations": "Conversations",
+    "noBuyersYet": "No buyers have messaged you yet.",
+    "selectBuyerConversation": "Select a buyer conversation to view messages.",
+    "winnerContact": "Winner contact",
+    "sellerContact": "Seller contact",
+    "noContactDetails": "No contact details yet.",
+    "loadingContact": "Loading contact…",
+    "participant": "Participant",
+    "phoneUnavailable": "Phone unavailable",
+    "pleaseLogInToChat": "Please log in to start chatting.",
+    "you": "You",
+    "seller": "Seller",
+    "selectConversationToReply": "Select a conversation to reply",
+    "messageCount": "{{count}} message",
+    "messageCount_one": "{{count}} message",
+    "messageCount_other": "{{count}} messages",
+    "autoRefresh": "Messages refresh automatically every few seconds.",
+    "closed": "This sale did not go through. The conversation is closed."
+  },
+  "heroSlider": {
+    "auctionFeature": "AUCTION FEATURE",
+    "auctionResult": "AUCTION RESULT",
+    "bidders": "BIDS",
+    "checkBackSoon": "Check back soon or start a new auction.",
+    "currentBid": "CURRENT BID",
+    "liveAuctionFeature": "LIVE AUCTION FEATURE",
+    "noAuctions": "No published auctions with images yet.",
+    "startingBid": "STARTING BID",
+    "startsOn": "Starts on {{date}}",
+    "upcomingAuction": "UPCOMING AUCTION",
+    "viewAuction": "View auction"
+  },
+  "activity": {
+    "title": "My activity",
+    "subtitle": "Your bids, the cars you won, and the cars you sell.",
+    "tabBids": "My bids",
+    "tabPurchases": "Won",
+    "tabSales": "My sales",
+    "emptyBids": "You haven't placed any bids yet.",
+    "emptyPurchases": "You haven't won an auction yet.",
+    "emptySales": "You haven't listed a car yet.",
+    "myHighest": "My highest bid",
+    "myBidsCount": "Bids: {{count}}",
+    "standing": {
+      "leading": "Leading",
+      "outbid": "Outbid",
+      "won": "Won",
+      "lost": "Lost",
+      "closed": "Closed"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "viewAll": "View my activity",
+    "outbid": "Someone outbid you on {{title}}: {{amount}}",
+    "won": "You won {{title}} for {{amount}}",
+    "sold": "Your {{title}} sold for {{amount}}",
+    "endedNoBids": "Your auction for {{title}} ended without bids",
+    "dealOffer": "The winner backed out. You can buy {{title}} for {{amount}}",
+    "dealConfirmNeeded": "The other side confirmed the sale of {{title}}. Please confirm too",
+    "dealDisputed": "The sale of {{title}} is under review",
+    "dealCompleted": "The sale of {{title}} is completed",
+    "dealCancelled": "The sale of {{title}} was cancelled",
+    "message": "New message about {{title}}"
+  },
+  "money": {
+    "title": "Payments",
+    "subtitle": "Your cards, and what you owe or paid the site. The price of a car is paid directly to its seller, never here.",
+    "goToBilling": "Go to payments",
+    "settleInBilling": "You can sort it out on the payments page.",
+    "unpaidBanner": "A fee could not be collected from your card. Until it is paid you cannot bid or list a car.",
+    "cards": "Payment cards",
+    "noCards": "No card on file yet.",
+    "defaultCard": "In use",
+    "makeDefault": "Use this card",
+    "noProvider": "Card payments are not available yet.",
+    "testMode": "Test mode",
+    "testModeHint": "No real money moves and real cards are refused. Pick one of the test cards below.",
+    "cardNumber": "Card number",
+    "expMonth": "Month",
+    "expYear": "Year",
+    "addCard": "Add card",
+    "cardFailed": "The card could not be added.",
+    "failedToLoad": "Could not load your payments.",
+    "fees": "Fees",
+    "noFees": "No fees so far.",
+    "feeFailedHint": "Your card refused this fee. Change the card if needed, then pay.",
+    "payNow": "Pay now",
+    "receipts": "Receipts",
+    "noReceipts": "No receipts yet.",
+    "receiptNumber": "Receipt no. {{number}}",
+    "includesVat": "incl. VAT {{vat}}",
+    "receiptsNote": "These are payment receipts. Tax invoices are issued separately.",
+    "testCard": {
+      "4242424242424242": "Always approved",
+      "5555555555554444": "Always approved",
+      "4000000000000002": "Refuses everything",
+      "4000000000009995": "Deposit approved, charges refused"
+    },
+    "terms": {
+      "title": "How fees work",
+      "off": "No deposits or fees are charged at the moment.",
+      "intro": "The site never holds the price of a car. It blocks a refundable deposit on a bidder's card and charges a commission when a sale is completed.",
+      "deposit": "Deposit to bid, by the price of the car when you join",
+      "tierUpTo": "Up to {{price}}: {{deposit}}",
+      "tierAbove": "Above that: {{deposit}}",
+      "buyerCommission": "Buyer commission: {{rate}} of the price, at least {{min}} and at most {{max}}, taken from the deposit first.",
+      "sellerCommission": "Seller commission: {{rate}} of the price, at least {{min}} and at most {{max}}.",
+      "cancellation": "A buyer who backs out loses the deposit. A seller who backs out is charged the deposit amount of that car. Both get a strike.",
+      "deadline": "A sale must be completed within {{days}} days of the auction."
+    },
+    "feeKind": {
+      "buyer_commission": "Buyer commission",
+      "seller_commission": "Seller commission",
+      "buyer_cancellation": "Cancellation fee (deposit kept)",
+      "seller_cancellation": "Cancellation fee",
+      "featured_listing": "Featured listing",
+      "subscription": "Dealer plan"
+    },
+    "feeStatus": {
+      "pending": "Being collected",
+      "paid": "Paid",
+      "failed": "Unpaid",
+      "waived": "Waived"
+    },
+    "errors": {
+      "DEPOSIT_REQUIRED": "A refundable deposit is needed before bidding.",
+      "PAYMENT_METHOD_REQUIRED": "Add a payment card first.",
+      "OUTSTANDING_FEES": "You have an unpaid fee. Pay it first.",
+      "CARD_DECLINED": "The card was declined.",
+      "INSUFFICIENT_FUNDS": "The card has insufficient funds.",
+      "INVALID_CARD": "This card cannot be used. Check the number and the expiry date.",
+      "INVALID_SETUP_TOKEN": "The card could not be confirmed. Please enter it again.",
+      "PAYMENTS_UNAVAILABLE": "Payments are temporarily unavailable. Please try again shortly.",
+      "CARD_IN_USE": "This card is securing a deposit, a listing or a deal in progress. Add another card first, or wait until they are finished.",
+      "TOO_MANY_CARDS": "You have reached the number of cards you can keep. Remove one first.",
+      "DEPOSIT_IN_PROGRESS": "Your deposit is being processed. Try again in a moment.",
+      "OFFER_CLOSED": "This offer is no longer open.",
+      "DEAL_NOT_OPEN": "This deal is no longer waiting for the two sides.",
+      "ALREADY_CONFIRMED": "You already confirmed this sale as completed.",
+      "ALREADY_FEATURED": "This listing is already featured.",
+      "FEATURE_NOT_AVAILABLE": "Featured listings are not available at the moment.",
+      "DEALERS_ONLY": "Plans are for verified dealers. Send in your trade licence first.",
+      "ALREADY_SUBSCRIBED": "You already have a plan.",
+      "PLAN_NOT_AVAILABLE": "This plan is not available at the moment.",
+      "NO_SUBSCRIPTION": "You have no plan."
+    },
+    "plan": {
+      "title": "Dealer plan",
+      "intro": "A fixed fee every 30 days for a lower seller commission and a number of featured listings at no extra charge.",
+      "price": "{{amount}} every 30 days, VAT included",
+      "period": "every 30 days, VAT included",
+      "renewsOn": "Renews on {{date}}",
+      "endsOn": "Ends on {{date}} and will not renew",
+      "featuredLeft": "Featured listings left in this period: {{count}}",
+      "featuredIncluded": "Featured listings included in every period: {{count}}",
+      "stop": "Stop renewal",
+      "resume": "Keep renewing",
+      "stopTitle": "Stop the renewal?",
+      "stopBody": "The plan stays in force until {{date}} and is not charged again after that. You can turn the renewal back on until then.",
+      "stopYes": "Yes, stop renewal",
+      "stopNo": "Keep renewing",
+      "take": "Take this plan",
+      "confirmTitle": "Take the {{name}} plan?",
+      "confirmBody": "{{amount}} will be charged now to the card you have in use, and again every 30 days until you stop the renewal.",
+      "confirmYes": "Yes, take the plan",
+      "started": "Your plan has started.",
+      "startedPending": "Your plan was set up. It takes effect once the fee is collected from your card.",
+      "startedUnpaid": "The plan was set up, but your card refused the fee.",
+      "stopped": "The renewal was stopped. The plan runs until {{date}}.",
+      "resumed": "The plan will renew on {{date}}.",
+      "unpaid": "The fee for this period is unpaid, so the plan gives you nothing yet. Pay it in the fees list.",
+      "collecting": "The fee for this period is being collected. The plan takes effect once it is paid.",
+      "withdrawn": "This plan is no longer offered. It gives nothing and will not renew.",
+      "toFees": "Go to the fees list",
+      "dealersOnly": "Plans are for verified dealers.",
+      "getVerified": "Get verified as a dealer",
+      "failed": "That did not work. Please try again."
+    }
+  },
+  "deals": {
+    "title": "My deals",
+    "subtitle": "The sales you are part of after an auction, as buyer or seller.",
+    "empty": "No deals yet. A deal opens when an auction ends with a winner.",
+    "failedToLoad": "Could not load the deal.",
+    "actionFailed": "That did not work. Please try again.",
+    "room": "Deal room",
+    "openRoom": "Open the deal room",
+    "viewOffer": "See the offer made to you",
+    "allDeals": "All my deals",
+    "backToAuction": "Back to the auction",
+    "price": "Sale price",
+    "youAreBuyer": "You are the buyer",
+    "youAreSeller": "You are the seller",
+    "until": "until {{until}}",
+    "confirmed": "Confirmed",
+    "waiting": "Waiting",
+    "theSeller": "The seller",
+    "theBuyer": "The buyer",
+    "buyerSide": "Buyer",
+    "sellerSide": "Seller",
+    "moneyTitle": "Deposit and fees",
+    "deposit": "Deposit",
+    "depositStatus": {
+      "pending": "Being processed",
+      "held": "Blocked on your card",
+      "captured": "Used for the fee, the rest released",
+      "released": "Released",
+      "failed": "Not placed"
+    },
+    "state": {
+      "offered": "Offer",
+      "pending": "In progress",
+      "disputed": "Under review",
+      "completed": "Completed",
+      "cancelled": "Cancelled",
+      "declined": "Not taken"
+    },
+    "outcome": {
+      "confirmed": "Both sides confirmed. The sale is completed.",
+      "confirmed_by_deadline": "Completed: one side confirmed and the other did not object in time.",
+      "admin_completed": "The site's team found that the sale was completed.",
+      "buyer_cancelled": "The buyer cancelled the sale.",
+      "seller_cancelled": "The seller cancelled the sale.",
+      "buyer_fault": "Cancelled: the site's team found the buyer at fault.",
+      "seller_fault": "Cancelled: the site's team found the seller at fault.",
+      "no_fault": "Cancelled by the site's team. Nobody was charged.",
+      "expired": "Neither side confirmed in time. The sale lapsed and nobody was charged.",
+      "offer_declined": "The offer was declined.",
+      "offer_expired": "The offer was not answered in time."
+    },
+    "offer": {
+      "title": "The car can be yours",
+      "body": "The winner of this auction backed out. As the next bidder you can buy the car at your own bid of {{amount}}. The offer is open until {{until}}.",
+      "deposit": "Accepting blocks a refundable deposit of {{amount}} on your card.",
+      "accept": "Accept and buy",
+      "decline": "No, thanks"
+    },
+    "pending": {
+      "title": "Complete the sale",
+      "bodyBuyer": "Contact the seller, see the car, and pay the seller directly when ownership is transferred. Never pay through anyone claiming to be the site.",
+      "bodySeller": "Contact the buyer and arrange the handover. The buyer pays you directly when ownership is transferred.",
+      "deadline": "To be completed by {{until}}.",
+      "youConfirmed": "You confirmed. Waiting for the other side."
+    },
+    "disputed": {
+      "title": "Under review by the site's team",
+      "byYou": "You reported a problem. We will look into it and decide.",
+      "byOther": "The other side reported a problem. We will look into it and may contact you."
+    },
+    "actions": {
+      "confirm": "The car changed hands: confirm the sale",
+      "confirmHint": "When both sides confirm, your commission of {{amount}} is charged.",
+      "confirmHintFree": "The sale is completed when both sides confirm.",
+      "report": "Report a problem",
+      "cancel": "Back out of the sale"
+    },
+    "cancel": {
+      "title": "Back out of this sale?",
+      "costBuyer": "Backing out costs you your deposit of {{amount}} and a strike on your account. Two strikes put the account on hold.",
+      "costSeller": "Backing out costs you a fee of {{amount}} on your card and a strike on your account. Two strikes put the account on hold.",
+      "costFree": "Backing out puts a strike on your account. Two strikes put the account on hold.",
+      "yes": "Yes, back out",
+      "no": "Keep the sale"
+    },
+    "report": {
+      "title": "What happened?",
+      "hint": "Use this when the other side is not going through with the sale. The site's team will decide; the other side sees that you reported, not what you wrote.",
+      "placeholder": "Describe what happened (at least 10 characters)",
+      "send": "Send report"
+    },
+    "documents": {
+      "title": "Documents",
+      "intro": "Once ownership is transferred, put the proof of the transfer here. Both sides and the site's team can see what is added.",
+      "empty": "No documents yet.",
+      "pdf": "PDF",
+      "open": "Open",
+      "added": "The document was added.",
+      "removed": "The document was removed.",
+      "addFailed": "The document could not be added. Please try again.",
+      "removeFailed": "The document could not be removed. Please try again.",
+      "removeConfirm": "Remove this document? The other side will no longer see it.",
+      "removeYes": "Yes, remove",
+      "removeNo": "Keep it",
+      "kind": {
+        "transfer_proof": "Proof of ownership transfer",
+        "other": "Other document"
+      },
+      "by": {
+        "you": "Added by you",
+        "buyer": "Added by the buyer",
+        "seller": "Added by the seller"
+      },
+      "add": {
+        "title": "Add a document",
+        "kind": "Kind of document",
+        "file": "File",
+        "hint": "A photo (JPEG, PNG or WebP) or a PDF, up to 8 MB.",
+        "submit": "Upload",
+        "uploading": "Uploading..."
+      },
+      "errors": {
+        "UNSUPPORTED_FILE_TYPE": "This kind of file is not accepted. Choose a JPEG, PNG or WebP photo, or a PDF.",
+        "FILE_TOO_LARGE": "The file is too large. The limit is 8 MB.",
+        "TOO_MANY_UPLOADS": "Too many uploads in a short time. Wait a little and try again.",
+        "MEDIA_UNAVAILABLE": "Files cannot be uploaded at the moment. Please try again shortly.",
+        "INVALID_UPLOAD": "The uploaded file could not be used. Choose the file again.",
+        "TOO_MANY_DOCUMENTS": "This deal already holds the most documents allowed (10). Remove one first."
+      }
+    },
+    "chat": {
+      "withSeller": "Conversation with the seller",
+      "withBuyer": "Conversation with the buyer"
+    }
+  },
+  "verification": {
+    "title": "Seller verification",
+    "subtitle": "Show who you are, so buyers can trust the cars you put up for sale.",
+    "failedToLoad": "Could not load your verification status.",
+    "privacy": "Your documents are seen only by the site's administrators and are deleted 30 days after the decision.",
+    "requiredToList": "You must verify your identity before you can list a car.",
+    "unavailable": "Verification is not available right now. Please try again later.",
+    "submitted": "Your request was sent. We will let you know once an administrator has reviewed it.",
+    "summary": {
+      "identity": "Identity",
+      "identityVerified": "Verified",
+      "identityNotVerified": "Not verified",
+      "dealer": "Dealer account",
+      "dealerVerified": "Verified dealer",
+      "dealerNamed": "Verified dealer · {{name}}",
+      "dealerNone": "Not a dealer",
+      "underReview": "Under review"
+    },
+    "identity": {
+      "title": "Verify my identity",
+      "intro": "For private sellers. Attach a photo of your ID card (תעודת זהות) or of your driving licence."
+    },
+    "dealer": {
+      "title": "I am a dealer",
+      "intro": "For car dealerships. Attach your vehicle trade licence (רישיון סחר) and your business registration certificate.",
+      "alsoIdentity": "Being approved as a dealer verifies your identity as well."
+    },
+    "fields": {
+      "fullName": "Full name (as written on the document)",
+      "businessName": "Business name",
+      "businessNumber": "Business number",
+      "businessNumberHint": "4 to 20 characters: English letters, digits, - or /.",
+      "licenceNumber": "Trade licence number",
+      "licenceNumberHint": "4 to 30 characters: English letters, digits, - or /."
+    },
+    "documents": {
+      "label": "Documents",
+      "hint": "Up to 4 files: JPEG, PNG, WebP or PDF, at most 8 MB each.",
+      "choose": "Choose files",
+      "addMore": "Add another file",
+      "remove": "Remove {{name}}",
+      "size": "{{size}} MB"
+    },
+    "submit": {
+      "send": "Send for review",
+      "uploading": "Uploading document {{current}} of {{total}}…",
+      "sending": "Sending the request…"
+    },
+    "validation": {
+      "fullName": "Enter your full name.",
+      "businessName": "Enter the business name (at least 2 characters).",
+      "businessNumber": "The business number must be 4 to 20 characters: English letters, digits, - or /.",
+      "licenceNumber": "The licence number must be 4 to 30 characters: English letters, digits, - or /.",
+      "noFiles": "Attach at least one document.",
+      "tooManyFiles": "You can attach up to 4 documents.",
+      "fileTooLarge": "{{name}} is larger than 8 MB.",
+      "fileType": "{{name}} is not a supported file. Attach a JPEG, PNG, WebP or PDF."
+    },
+    "errors": {
+      "REQUEST_PENDING": "You already have a request waiting for review.",
+      "ALREADY_VERIFIED": "This account is already verified.",
+      "INVALID_UPLOAD": "One of the documents could not be used. Attach the files again and retry.",
+      "ACCOUNT_NOT_VERIFIED": "Verify your email and phone number first.",
+      "UNSUPPORTED_FILE_TYPE": "This file type is not supported. Attach a JPEG, PNG, WebP or PDF.",
+      "FILE_TOO_LARGE": "The file is too large. The limit is 8 MB.",
+      "TOO_MANY_UPLOADS": "You uploaded too many files in a short time. Wait a little and try again.",
+      "MEDIA_UNAVAILABLE": "File uploads are not available right now. Please try again later.",
+      "generic": "Could not send the request. Please try again."
+    },
+    "requests": {
+      "title": "My requests",
+      "empty": "You have not sent a request yet.",
+      "sent": "Sent {{date}}",
+      "note": "Administrator's note",
+      "resendHint": "You can correct it and send the request again."
+    },
+    "kind": {
+      "identity": "Identity verification",
+      "dealer": "Dealer account"
+    },
+    "requestStatus": {
+      "pending": "Waiting for review",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    }
+  },
+  "a11y": {
+    "pages": {
+      "actionOn": "{{action}}: {{target}}",
+      "admin": {
+        "sectionsNav": "Admin sections",
+        "users": {
+          "caption": "User accounts, with each account's role, status and actions",
+          "roleOf": "Role of {{name}}",
+          "statusOf": "Status of {{name}}",
+          "ban": "Ban {{name}}",
+          "unban": "Unban {{name}}",
+          "delete": "Delete {{name}}'s account",
+          "deleteTitle": "Delete {{name}}'s account?",
+          "deleteBody": "The account will be closed and its personal details wiped. Its bids and sales stay on record.",
+          "deleteYes": "Yes, delete the account"
+        },
+        "auctions": {
+          "caption": "Auctions, with each one's status, price, end time, winner and actions",
+          "deleteTitle": "Delete the auction of {{title}}?",
+          "deleteBody": "The auction will be deleted permanently, together with its bids. This cannot be undone.",
+          "deleteYes": "Yes, delete the auction"
+        },
+        "risk": {
+          "caption": "Risk signals, with the accounts involved, the auction and the decision"
+        },
+        "money": {
+          "summaryCaption": "Fees by kind: collected, being collected and not collected",
+          "tier": "Tier {{number}}"
+        },
+        "verification": {
+          "documentAlt": "Document {{number}} from {{name}} ({{kind}})"
+        }
+      },
+      "billing": {
+        "card": "{{brand}} card ending in {{last4}}"
+      }
+    },
+    "shell": {
+      "mainNav": "Main navigation",
+      "menu": "Menu",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "accountMenu": "{{greeting}} – account menu",
+      "notificationsUnread_one": "Notifications, {{count}} unread",
+      "notificationsUnread_other": "Notifications, {{count}} unread",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password",
+      "profilePicture": "Profile picture",
+      "imageAlt": "Image {{index}}",
+      "viewImage": "View image {{index}} full size",
+      "removeImage": "Remove image {{index}}",
+      "auctionStatus": "Auction status",
+      "sortBy": "Sort by",
+      "actions": "Actions",
+      "ticketStatus": "Status of ticket #{{id}}",
+      "opensInNewTab": "opens in a new tab",
+      "chatMessages": "Messages in this conversation",
+      "signInMethod": "Sign-in method"
+    }
+  },
+  "dealer": {
+    "verifiedBadge": "Verified dealer",
+    "verifiedOn": "Verified on {{date}}",
+    "memberSince": "Member since {{date}}",
+    "completedSales_one": "{{count}} completed sale",
+    "completedSales_other": "{{count}} completed sales",
+    "auctionsTitle": "This dealer's auctions",
+    "filterLabel": "Filter the auctions by status",
+    "filter": {
+      "live": "Running now",
+      "upcoming": "Upcoming",
+      "sold": "Sold",
+      "ended": "Ended",
+      "all": "All"
+    },
+    "empty": {
+      "live": "No auctions are running right now.",
+      "upcoming": "No upcoming auctions.",
+      "sold": "No cars sold yet.",
+      "ended": "No ended auctions yet.",
+      "all": "This dealer has not listed a car yet."
+    },
+    "failedToLoad": "This dealer's page could not be loaded.",
+    "retry": "Try again",
+    "notFound": {
+      "title": "This dealer page does not exist",
+      "text": "The link may be wrong, or the dealer is no longer on the site.",
+      "back": "Back to the auctions"
+    },
+    "pagination": {
+      "label": "Pages",
+      "previous": "Previous",
+      "next": "Next",
+      "status": "Page {{page}} of {{pages}}"
+    }
+  },
+  "howItWorks": {
+    "pageTitle": "How it works",
+    "title": "How it works",
+    "lead": "What a buyer or a seller should know before the first bid: the steps, the rules and the costs.",
+    "onThisPage": "On this page",
+    "buyers": {
+      "title": "For buyers",
+      "register": {
+        "title": "Register and confirm",
+        "text": "Create an account, then confirm your email address and your phone number with the codes we send you."
+      },
+      "deposit": {
+        "title": "A refundable deposit before your first bid",
+        "text": "Before your first bid on a car, a deposit is blocked on your card. It is blocked, not charged, and its size goes by the price of the car."
+      },
+      "bid": {
+        "title": "Bid by hand or set a maximum",
+        "text": "Place each bid yourself, or set the most you are willing to pay and the site bids for you, one step at a time and only when someone else bids. Nobody sees your maximum."
+      },
+      "extension": {
+        "title": "No last-second sniping",
+        "text": "A bid in the last moments extends the auction a little, so everyone has time to answer."
+      },
+      "win": {
+        "title": "If you win",
+        "text": "The deal room shows you the seller's contact details. You pay the seller directly when ownership is transferred. The site never holds the price of the car."
+      },
+      "confirm": {
+        "title": "Both sides confirm",
+        "text": "Once the car has changed hands, you and the seller each confirm the sale. The buyer commission is then taken from your deposit."
+      },
+      "lose": {
+        "title": "If you do not win",
+        "text": "Your deposit is released and nothing is charged."
+      }
+    },
+    "sellers": {
+      "title": "For sellers",
+      "registry": {
+        "title": "Details straight from the registry",
+        "text": "Enter the plate number and the car's details are filled in from the national vehicle registry."
+      },
+      "prices": {
+        "title": "You set the prices",
+        "text": "Choose a start price. You can add a secret reserve, the lowest price you agree to sell at, and a buy-now price for anyone who wants to skip the bidding."
+      },
+      "commission": {
+        "title": "A commission only when the sale completes",
+        "text": "The seller commission is charged only once the sale is completed."
+      },
+      "backingOut": {
+        "title": "Backing out has a price",
+        "text": "A seller who backs out of a sale after the auction is charged a cancellation fee and gets a strike on the account."
+      },
+      "featured": {
+        "title": "Featured listings",
+        "text": "For a fee you can feature a listing: it is shown ahead of the others while its auction runs."
+      }
+    },
+    "dealers": {
+      "title": "For dealers",
+      "verification": {
+        "title": "Verification with your trade licence",
+        "text": "Send in your vehicle trade licence and your business registration certificate. Once approved, your account becomes a verified dealer account."
+      },
+      "page": {
+        "title": "A public dealer page",
+        "text": "Your business gets its own page with the verified badge and all your auctions, and the badge appears on each of your listings."
+      },
+      "plans": {
+        "title": "Dealer plans"
+      }
+    },
+    "safety": {
+      "title": "Trust and safety",
+      "registry": {
+        "title": "Cars checked against the registry",
+        "text": "A car's details are taken from the national vehicle registry by its plate number, not typed in by the seller."
+      },
+      "verified": {
+        "title": "Verified dealers and identities",
+        "text": "Dealers are verified with their trade licence and carry a badge. Private sellers can verify their identity with an identity document."
+      },
+      "neverPay": {
+        "title": "Never pay anyone claiming to be the site",
+        "text": "The site never asks you to transfer the price of a car to it, and nobody may collect it in its name. The price goes only from the buyer to the seller, when ownership is transferred. Deposits and fees are charged only to the card you added on the payments page."
+      },
+      "report": {
+        "title": "How to report a problem",
+        "text": "When signed in, you can report wrong details or a suspected scam from the auction itself, and report a sale that is not going through from its deal room. You can also write to support."
+      },
+      "contactSupport": "Contact support"
+    },
+    "numbers": {
+      "title": "Deposits and fees",
+      "failed": "The current fees could not be loaded.",
+      "retry": "Try again",
+      "carPrice": "Price of the car",
+      "deposit": "Deposit",
+      "priceUpTo": "Up to {{price}}",
+      "priceAbove": "Above {{price}}",
+      "priceAny": "Any price",
+      "noBuyerCommission": "Buyers pay no commission.",
+      "noSellerCommission": "Sellers pay no commission.",
+      "secondChance_one": "If the winner backs out, the next bidder has {{count}} hour to take the car at their own bid.",
+      "secondChance_other": "If the winner backs out, the next bidder has {{count}} hours to take the car at their own bid.",
+      "featured": "Featured listing: {{amount}} for one listing. It is shown ahead of the others while its auction runs.",
+      "plans": "Dealer plans",
+      "vatNote": "All amounts include VAT ({{rate}})."
+    },
+    "faq": {
+      "title": "Common questions",
+      "backOut": {
+        "q": "What if the winner backs out?",
+        "a": "The winner loses the deposit and gets a strike. The car is then offered to the next bidder at their own bid, for a limited time, and they are free to accept or decline."
+      },
+      "deposit": {
+        "q": "Is the deposit charged?",
+        "a": "No. It is blocked on your card, not charged. If you do not win, it is released. If you win, the buyer commission is taken from it when the sale is completed and the rest is released. You lose it only if you win and then back out of the sale."
+      },
+      "pay": {
+        "q": "How do I pay for the car?",
+        "a": "Directly to the seller, in the way the two of you agree, when ownership is transferred. The price of the car never passes through the site."
+      },
+      "reserve": {
+        "q": "What does “reserve” mean?",
+        "a": "The reserve is the lowest price the seller agrees to sell at. The figure is secret: the auction page only shows whether it has been met. If the auction ends below the reserve, the car is not sold."
+      },
+      "problem": {
+        "q": "What if there is a problem with the sale?",
+        "a": "Either side can report the problem from the deal room. The sale is then put on hold, and the site's team looks into it and decides how it is settled."
+      }
+    },
+    "cta": {
+      "title": "Ready to start?",
+      "browse": "Browse auctions",
+      "register": "Create an account",
+      "sell": "Sell a car"
+    }
+  },
+  "security": {
+    "twoFactor": {
+      "title": "Two-step sign-in",
+      "copyFailed": "Could not copy. Select the text and copy it yourself.",
+      "signIn": {
+        "title": "Two-step sign-in",
+        "intro": "Open your authenticator app and enter the 6-digit code it shows for this account.",
+        "recoveryIntro": "Enter one of the recovery codes you saved when you turned on two-step sign-in.",
+        "codeLabel": "Code from the authenticator app",
+        "recoveryLabel": "Recovery code",
+        "codeHint": "No access to the app? You can enter one of your recovery codes here instead.",
+        "recoveryHint": "It looks like ABCDE-FGHIJ. Each recovery code works once.",
+        "useRecovery": "Use a recovery code instead",
+        "useApp": "Use a code from the app instead",
+        "startOver": "Start over"
+      },
+      "errors": {
+        "invalidCode": "That code is not correct. Check it and try again.",
+        "challengeExpired": "Too much time passed since the first step. Please sign in again.",
+        "verifyFailed": "The code could not be checked. Please try again.",
+        "locked": "Too many wrong codes. Wait a few minutes and try again.",
+        "wrongPassword": "The password is not correct.",
+        "alreadyOn": "Two-step sign-in is already on.",
+        "notStarted": "The setup has to be started again. Enter your password.",
+        "alreadyOff": "Two-step sign-in is already off.",
+        "loadFailed": "Could not load the two-step sign-in settings."
+      },
+      "card": {
+        "requiredTitle": "Required for administrators",
+        "requiredBody": "The administrator tools stay locked until you turn on two-step sign-in.",
+        "retry": "Try again",
+        "off": "Off.",
+        "offIntro": "Add a second step to signing in: after your password, you enter a code from an authenticator app on your phone. Someone who learns your password still cannot get into your account.",
+        "setUp": "Set up two-step sign-in",
+        "on": "On.",
+        "onIntro": "Signing in asks for a code from your authenticator app after your password.",
+        "codesLeft": "Recovery codes left: {{left}}",
+        "codesLow": "You are almost out of recovery codes. To get a new set, turn two-step sign-in off and set it up again.",
+        "turnOff": "Turn off two-step sign-in",
+        "turnedOn": "Two-step sign-in is on.",
+        "adminLocked": "Administrator accounts must keep two-step sign-in on, so it cannot be turned off here."
+      },
+      "setup": {
+        "passwordTitle": "Confirm it is you",
+        "passwordIntro": "Enter your current password to start the setup.",
+        "starting": "Checking...",
+        "continue": "Continue",
+        "scanTitle": "Add this account to your authenticator app",
+        "scanIntro": "Open an authenticator app on your phone (for example Google Authenticator, Microsoft Authenticator or Authy) and scan this QR code.",
+        "qrAlt": "QR code that adds this account to your authenticator app",
+        "qrFailed": "The QR code could not be drawn. Type the key below into the app instead.",
+        "manualIntro": "Cannot scan it? Type this key into the app:",
+        "copyKey": "Copy key",
+        "keyCopied": "Key copied.",
+        "codeLabel": "6-digit code from the app",
+        "codeHint": "Enter the code the app shows now. This proves the app is set up correctly.",
+        "turningOn": "Turning on...",
+        "turnOn": "Turn on"
+      },
+      "recovery": {
+        "title": "Two-step sign-in is on. Save your recovery codes",
+        "intro": "Keep these codes somewhere safe, such as a password manager or a printed page. If you lose your phone, a recovery code signs you in instead of the app. Each code works once.",
+        "onceOnly": "These codes are shown only this once. Store them before you continue.",
+        "listLabel": "Recovery codes",
+        "copyAll": "Copy all codes",
+        "copied": "Codes copied.",
+        "devices": "Your other devices were signed out. They will ask for a code the next time you sign in.",
+        "done": "Done"
+      },
+      "disable": {
+        "title": "Turn off two-step sign-in",
+        "intro": "Enter your password and a code to confirm. After that, your password alone signs you in.",
+        "codeLabel": "Code from the app, or a recovery code",
+        "codeHint": "A recovery code looks like ABCDE-FGHIJ.",
+        "turningOff": "Turning off...",
+        "confirm": "Turn off",
+        "done": "Two-step sign-in is off."
+      }
+    },
+    "adminNotice": {
+      "title": "Administrator tools are locked",
+      "body": "Administrator accounts must use two-step sign-in: a code from an authenticator app on top of the password. Until you turn it on, the administrator tools stay locked.",
+      "next": "The setup takes about two minutes. Once it is on, the tools open right away.",
+      "action": "Set up two-step sign-in"
+    },
+    "terms": {
+      "accept": "I have read and accept the <terms>Terms of use</terms> and the <privacy>Privacy policy</privacy>.",
+      "required": "To create an account you need to accept the Terms of use and the Privacy policy."
+    },
+    "captcha": {
+      "label": "Security check",
+      "unavailable": "Signing in and creating an account are temporarily unavailable because of a configuration problem on our side. Please try again later.",
+      "failed": "The security check did not pass. Please complete it again and retry.",
+      "loadFailed": "The security check could not be loaded. Check your connection and try again.",
+      "retry": "Try again",
+      "error": "The security check ran into a problem. Wait a moment, or reload the page."
+    },
+    "phoneCountry": "Only Israeli phone numbers (+972) are accepted."
+  },
+  "legal": {
+    "common": {
+      "onThisPage": "On this page",
+      "lastUpdated": "Last updated: {{date}}",
+      "draftNotice": "Draft: this text has not yet been approved by legal counsel.",
+      "toBeCompleted": "[to be completed before launch]",
+      "pendingCounsel": "Awaiting legal counsel",
+      "pendingOwner": "Awaiting the site's owner",
+      "feesLink": "The current deposit and fee amounts, on the “How it works” page",
+      "privacyLink": "Privacy policy",
+      "supportLink": "Contact support (signed-in users)",
+      "details": {
+        "operatorName": "Operator of the site",
+        "operatorId": "Company or licensed-dealer number",
+        "address": "Address",
+        "email": "Email",
+        "phone": "Phone",
+        "coordinatorName": "Accessibility coordinator",
+        "coordinatorPhone": "Coordinator's phone",
+        "coordinatorEmail": "Coordinator's email",
+        "statementDate": "Date of this statement"
+      }
+    },
+    "terms": {
+      "pageTitle": "Terms of use",
+      "title": "Terms of use",
+      "lead": "The rules for using the site: what it does, what it does not do, and what buyers and sellers undertake when they use it.",
+      "operator": {
+        "title": "Who operates the site",
+        "intro": "The site is operated by the body whose details appear here. In these terms “the site” and “we” mean that operator, and “you” means anyone who uses the site: to browse, to bid or to sell."
+      },
+      "service": {
+        "title": "What the service is, and what it is not",
+        "marketplace": "The site is an online marketplace. Sellers, who are verified dealers or private individuals, put used cars up for timed auction, and registered users bid on them.",
+        "notParty": "The site is not a party to the sale. The sale is an agreement between the seller and the buyer only.",
+        "price": "The price of a car never passes through the site, and the site never holds it. The buyer pays the seller directly, when ownership is transferred.",
+        "income": "The site's own income is the fees described in the section “Deposit and fees”.",
+        "registry": "A car's make, model, year, colour, fuel type, ownership type and licence validity are taken from the national vehicle registry (data.gov.il) by its plate number, and are shown as received from the registry. The seller adds the description, the mileage and the photos.",
+        "noInspection": "The site does not inspect the cars, does not check what a seller wrote or photographed, and does not check that a seller owns the car or is entitled to sell it.",
+        "noWarranty": "The site therefore gives no warranty about a car: not about its condition, not about the accuracy of the listing or of the registry data, and not about the seller's right to sell it.",
+        "inspect": "Check the car and its documents yourself before you pay for it."
+      },
+      "accounts": {
+        "title": "Eligibility and accounts",
+        "register": "To bid or to sell you need an account. Registration asks for your name, an email address, a phone number and a password, and for your acceptance of these terms. The version you accepted and the time you accepted it are recorded with your account.",
+        "verify": "You confirm both the email address and the phone number with codes sent to them. An account whose confirmation is never completed is deleted automatically.",
+        "signIn": "You sign in with your password, or with a one-time code sent to your phone. You can add a second step to signing in, with an authenticator app; for the site's administrators that step is mandatory.",
+        "session": "A sign-in ends by itself after a period without use, and at once when the password is changed.",
+        "yourDuties": "Give true details and update them when they change. Keep your password and your codes to yourself, and tell us if you think someone else has used your account.",
+        "eligibility": "Who may open an account (minimum age, legal capacity, companies): this section is completed by the site's legal counsel before launch."
+      },
+      "listing": {
+        "title": "Listing a car for sale",
+        "who": "A registered user who has confirmed their email and phone, and whose account is active, can list a car. The site may require a private seller to pass an identity check first. A dealer sends a trade licence and business details and, once approved, is shown as a verified dealer.",
+        "card": "While fees are in force, a seller needs a payment card on file before listing a car.",
+        "registry": "A listing starts from the car's plate number: the car's details are loaded from the national vehicle registry, and the seller cannot change them. The seller adds what the registry does not know: the description, the mileage and the photos.",
+        "dutiesIntro": "A seller who lists a car confirms that:",
+        "duties": {
+          "right": "they own the car, or are entitled to sell it;",
+          "accurate": "the description, the mileage and the photos are true, are up to date and are of that car;",
+          "material": "they have left out nothing material that they know about the car's condition or its legal status;",
+          "complete": "if the auction ends in a sale, they will sell the car to the winner at the price the auction closed at."
+        },
+        "prices": "The seller sets the opening price. The seller may add a secret reserve price, below which the car is not sold, and a buy-now price.",
+        "cancel": "A seller can cancel an auction on their own only shortly after publishing it, and only while nobody has bid. After that, cancelling takes a decision of an administrator.",
+        "ownBid": "A seller may not bid in their own auction, either directly or through someone else.",
+        "dealerName": "A verified dealer's trading name is shown publicly on the dealer's listings and on the dealer's page. Registration numbers are not shown.",
+        "featured": "A seller can pay for a featured listing, which is shown ahead of the others for as long as its auction runs."
+      },
+      "bidding": {
+        "title": "Bidding",
+        "who": "A registered user who has confirmed their email and phone, and whose account is active, can bid. While fees are in force, a deposit is blocked first (see “Deposit and fees”).",
+        "binding": "A bid is binding and cannot be withdrawn. If your bid wins, you have undertaken to buy the car from the seller at that price.",
+        "largeBid": "A bid far above the current price is accepted only after you confirm it a second time, because it is usually a typing mistake.",
+        "auto": "Instead of bidding step by step you can set a maximum. The maximum is secret. When someone else bids, the system bids for you, one step above the other bid, up to your maximum. If two bidders set the same maximum, the one who set it first leads.",
+        "extension": "A bid placed in the last minutes of an auction extends it by a few minutes, so that the others have time to answer. The number of extensions is limited.",
+        "reserve": "If the seller set a reserve price, the auction page shows that there is one and whether it has been reached; the amount itself is secret. An auction that ends below the reserve price ends without a sale.",
+        "buyNow": "If the seller set a buy-now price, a bidder can end the auction by buying at that price, as long as the bidding has not already reached it. The conditions are the same as for a bid.",
+        "pause": "The site's administrators can suspend an auction or pause the whole marketplace. Nobody can bid during that time, and when the auctions resume, the time is given back to them.",
+        "label": "Other users see a bidder under a label that differs from one auction to the next, not under the bidder's name.",
+        "win": "When an auction ends and the reserve price, if one was set, has been reached, the highest bidder wins and a deal opens between the winner and the seller (see “After the auction”)."
+      },
+      "fees": {
+        "title": "Deposit and fees",
+        "schedule": "All amounts are set in a fee schedule that the site may change. The amounts in force are always shown on the “How it works” page. All fees include VAT.",
+        "scheduleWhen": "A deposit is set by the fee schedule in force at the moment it is blocked. A commission is set by the fee schedule in force at the moment the sale is completed.",
+        "off": "The site can switch the whole deposit-and-fee mechanism off. While it is off, nothing is blocked and nothing is charged.",
+        "deposit": "Before your first bid on a car, a refundable deposit is blocked on your payment card. The amount is blocked, not charged. Its size depends on the price of the car at that moment.",
+        "release": "When the auction ends, the deposit of every bidder except the winner is released automatically.",
+        "buyerCommission": "After a sale is completed, the buyer pays a commission: a percentage of the price, with a minimum and a maximum. It is taken from the deposit first, and the rest of the deposit is released. If the deposit does not cover it, the difference is charged to the buyer's card.",
+        "sellerCommission": "After a sale is completed, the seller pays a commission, which is also a percentage of the price with a minimum and a maximum. It is charged to the seller's card.",
+        "expired": "If the block on a card has already expired when a fee is due to be taken from it, the fee is charged to the card itself.",
+        "featured": "A featured listing is optional, and is charged to the seller's card when it is ordered.",
+        "dealerPlan": "A verified dealer may take a dealer plan: a fee for each period of 30 days, in return for a lower seller commission and a number of featured listings. Each period is charged when it starts, and the plan renews until the dealer stops it. While a period is unpaid, the plan gives nothing.",
+        "cards": "Card numbers never reach the site's servers. Cards are handled by a payment provider; the site keeps only a token, the card's brand, its last four digits and its expiry date.",
+        "receipts": "A receipt is issued for every fee that is paid. Tax invoices are issued separately, through an invoicing provider.",
+        "unpaid": "A user who has an unpaid fee cannot bid or list a car until it is paid."
+      },
+      "deal": {
+        "title": "After the auction",
+        "open": "When an auction ends in a sale, a deal room opens for the winner and the seller. In it each side sees the other's name, phone number and email address, and there is a private chat and a place for documents, such as proof that ownership was transferred.",
+        "deadline": "The two sides have a set number of days to complete the sale. The number of days is shown on the “How it works” page, and the date itself is shown in the deal room.",
+        "payment": "The buyer pays the seller directly, in the way the two of them agree, when ownership is transferred. The site does not receive the price of the car, does not hold it and does not pass it on.",
+        "confirm": "Each side confirms in the deal room that the car has passed to the buyer. When both sides have confirmed, the sale is completed and the commissions are charged.",
+        "oneConfirm": "If only one side has confirmed by the deadline, the sale counts as completed and the commissions are charged. If neither side has confirmed, the deal lapses and nothing is charged.",
+        "buyerBacksOut": "A buyer who backs out of the sale loses the deposit as a cancellation fee, and receives a strike.",
+        "sellerBacksOut": "A seller who backs out of the sale is charged a cancellation fee equal to the deposit set for a car at that price, and receives a strike.",
+        "strikes": "Backing out of a sale, or an administrator's finding that a side is at fault for the sale not going through, brings a strike. Two strikes within one year suspend the account until an administrator has reviewed it. A strike is recorded even while the fee mechanism is switched off.",
+        "secondChance": "If the buyer backs out, the car is offered to the next-highest bidder at that bidder's own highest bid, for a set number of hours, provided that this bid reaches the reserve price and that the car was not bought at the buy-now price. The bidder may accept the offer, in which case a new deposit is blocked, or decline it at no cost. If nobody accepts, the auction ends without a winner and the car can be listed again.",
+        "report": "Either side can report in the deal room that the other side is not going through with the sale. A reported deal has no deadline. An administrator reviews it, may read the deal's chat and documents, and decides one of four things: the sale was completed, the buyer is at fault, the seller is at fault, or neither side is at fault.",
+        "fault": "A side found to be at fault bears the same cancellation fee and the same strike as a side that backed out."
+      },
+      "conduct": {
+        "title": "Prohibited conduct, and what the site may do",
+        "intro": "You may not:",
+        "list": {
+          "shill": "bid on your own car, or have someone connected with you bid on it, in order to raise the price (shill bidding);",
+          "accounts": "open or use more than one account;",
+          "false": "give false details or false documents, about yourself or about a car;",
+          "fees": "get around the site's fees, for example by closing outside the site a sale that began on it."
+        },
+        "detection": "To detect such conduct the site records the internet addresses an account connects from and its device identifier, and logs every attempt to bid (see the privacy policy). An automated system looks for signs of such conduct, and it can restrict an account, so that it cannot bid or list a car, until an administrator has reviewed it. The automated system never bans an account by itself.",
+        "measures": "When these terms are broken, the site's administrators may restrict an account, suspend it or ban it, suspend or cancel an auction, and remove a listing."
+      },
+      "content": {
+        "title": "Content you upload",
+        "what": "You upload content to the site: photos and descriptions of cars, a profile picture, messages to the other side of a deal, documents, and files attached to support requests.",
+        "public": "Photos and descriptions of cars are public. On upload, the data embedded in a photo, such as the place where it was taken, is removed from it. The photos of a listing must be files uploaded to the site; links to other sites are not accepted.",
+        "private": "Verification documents, deal documents and files attached to support requests are not public; the privacy policy says who sees them.",
+        "duties": "Upload only content that you are entitled to upload, that is true and that is lawful.",
+        "removal": "The site's administrators may remove a listing or content that breaks these terms. A car that was removed stays in the records of the auctions that have already ended.",
+        "licence": "The permission you give the site to display and to keep what you upload: this section is completed by the site's legal counsel before launch."
+      },
+      "changes": {
+        "title": "Changes to these terms",
+        "text": "The site may change these terms. A new version is published on this page with its date, and the version that each account accepted is recorded with the account.",
+        "notice": "How users are told about a new version, and from when it applies to them: this section is completed by the site's legal counsel before launch."
+      },
+      "liability": {
+        "title": "Limitation of liability",
+        "pending": "This section is completed by the site's legal counsel before launch."
+      },
+      "consumer": {
+        "title": "Cancelling a transaction under consumer-protection law",
+        "pending": "Whether and how the cancellation rights in consumer-protection law apply to the site's fees, and to a purchase from a seller who is a dealer: this section is completed by the site's legal counsel before launch."
+      },
+      "law": {
+        "title": "Governing law and jurisdiction",
+        "pending": "This section is completed by the site's legal counsel before launch."
+      },
+      "licence": {
+        "title": "Licensing of the site's activity",
+        "pending": "Whether the site's activity requires a licence, for example a vehicle-brokerage licence, is a question for the site's legal counsel. This section is completed before launch."
+      },
+      "contact": {
+        "title": "Contact",
+        "intro": "Questions about these terms can be sent to the operator:",
+        "support": "A signed-in user can also open a support request."
+      }
+    },
+    "privacy": {
+      "pageTitle": "Privacy policy",
+      "title": "Privacy policy",
+      "lead": "What information the site holds about you, why, who sees it, how long it is kept, and what you can ask for.",
+      "controller": {
+        "title": "Who is responsible for your information",
+        "intro": "The information is held by the operator of the site:",
+        "registration": "Whether the site's database must be registered, and whether a data protection officer must be appointed and named here: this section is completed by the site's legal counsel before launch."
+      },
+      "collected": {
+        "title": "What we collect, why, who sees it and how long it is kept",
+        "intro": "The table lists every kind of personal information the site holds.",
+        "source": "Most of it you give yourself: when you register, list a car, bid, or write to the other side of a deal or to support. The internet addresses and the device identifier are recorded automatically when you sign in or bid.",
+        "table": {
+          "caption": "The personal information the site holds",
+          "columns": {
+            "data": "Information",
+            "purpose": "Why",
+            "access": "Who sees it",
+            "retention": "How long it is kept"
+          },
+          "rows": {
+            "account": {
+              "name": "Account",
+              "data": "Name, email address, phone number, password (kept only as a hash, never as it was typed), language, profile picture, the account's role and status, and the version of the terms you accepted and when.",
+              "purpose": "To open and run the account, to let you sign in, and to tell you what is happening in your auctions and deals.",
+              "access": "You and the site's administrators. Your name, phone number and email address are shown to the other side of a deal you are a party to. A profile picture, if you added one, can be loaded by anyone who has its address. A verified dealer's trading name is public.",
+              "retention": "Until the account is deleted. An account whose email and phone were never confirmed is deleted automatically."
+            },
+            "verification": {
+              "name": "Seller verification documents",
+              "data": "A private seller: an image or a PDF of an identity document. A dealer: the trade licence and the business details.",
+              "purpose": "To check who the seller is before they sell on the site.",
+              "access": "Only you and the site's administrators. A dealer's trading name is shown publicly after approval; registration numbers are not shown.",
+              "retention": "The files are deleted 30 days after the decision. The decision itself is kept."
+            },
+            "traces": {
+              "name": "Internet addresses and device identifier",
+              "data": "The internet (IP) addresses the account connected from, and a random device identifier kept in the browser. They are recorded at every sign-in and with every attempt to bid.",
+              "purpose": "To detect shill bidding (a seller, or someone connected with the seller, raising the price of the seller's own car) and one person's use of several accounts.",
+              "access": "The site's administrators.",
+              "retention": "Deleted 180 days after the last time they were seen."
+            },
+            "auctions": {
+              "name": "Listings, bids and deals",
+              "data": "The cars you listed, the bids and the maximums you set, the auctions you won or sold in, the deals that followed and how they ended, and strikes.",
+              "purpose": "To run the auctions and to keep a record of what was sold, to whom and for how much.",
+              "access": "A listing is public. A bid is public under a label that changes from one auction to the next, not under your name; nobody sees your maximum. The winner's identity is seen by the seller, the winner and the site's administrators.",
+              "retention": "Kept as business records. The period will be set by the site's legal counsel and accountant before launch."
+            },
+            "payments": {
+              "name": "Payment card, fees and receipts",
+              "data": "For a card: a token from the payment provider, the card's brand, its last four digits and its expiry date. The card number itself never reaches the site. In addition: the deposits that were blocked, the fees that were charged and the receipts that were issued.",
+              "purpose": "To block deposits, to collect the site's fees and to issue receipts.",
+              "access": "You, the site's administrators and the payment provider.",
+              "retention": "Card details: a card you remove is no longer used, and its record is kept until the account is deleted. Fees and receipts: kept as business records, for a period that will be set by the site's legal counsel and accountant before launch."
+            },
+            "messages": {
+              "name": "Messages and deal documents",
+              "data": "What the buyer and the seller of a deal write to each other, and the documents they add to the deal.",
+              "purpose": "So that the two sides can arrange and document the sale, and so that an administrator can settle a dispute.",
+              "access": "The two sides of the deal. The site's administrators can open the documents, and can read the messages in order to settle a dispute.",
+              "retention": "Kept with the deal, as business records, for a period that will be set by the site's legal counsel and accountant before launch."
+            },
+            "support": {
+              "name": "Support requests",
+              "data": "What you write to support, and the files you attach.",
+              "purpose": "To answer you and to deal with what you reported.",
+              "access": "You and the site's administrators.",
+              "retention": "The period will be set by the site's owner before launch."
+            },
+            "photos": {
+              "name": "Car photos",
+              "data": "The photos you upload of a car. Data embedded in a photo, such as the place where it was taken, is removed on upload.",
+              "purpose": "To show the car to bidders.",
+              "access": "Everyone: car photos are public.",
+              "retention": "Kept with the listing (see “Listings, bids and deals”)."
+            }
+          }
+        },
+        "businessRecords": "The period for which business records are kept (listings, bids, deals, fees, receipts, messages and deal documents) is completed by the site's legal counsel and accountant before launch."
+      },
+      "notifications": {
+        "title": "Emails and text messages the site sends",
+        "what": "The site sends emails and text messages only about your own activity: you were outbid, you won, your car was sold or was not sold, events in a deal, a new message from the other side, an answer from support, a decision on your verification request, and codes for signing in and for confirming your details.",
+        "off": "You can switch the emails and the text messages off in your account settings. Codes for signing in and for confirmation are sent in any case.",
+        "noMarketing": "The site sends no marketing messages."
+      },
+      "automated": {
+        "title": "Automated decisions",
+        "engine": "An automated system compares the internet addresses and device identifiers of accounts, and their bidding patterns, to find signs of shill bidding and of one person's use of several accounts. What it finds is recorded for the site's administrators to look at.",
+        "restrict": "When the signs against an account are serious enough, the system restricts it by itself: it is still possible to sign in and browse, but not to bid or to list a car, and the maximums set in the account stop bidding. The system never bans an account.",
+        "review": "An administrator reviews what the system found, and confirms or dismisses the finding. When the finding is dismissed, the restriction is lifted.",
+        "strikes": "Separately, an account that received two strikes within one year is suspended automatically until an administrator has reviewed it.",
+        "ask": "If your account was restricted and you think that is a mistake, write to us at the contact details on this page."
+      },
+      "processors": {
+        "title": "Outside service providers",
+        "intro": "The site passes information to these outside providers, to each only what its task requires:",
+        "list": {
+          "email": "Email: SendGrid. It receives your email address and the content of the emails the site sends you.",
+          "sms": "Text messages: Twilio. It receives your phone number and the content of the text messages the site sends you.",
+          "payment": "Payments: a payment provider. It receives the card details directly from your browser, and carries out the blocks and the charges the site asks for. The provider's name:",
+          "storage": "File storage: a storage provider that keeps the files uploaded to the site. The provider's name:",
+          "cloudflare": "Cloudflare: planned to stand in front of the site, so that the traffic to the site, including your internet address, passes through it. Its protection against bots (Turnstile) may be switched on in the sign-in forms.",
+          "registry": "The national vehicle registry (data.gov.il): the site sends it a car's plate number in order to look up the car's details. Only the plate number is sent."
+        },
+        "abroad": "Whether information is transferred outside Israel, to where and on what basis: this section is completed by the site's legal counsel before launch."
+      },
+      "cookies": {
+        "title": "Cookies and browser storage",
+        "session": "The site sets one cookie, and it is essential: it keeps you signed in. Scripts in the page cannot read it. A sign-in ends after 7 days without use, after 30 days in any case, and at once when you sign out or change your password.",
+        "local": "The browser's local storage holds two things: the language you chose, and the random device identifier described above.",
+        "none": "The site sets no advertising cookies and no analytics cookies."
+      },
+      "security": {
+        "title": "How the information is protected",
+        "intro": "These are the measures actually in place:",
+        "list": {
+          "passwords": "Passwords are kept only as Argon2id hashes; the site cannot recover them.",
+          "session": "Scripts in the page cannot read the sign-in cookie (httpOnly), and the site's database keeps only a hash of it.",
+          "twoStep": "The keys of two-step sign-in are kept encrypted.",
+          "documents": "Private files, such as verification documents and deal documents, have no public address; they are served only through signed links that expire after a short time.",
+          "cards": "Card numbers are not kept by the site and do not reach its servers.",
+          "photos": "The data embedded in photos is removed from them on upload."
+        }
+      },
+      "rights": {
+        "title": "Your rights, and how to use them",
+        "self": "You can see your details in your account settings, and change there your email address, phone number, password, language, profile picture and notification choices.",
+        "requests": "To ask to see the information held about you, to have it corrected or to have it deleted, contact the operator of the site:",
+        "deletion": "When an account is deleted, the details that identify you are wiped from it: name, email address, phone number, password, picture, payment cards and active sign-ins. Your bids, sales and fees are kept without those details. An account cannot be deleted while it has an open auction, a bid in an open auction, a deal in progress or a fee that has not been settled.",
+        "legal": "The wording of your rights under Israeli privacy law, and the time within which a request is answered: this section is completed by the site's legal counsel before launch."
+      },
+      "legalBasis": {
+        "title": "Legal basis",
+        "pending": "The legal basis for holding and using the information, and whether you are under a legal duty to provide it: this section is completed by the site's legal counsel before launch."
+      },
+      "changes": {
+        "title": "Changes to this policy",
+        "text": "When this policy changes, the new version is published on this page with its date."
+      }
+    },
+    "accessibility": {
+      "pageTitle": "Accessibility statement",
+      "title": "Accessibility statement",
+      "lead": "What was done so that people with disabilities can use the site, what is still limited, and whom to contact when you meet a problem.",
+      "standard": {
+        "title": "The standard the site aims to meet",
+        "text": "The site aims to meet Israeli Standard 5568 and the WCAG 2.1 guidelines at level AA.",
+        "status": "The site has not yet been audited by an outside accessibility expert. This statement therefore describes what was done, and does not declare that the site meets the standard in full."
+      },
+      "done": {
+        "title": "What was done",
+        "list": {
+          "keyboard": "The whole site can be operated from the keyboard, with a visible focus indicator and a “skip to content” link.",
+          "dialogs": "Dialogs and menus keep the focus inside them while they are open, return it when they close, and close with the Escape key.",
+          "forms": "Every form field has a label that assistive technology can read, and errors are announced.",
+          "headings": "Every page has a page title of its own and one main heading.",
+          "live": "New bids, the state of the connection and new messages are announced to screen readers as they happen.",
+          "direction": "Hebrew and Arabic are shown right to left and English left to right, and the language can be switched at any moment.",
+          "motion": "The site respects the “reduce motion” setting of your device.",
+          "contrast": "The contrast of the text on the main pages was checked automatically against level AA.",
+          "targets": "The main controls are at least 44 pixels in size, for ease of touch.",
+          "images": "Images have alternative text."
+        }
+      },
+      "limits": {
+        "title": "Known limitations",
+        "intro": "These parts are not yet fully accessible:",
+        "list": {
+          "photos": "Car photos that sellers upload have only a general alternative text (the title of the car), not a description of what each photo shows.",
+          "pdf": "PDF documents that users upload may not be accessible.",
+          "overlay": "Text shown over photos and over colour gradients, for example on the auction cards, was not included in the automated contrast check.",
+          "audit": "The site has not yet been audited by an outside accessibility expert, and has not been tested with people who use assistive technology.",
+          "admin": "Parts of the administrators' area contain English text that has not been translated."
+        }
+      },
+      "contact": {
+        "title": "Reporting an accessibility problem",
+        "intro": "If you met an accessibility problem on the site, contact the accessibility coordinator:",
+        "include": "It helps to say on which page it happened, what you were trying to do, and which browser and which assistive technology you use.",
+        "answer": "Every request will be answered.",
+        "responseTime": "The time within which a request is answered: completed by the site's owner before launch.",
+        "support": "A signed-in user can also open a support request."
+      },
+      "premises": {
+        "title": "Accessibility at the operator's premises",
+        "pending": "Whether the operator receives the public at its premises, and what the accessibility arrangements there are: completed by the site's owner before launch."
+      },
+      "date": {
+        "title": "Date of this statement",
+        "text": "This statement was last updated on the date shown here."
+      }
+    }
+  }
+}

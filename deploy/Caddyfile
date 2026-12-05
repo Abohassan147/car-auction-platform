@@ -1,0 +1,59 @@
+# The one address visitors use. It serves the client's files and passes everything
+# the server answers (/api, the websocket, link previews, the sitemap) to the API
+# instances. Client and API on one address means the session cookie is first-party
+# and no cross-origin rules are involved.
+#
+# SITE_ADDRESS is the public host name ("example.co.il"); Caddy gets and renews its
+# certificate by itself. Behind Cloudflare set SITE_ADDRESS to ":80" or use an origin
+# certificate, and see docs/deploy.md.
+
+{$SITE_ADDRESS} {
+	encode zstd gzip
+
+	# What only the API answers.
+	@api path /api/* /socket.io/* /share/* /sitemap.xml /health
+	handle @api {
+		reverse_proxy {$API_UPSTREAMS} {
+			health_uri /health
+			health_interval 10s
+			# An instance that is restarting is skipped instead of failing the request.
+			lb_try_duration 5s
+		}
+	}
+
+	# A messaging app or social network asking for an auction page is given the link
+	# preview (title, price, photo) instead of the empty shell of the client.
+	@preview {
+		path_regexp auction ^/auctions/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/?$
+		header_regexp User-Agent (?i)(facebookexternalhit|facebot|whatsapp|twitterbot|telegrambot|linkedinbot|slackbot|discordbot|pinterest|skypeuripreview|viber)
+	}
+	handle @preview {
+		rewrite * /share/auctions/{re.auction.1}
+		reverse_proxy {$API_UPSTREAMS}
+	}
+
+	# Everything else is the client: a real file if there is one, otherwise the app,
+	# which shows the page for that address itself.
+	handle {
+		root * /srv/client
+		try_files {path} /index.html
+		file_server
+
+		header {
+			# The page may load its own scripts and styles, Google's fonts, Cloudflare's
+			# bot check, pictures from the media address, and talk to its own server.
+			Content-Security-Policy "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: {$MEDIA_ORIGIN}; connect-src 'self' wss://{host}; frame-src https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+			Strict-Transport-Security "max-age=31536000; includeSubDomains"
+			X-Content-Type-Options "nosniff"
+			Referrer-Policy "strict-origin-when-cross-origin"
+			Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=()"
+			-Server
+		}
+		# Built files carry a fingerprint in their name and never change; the page
+		# itself must always be fresh so a new release is picked up.
+		@fingerprinted path /assets/*
+		header @fingerprinted Cache-Control "public, max-age=31536000, immutable"
+		@page path / /index.html
+		header @page Cache-Control "no-cache"
+	}
+}

@@ -1,0 +1,14 @@
+# Vercel hosts the client only.
+#
+# Vercel turns every file under a root-level api/ folder into a serverless
+# function. The API here is a long-running Fastify server (PostgreSQL,
+# WebSockets) that runs in Docker, see docs/deploy.md, so it must not be
+# uploaded.
+api
+server
+deploy
+docker-compose.yml
+
+# Documentation and project material the build does not need.
+DOC
+docs

@@ -1,0 +1,8 @@
+{
+  "name": "market-auction-shared",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Rules, enums and types used by both the API and the client. Dependency-free on purpose: it is imported by path, not installed.",
+  "exports": "./src/index.ts"
+}

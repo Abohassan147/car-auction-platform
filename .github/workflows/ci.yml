@@ -1,0 +1,114 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  api:
+    name: API (TypeScript + PostgreSQL)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: auction
+          POSTGRES_PASSWORD: auction
+          POSTGRES_DB: auction_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U auction -d auction_test"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgres://auction:auction@localhost:5432/auction_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prettier --check "src/**/*.ts" "test/**/*.ts" "../shared/src/**/*.ts"
+      - run: npm test
+      - run: npm run build
+      - run: npm audit --omit=dev --audit-level=high
+
+  server:
+    name: Legacy server (Express + MongoDB)
+    runs-on: ubuntu-latest
+    # The old server reads its settings when a module is loaded. No test connects to
+    # a database or signs anything real: these only let the modules load.
+    env:
+      MONGO_URI: mongodb://127.0.0.1:27017/ci
+      JWT_SECRET: ci-only-not-a-real-secret
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: server/package-lock.json
+      - run: npm ci
+      - run: npm test
+
+  client:
+    name: Client (React + Vite)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: client
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: client/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+
+  images:
+    name: Production images build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: API image
+        run: docker build -f api/Dockerfile -t market-auction-api .
+      - name: Web image
+        run: docker build -f deploy/web.Dockerfile -t market-auction-web --build-arg VITE_SOCKET_URL=https://example.test .
+      - name: Compose file is valid
+        run: |
+          cp deploy/.env.example deploy/.env
+          docker compose -f deploy/docker-compose.yml --env-file deploy/.env config --quiet
+      - name: The API image starts and answers
+        run: |
+          docker network create ci
+          docker run -d --name pg --network ci -e POSTGRES_USER=auction -e POSTGRES_PASSWORD=auction -e POSTGRES_DB=auction postgres:18-alpine
+          for i in $(seq 1 30); do docker exec pg pg_isready -U auction -d auction && break; sleep 1; done
+          ENVS="-e DATABASE_URL=postgres://auction:auction@pg:5432/auction -e AUTH_SECRET=$(openssl rand -hex 32) -e CLIENT_URL=https://example.test -e NODE_ENV=development"
+          docker run --rm --network ci $ENVS market-auction-api node dist/db/migrate.js
+          docker run -d --name api --network ci -p 5002:5002 $ENVS market-auction-api
+          for i in $(seq 1 30); do curl -fsS http://127.0.0.1:5002/health && exit 0; sleep 1; done
+          docker logs api
+          exit 1

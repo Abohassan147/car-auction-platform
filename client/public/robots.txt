@@ -1,0 +1,17 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Disallow: /admin
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /verify-email
+Disallow: /reset-password
+Disallow: /watchlist
+Disallow: /contact-support
+Disallow: /my-purchases
+Disallow: /my-sales
+Disallow: /auctions/new
+Disallow: /billing
+Disallow: /deals
+Disallow: /verification
+Disallow: /my-activity

@@ -1,0 +1,2160 @@
+{
+  "common": {
+    "appName": "שוק המכרזים",
+    "loading": "טוען...",
+    "error": "שגיאה",
+    "success": "הצלחה",
+    "cancel": "ביטול",
+    "submit": "שלח",
+    "save": "שמור",
+    "delete": "מחק",
+    "edit": "ערוך",
+    "close": "סגור",
+    "back": "חזור",
+    "next": "הבא",
+    "previous": "הקודם",
+    "search": "חיפוש",
+    "filter": "סינון",
+    "all": "הכל",
+    "yes": "כן",
+    "no": "לא",
+    "confirm": "אישור",
+    "remove": "הסר",
+    "add": "הוסף",
+    "update": "עדכן",
+    "create": "צור",
+    "view": "צפה",
+    "select": "בחר",
+    "required": "נדרש",
+    "optional": "אופציונלי",
+    "open": "פתח",
+    "refresh": "רענון",
+    "saving": "שומר...",
+    "skipToContent": "דילוג לתוכן"
+  },
+  "nav": {
+    "live": "שידור חי",
+    "upcoming": "קרוב",
+    "results": "תוצאות",
+    "watchlist": "רשימת מעקב",
+    "sellViaAuction": "מכור במכרז",
+    "contactSupport": "צור קשר עם התמיכה",
+    "account": "חשבון",
+    "admin": "מנהל",
+    "signOut": "התנתק",
+    "login": "התחבר",
+    "register": "הירשם",
+    "hi": "שלום, {{name}}",
+    "myActivity": "הפעילות שלי",
+    "notifications": "התראות",
+    "billing": "תשלומים",
+    "deals": "העסקאות שלי",
+    "verification": "אימות",
+    "howItWorks": "איך זה עובד"
+  },
+  "auth": {
+    "suspendedNotice": "החשבון שלך מושעה. ניתן לעיין באתר, אך הגשת הצעות ויצירת מכרזים חסומות עד שמנהל יפעיל מחדש את החשבון.",
+    "signIn": "התחבר",
+    "signUp": "צור חשבון",
+    "email": "אימייל",
+    "password": "סיסמה",
+    "confirmPassword": "אשר סיסמה",
+    "fullName": "שם מלא",
+    "phone": "מספר טלפון",
+    "emailLogin": "התחברות באימייל",
+    "phoneLogin": "התחברות בטלפון",
+    "signInWithEmailPassword": "התחבר עם אימייל/סיסמה או טלפון + קוד SMS.",
+    "signingIn": "מתחבר...",
+    "signInButton": "התחבר",
+    "registering": "נרשם...",
+    "registerButton": "הירשם",
+    "showPassword": "הצג",
+    "hidePassword": "הסתר",
+    "sendLoginCode": "שלח קוד התחברות",
+    "sending": "שולח...",
+    "verificationCode": "קוד אימות",
+    "verifyAndSignIn": "אמת והתחבר",
+    "verifying": "מאמת...",
+    "loginCodeSent": "קוד התחברות נשלח באמצעות SMS.",
+    "newHere": "חדש כאן?",
+    "createAccount": "צור חשבון",
+    "alreadyHaveAccount": "יש לך כבר חשבון?",
+    "signInLink": "התחבר",
+    "needCode": "צריך קוד?",
+    "verifyAccount": "אמת את החשבון שלך",
+    "phoneRequired": "מספר טלפון נדרש.",
+    "codeRequired": "קוד אימות נדרש.",
+    "passwordPolicy": "הסיסמה חייבת להכיל לפחות 8 תווים, אות גדולה, אות קטנה, ספרה וסימן",
+    "passwordsDoNotMatch": "הסיסמאות אינן תואמות",
+    "loginFailed": "ההתחברות נכשלה",
+    "registrationFailed": "ההרשמה נכשלה",
+    "failedToSendCode": "שליחת הקוד נכשלה",
+    "phoneLoginFailed": "התחברות בטלפון נכשלה",
+    "weWillSendSMS": "נשלח קוד SMS לאימות.",
+    "accountCreatedEmailNotSent": "החשבון נוצר אך לא ניתן היה לשלוח אימייל אימות.",
+    "resendVerification": "שלח שוב אימות",
+    "forgotPassword": "שכחת סיסמה?",
+    "passwordResetCodeSent": "אם קיים חשבון עבור האימייל הזה, תקבל/י בקרוב קוד לאיפוס סיסמה.",
+    "passwordResetRequestFailed": "לא ניתן להתחיל איפוס סיסמה. נסה/י שוב.",
+    "passwordResetFailed": "איפוס הסיסמה נכשל. בדוק/י את הקוד ונסה/י שוב.",
+    "resetPassword": "איפוס סיסמה",
+    "newPassword": "סיסמה חדשה",
+    "sendResetCode": "שלח קוד איפוס",
+    "verificationFailed": "האימות נכשל."
+  },
+  "home": {
+    "title": "מערכת מכרזי רכב",
+    "subtitle": "עיינו במכרזי רכב פעילים, עתידיים ושהסתיימו. התחברו כדי להגיש הצעות, לשמור מועדפים ולדווח.",
+    "liveNow": "שידור חי עכשיו",
+    "refreshing": "מרענן...",
+    "liveAuctionsClimbing": "מכרזים חיים מטפסים עכשיו",
+    "realTimeBids": "הצעות בזמן אמת, ספירה לאחור מסונכרנת",
+    "noLiveAuctions": "אין מכרזים חיים עדיין. היה הראשון להשיק אחד.",
+    "upcoming": "קרוב",
+    "scheduledDrops": "שחרורים מתוזמנים",
+    "notifyBookmark": "התראה ושמירה למלאי של מחר",
+    "noUpcomingAuctions": "אין מכרזים קרובים עדיין — הישאר מעודכן.",
+    "recentlyEnded": "הסתיים לאחרונה",
+    "addToWatchlist": "הוסף לרשימת מעקב",
+    "removeFromWatchlist": "הסר מרשימת מעקב",
+    "inWatchlist": "ברשימת מעקב",
+    "pleaseLogInWatchlist": "אנא התחבר כדי לנהל את רשימת המעקב שלך.",
+    "couldNotUpdateWatchlist": "לא ניתן לעדכן את רשימת המעקב",
+    "ended": "הסתיים",
+    "left": "נותר",
+    "bidderMomentum": "המכרזים הפעילים ביותר",
+    "bids": "הצעות",
+    "communitySignals": "אותות קהילה",
+    "currentBid": "הצעה נוכחית",
+    "finalPrice": "מחיר סופי",
+    "liveAuctions": "מכרזים חיים",
+    "leaderboard": {
+      "top3": "3 המובילים",
+      "bidsPlaced": "{{count}} הצעות הוגשו",
+      "currentPrice": "מחיר נוכחי",
+      "empty": "הדירוג יופיע כאשר מכרזים יתחילו לקבל הצעות."
+    },
+    "activityEmpty": "פעילות חיה תופיע כאן כשיגיעו הצעות.",
+    "noRecentResults": "אין עדיין מכרזים שהסתיימו.",
+    "howItWorks": {
+      "title": "איך זה עובד",
+      "link": "למדריך המלא",
+      "steps": {
+        "find": {
+          "title": "מוצאים רכב",
+          "text": "עוברים על המכרזים הפעילים ועל אלה שעומדים להיפתח. פרטי הרכב מגיעים ממאגר כלי הרכב הממשלתי."
+        },
+        "bid": {
+          "title": "מציעים עם פיקדון שמוחזר",
+          "text": "הפיקדון נתפס בכרטיס ולא מחויב, ומשוחרר אם לא זכיתם."
+        },
+        "complete": {
+          "title": "משלימים את המכירה מול המוכר",
+          "text": "משלמים למוכר ישירות, בעת העברת הבעלות. האתר לעולם לא מחזיק את מחיר הרכב."
+        }
+      }
+    }
+  },
+  "auctions": {
+    "liveAuctions": "מכרזים חיים",
+    "upcomingAuctions": "מכרזים קרובים",
+    "auctionResults": "תוצאות מכרז",
+    "auctionControls": "בקרות מכרז",
+    "exploreAuctions": "חקור מכרזים",
+    "searchLots": "חפש מכרזים",
+    "allCategories": "כל הקטגוריות",
+    "minBid": "הצעה מינימלית",
+    "maxBid": "הצעה מקסימלית",
+    "createAuction": "צור מכרז",
+    "auctionGrid": "רשת מכרזים",
+    "noAuctionsMatch": "אין מכרזים התואמים את הסינונים שלך עדיין.",
+    "loadMore": "טען עוד",
+    "joinLiveAuctions": "הצטרף למכרזים חיים",
+    "failedToLoad": "טעינת המכרזים נכשלה",
+    "sortEndingSoon": "מסתיים בקרוב",
+    "sortNewest": "החדש ביותר",
+    "sortPriceLowHigh": "מחיר: מהנמוך לגבוה",
+    "sortPriceHighLow": "מחיר: מהגבוה לנמוך"
+  },
+  "auctionDetail": {
+    "maxBidLabel": "הצעה אוטומטית עד (לא חובה)",
+    "maxBidHint": "נציע עבורך צעד אחר צעד, רק כשמישהו אחר מציע. אף אחד לא רואה את המקסימום שלך.",
+    "maxBidPlaceholder": "המקסימום שלך",
+    "yourMax": "המקסימום האוטומטי שלך: {{amount}}",
+    "maxSaved": "המקסימום האוטומטי שלך נקבע ל-{{amount}}.",
+    "outbidByAutoBid": "המקסימום האוטומטי של מציע אחר גבוה יותר. הצעתך נעקפה.",
+    "youWereOutbid": "הצעתך נעקפה. אפשר להגיש הצעה חדשה כדי לחזור להוביל.",
+    "enterAmountOrMax": "יש להזין הצעה או מקסימום.",
+    "youAreLeading": "ההצעה שלך היא הגבוהה ביותר. אפשר לעדכן את המקסימום האוטומטי.",
+    "updateMax": "עדכון מקסימום",
+    "buyNow": "קנה עכשיו ב-{{amount}}",
+    "buyNowConfirm": "לקנות את הרכב עכשיו ב-{{amount}}? המכרז יסתיים מיד.",
+    "buying": "מבצע רכישה...",
+    "failedToBuyNow": "לא ניתן היה להשלים את הרכישה.",
+    "reserveNotMet": "מחיר המינימום עדיין לא הושג",
+    "reserveMet": "מחיר המינימום הושג",
+    "automaticBid": "אוטומטי",
+    "lot": "מכרז",
+    "liveAuction": "מכרז חי",
+    "sold": "נמכר",
+    "ended": "הסתיים",
+    "suspended": "המכרז מושעה",
+    "suspendedMessage": "מכרז זה מושעה זמנית על ידי מנהל. הגשת הצעות מושבתת עד לחידושו.",
+    "highestBid": "ההצעה הגבוהה ביותר",
+    "leadingBidder": "המציע המוביל",
+    "anonymousBidder": "מציע אנונימי",
+    "timeRemaining": "זמן נותר",
+    "totalBids": "סך ההצעות",
+    "watchingNow": "צופים עכשיו: {{count}}",
+    "extendedDueToLateBid": "המכרז הוארך עקב הצעה מאוחרת",
+    "you": "אתה",
+    "endsIn": "מסתיים בעוד",
+    "startsIn": "מתחיל בעוד",
+    "adminOverride": "עקיפת מנהל",
+    "loadingAuction": "טוען מכרז...",
+    "plate": "לוחית",
+    "year": "שנה",
+    "mileage": "קילומטראז'",
+    "roadworthy": "כשיר לכביש",
+    "reportedDamage": "נזק מדווח",
+    "clear": "ברור",
+    "ownership": "בעלות",
+    "licenseValid": "רישיון תקף",
+    "highBid": "הצעה גבוהה",
+    "currentBid": "הצעה נוכחית",
+    "openingBid": "הצעה פתיחה",
+    "finalPrice": "מחיר סופי",
+    "startingBid": "הצעה התחלתית",
+    "bidsCount": "{{count}} הצעות",
+    "bidsCount_one": "{{count}} הצעה",
+    "bidsCount_other": "{{count}} הצעות",
+    "placeBid": "הגש הצעה",
+    "enterAmount": "הכנס סכום",
+    "placingBid": "מגיש הצעה...",
+    "pleaseLogInBid": "אנא התחבר כדי להגיש הצעה",
+    "cannotBidOwn": "אינך יכול להציע במכרז שלך",
+    "cannotBidAsAdmin": "חשבונות מנהל אינם יכולים להגיש הצעות",
+    "biddingUnavailable": "לא ניתן לאמת את המוכר של מכרז זה, ולכן הגשת הצעות מושבתת",
+    "failedToPlaceBid": "הגשת ההצעה נכשלה",
+    "bidHistory": "הצעות אחרונות",
+    "noBidsYet": "אין הצעות עדיין.",
+    "bidder": "מציע",
+    "winner": "זוכה",
+    "chatWithSeller": "צ'אט עם המוכר",
+    "chatWithWinner": "צ'אט עם הזוכה",
+    "chatWithSellerWinner": "צ'אט עם המוכר (זוכה בלבד)",
+    "openChat": "פתח צ'אט",
+    "closeChat": "הסתר צ'אט",
+    "messageWinner": "שלח הודעה לזוכה",
+    "sendMessage": "שלח הודעה",
+    "typeMessage": "הקלד את ההודעה שלך",
+    "sending": "שולח...",
+    "reportIncorrectDetails": "דווח על פרטים לא נכונים",
+    "reportFraudScam": "דווח על הונאה / רמאות",
+    "reportNoCompletion": "דווח על אי השלמת עסקה",
+    "ownerActions": "פעולות בעלים",
+    "requestDataCorrection": "בקש תיקון נתונים",
+    "requestCarRemoval": "בקש הסרת רכב",
+    "cancelAuction": "בטל מכרז",
+    "within1Hour": "תוך שעה",
+    "cancelAuctionDescription": "אתה יכול לבטל את המכרז הזה תוך שעה מפרסומו. ההצעות יישמרו לבדיקה.",
+    "keepRunning": "המשך לרוץ",
+    "confirmCancel": "אשר ביטול",
+    "cancelAuctionConfirm": "האם אתה בטוח שברצונך לבטל את המכרז הזה? לא ניתן לבטל פעולה זו.",
+    "cancelling": "מבטל...",
+    "editCarDetails": "ערוך רכב (תיאור ותמונות)",
+    "editCarTooltip": "ניתן לערוך רק תיאור ותמונות",
+    "editCarDescription": "ניתן לערוך רק תיאור ותמונות.",
+    "description": "תיאור",
+    "images": "תמונות",
+    "imageUrls": "קישורי תמונות (אחד לכל שורה, מקסימום 10)",
+    "updateCar": "עדכן רכב",
+    "updating": "מעדכן...",
+    "saveChanges": "שמור שינויים",
+    "createTicket": "צור כרטיס",
+    "ticketReason": "סיבה",
+    "creatingTicket": "יוצר כרטיס...",
+    "requestAuctionRemoval": "בקש הסרת מכרז",
+    "requestAuctionRemovalDescription": "בקשה זו תישלח למנהל לבדיקה.",
+    "requestSent": "הבקשה נשלחה",
+    "submitRequest": "שלח בקשה",
+    "cancellationViaTicket": "ביטול זמין רק דרך כרטיס תמיכה",
+    "auctionSold": "המכרז נמכר",
+    "auctionEnded": "המכרז הסתיים",
+    "liveUpdates": "עדכונים חיים כל 5 שניות",
+    "liveUpdatesInstant": "עדכונים חיים",
+    "forceCancelAdmin": "בטל מכרז (מנהל)",
+    "removeCarAdmin": "הסר רכב (מנהל)",
+    "startingAt": "מתחיל ב",
+    "bids": "הצעות",
+    "start": "התחלה",
+    "min": "מינימום",
+    "errors": {
+      "failedToLoad": "טעינת המכרז נכשלה",
+      "failedToCancel": "ביטול המכרז נכשל",
+      "failedToUpdateCar": "עדכון הרכב נכשל",
+      "failedToSubmitRequest": "שליחת הבקשה נכשלה",
+      "carNotFound": "לא נמצא רכב עבור מכרז זה.",
+      "failedToRemoveCar": "הסרת הרכב נכשלה",
+      "listingLocked": "כבר הוגשו הצעות למודעה הזו, ולכן אי אפשר לשנות את פרטיה."
+    },
+    "reportModal": {
+      "titleIncorrect": "דווח על פרטים לא נכונים",
+      "titleFraud": "דווח על הונאה או רמאות",
+      "titleNoCompletion": "דווח על אי השלמת עסקה",
+      "description": "ספק פרטים כדי שהצוות שלנו יוכל לבדוק את המכרז הזה.",
+      "describeIssue": "תאר את הבעיה...",
+      "submitReport": "שלח דוח",
+      "sent": "נשלח",
+      "reasonRequired": "סיבה נדרשת",
+      "failedToSubmit": "שליחת הדוח נכשלה"
+    },
+    "noDescription": "המוכר לא סיפק תיאור לרכב זה.",
+    "notAvailable": "לא זמין",
+    "color": "צבע",
+    "fuelType": "סוג דלק",
+    "hand": "יד",
+    "vin": "VIN",
+    "commercialName": "כינוי מסחרי",
+    "confirmLargeBid": "{{amount}} גבוה בהרבה מהמחיר הנוכחי {{price}}. אי אפשר לבטל הצעה. להגיש אותה?",
+    "depositHeld": "הפיקדון שלך בסך {{amount}} מוחזק עבור המכרז הזה ויוחזר.",
+    "depositNeeded": "כדי להציע נדרש פיקדון בסך {{amount}}. הסכום נתפס בכרטיס שלך ללא חיוב, ומשוחרר אם לא זכית.",
+    "placeBidWithDeposit": "תפיסת פיקדון {{amount}} והגשת הצעה",
+    "featureListing": "הדגשת המודעה ({{amount}})",
+    "featureConfirm": "להדגיש את המודעה תמורת {{amount}}? הכרטיס השמור שלך יחויב עכשיו.",
+    "featureFailed": "לא ניתן היה להדגיש את המודעה.",
+    "featuredNow": "המודעה מודגשת: היא מוצגת לפני האחרות כל עוד המכרז פעיל.",
+    "verifiedDealer": "סוחר מאומת: {{name}}",
+    "featureListingIncluded": "הדגשת המודעה (כלול בתוכנית שלך)",
+    "featureIncludedConfirm": "להדגיש את המודעה? ההדגשה כלולה בתוכנית הסוחר שלך ואין חיוב נוסף.",
+    "connection": {
+      "live": "שידור חי: העדכונים מגיעים ברגע שהם קורים",
+      "reconnecting": "מתחבר מחדש: המחירים מתרעננים כל כמה שניות",
+      "polling": "המחירים מתרעננים כל כמה שניות"
+    },
+    "countdown": {
+      "lastMinute": "נותרה פחות מדקה",
+      "timeExtended": "הזמן הוארך"
+    },
+    "announce": {
+      "newBid": "ההצעה הגבוהה ביותר עכשיו: {{amount}}"
+    },
+    "standing": {
+      "leading": "ההצעה שלך מובילה",
+      "outbid": "עקפו אותך"
+    },
+    "deposit": {
+      "title": "לפני ההצעה הראשונה: פיקדון שמוחזר",
+      "howItWorks": "איך זה עובד",
+      "steps": {
+        "blocked": "סכום של {{amount}} נתפס בכרטיס שלך, ללא חיוב.",
+        "released": "אם לא זכית, הסכום משוחרר אוטומטית עם סיום המכרז.",
+        "won": "אם זכית, הפיקדון מכסה את העמלה שלך והיתרה משוחררת."
+      },
+      "addCard": "הוספת כרטיס",
+      "addCardHint": "כדי להציע נדרש כרטיס שמור בחשבון. אחרי הוספת הכרטיס אפשר לחזור לעמוד הזה ולהגיש הצעה."
+    },
+    "seller": {
+      "title": "על המוכר",
+      "identityVerified": "זהות מאומתת",
+      "registryVerified": "פרטי הרכב אומתו מול מאגר משרד התחבורה",
+      "completedSales_one": "מכירה אחת הושלמה כאן",
+      "completedSales_two": "שתי מכירות הושלמו כאן",
+      "completedSales_many": "{{count}} מכירות הושלמו כאן",
+      "completedSales_other": "מכירות שהושלמו כאן: {{count}}",
+      "memberSince": "באתר מאז {{date}}",
+      "directPayment": "האתר לעולם לא מחזיק את מחיר הרכב: הקונה משלם למוכר ישירות בעת העברת הבעלות."
+    },
+    "share": {
+      "button": "שיתוף",
+      "copied": "הקישור הועתק",
+      "failed": "לא ניתן היה לשתף את הקישור."
+    },
+    "confirm": {
+      "placeLargeBid": "כן, להגיש את ההצעה",
+      "buyNow": "כן, לקנות עכשיו",
+      "feature": "כן, להדגיש את המודעה"
+    },
+    "gallery": {
+      "showPhoto": "הצגת תמונה {{number}} מתוך {{total}}"
+    }
+  },
+  "createAuction": {
+    "reservePrice": "מחיר מינימום (לא חובה)",
+    "reservePriceHint": "נשמר בסוד. אם המכרז מסתיים מתחתיו, הרכב לא נמכר.",
+    "buyNowPrice": "מחיר \"קנה עכשיו\" (לא חובה)",
+    "buyNowPriceHint": "קונה יכול לסיים את המכרז מיד בתשלום המחיר הזה.",
+    "title": "צור מכרז חדש",
+    "section1Title": "זיהוי הרכב",
+    "section1Description": "הזן את מספר הלוחית ואימות כדי לטעון את פרטי הרכב ממאגר הממשלה.",
+    "section2Title": "תמונות ופרטים",
+    "section2Description": "הוסף תמונות והשלם את שאר הפרטים.",
+    "platePlaceholder": "למשל 1234567",
+    "plateNumber": "מספר לוחית",
+    "lookup": "חפש",
+    "looking": "מחפש...",
+    "category": "קטגוריה",
+    "select": "בחר",
+    "brand": "מותג",
+    "modelName": "שם מסחרי",
+    "year": "שנה",
+    "mileage": "קילומטראז' (ק\"מ)",
+    "color": "צבע",
+    "fuelType": "סוג דלק",
+    "vin": "VIN",
+    "modelCode": "קוד דגם",
+    "hand": "יד הרכב (מספר בעלים קודמים)",
+    "description": "תיאור",
+    "images": "תמונות (עד 10)",
+    "imagesCount": "{{count}}/10",
+    "pasteImageUrl": "הדבק כתובת תמונה",
+    "addUrl": "הוסף כתובת",
+    "upload": "העלה",
+    "base64Preview": "תצוגה מקדימה",
+    "noImagesYet": "אין תמונות עדיין.",
+    "remove": "הסר",
+    "startingBid": "הצעה התחלתית (מכרז)",
+    "startTime": "זמן התחלה",
+    "startImmediately": "התחל מיד (כ-5 דקות לאחר השליחה)",
+    "startTimeInvalid": "זמן ההתחלה חייב להיות לפחות דקה אחת בעתיד.",
+    "duration": "משך",
+    "days": "ימים",
+    "hours": "שעות",
+    "minutes": "דקות",
+    "totalDuration": "משך כולל: {{duration}}",
+    "durationInvalid": "המשך חייב להיות לפחות דקה אחת.",
+    "schedulePreview": "תצוגה מקדימה של לוח זמנים",
+    "starts": "מתחיל:",
+    "ends": "מסתיים:",
+    "ownership": "בעלות",
+    "licenseValidUntil": "רישיון תקף עד",
+    "submitting": "שולח...",
+    "createAuctionButton": "צור מכרז",
+    "pleaseLogInFirst": "אנא התחבר תחילה",
+    "addAtLeastOneImage": "הוסף לפחות תמונה אחת",
+    "durationMustBeAtLeast1Minute": "המשך חייב להיות לפחות דקה אחת",
+    "startTimeMustBeAtLeast1Minute": "זמן ההתחלה חייב להיות לפחות דקה אחת בעתיד",
+    "failedToCreateAuction": "יצירת המכרז נכשלה",
+    "lookupFailed": "החיפוש נכשל",
+    "pleaseEnterPlateNumber": "אנא הזן מספר לוחית",
+    "failedToLoadCategories": "טעינת הקטגוריות נכשלה",
+    "filledFromAPI": "מולא מ-API",
+    "fromAPI": "מה-API",
+    "notProvidedByAPI": "לא התקבל מה-API",
+    "verifyingPlate": "מאמת לוחית…",
+    "governmentVerified": "אומת על ידי הממשלה",
+    "plateNotFoundGovernment": "מספר הלוחית לא נמצא במאגר הממשלתי",
+    "plateFormatInvalid": "מספר הרישוי חייב להכיל 5–8 ספרות (פורמט ישראלי)",
+    "verifyServiceUnavailable": "שירות אימות לוחית הרישוי אינו זמין כרגע. נסו שוב מאוחר יותר.",
+    "verifyConnectionFailed": "לא ניתן להתחבר לשירות האימות. בדקו את החיבור ונסו שוב.",
+    "verifyTooManyAttempts": "יותר מדי ניסיונות אימות. המתינו דקה ונסו שוב.",
+    "pleaseVerifyPlateFirst": "אנא אמת את הלוחית תחילה",
+    "verify": "אמת"
+  },
+  "account": {
+    "title": "חשבון",
+    "profile": "פרופיל",
+    "name": "שם",
+    "email": "אימייל",
+    "phone": "טלפון",
+    "updateProfile": "עדכן פרופיל",
+    "updating": "מעדכן...",
+    "tickets": "כרטיסים",
+    "noTickets": "עדיין לא פתחת כרטיסי תמיכה.",
+    "mySupportTickets": "כרטיסי התמיכה שלי",
+    "accountSettings": "הגדרות חשבון",
+    "changeEmail": "שנה אימייל",
+    "changePassword": "שנה סיסמה",
+    "phoneSms": "טלפון ו-SMS",
+    "change": "שנה",
+    "newEmail": "אימייל חדש",
+    "currentPassword": "סיסמה נוכחית",
+    "newPassword": "סיסמה חדשה",
+    "emailPlaceholder": "you@example.com",
+    "codePlaceholder": "קוד בן 6 ספרות",
+    "phoneNumberE164": "מספר טלפון (E.164)",
+    "phonePlaceholder": "+972XXXXXXXXX",
+    "phoneNotSet": "לא הוגדר",
+    "verified": "מאומת",
+    "pending": "ממתין",
+    "passwordIsSet": "סיסמה הוגדרה",
+    "sendVerificationCode": "שלח קוד אימות",
+    "confirming": "מאשר...",
+    "confirmEmailChange": "אשר שינוי אימייל",
+    "confirmPasswordChange": "אשר שינוי סיסמה",
+    "confirmPhone": "אשר טלפון",
+    "preferredLanguage": "שפה מועדפת",
+    "emailUpdated": "אימייל עודכן בהצלחה.",
+    "passwordUpdated": "סיסמה עודכנה בהצלחה.",
+    "phoneVerified": "טלפון אומת בהצלחה.",
+    "verificationCodeSent": "קוד אימות נשלח.",
+    "preferencesUpdated": "העדפות עודכנו.",
+    "loginRequired": "התחבר כדי לצפות בחשבון שלך.",
+    "lastLogin": "כניסה אחרונה",
+    "emailAndPasswordRequired": "אימייל וסיסמה נוכחית נדרשים.",
+    "passwordsRequired": "סיסמה נוכחית וסיסמה חדשה נדרשות.",
+    "changePicture": "שנה תמונה",
+    "profilePictureUpdated": "תמונת הפרופיל עודכנה בהצלחה.",
+    "type": "סוג",
+    "status": "סטטוס",
+    "created": "נוצר",
+    "relatedAuction": "מכרז קשור",
+    "lastUpdate": "עדכון אחרון",
+    "view": "צפה",
+    "somethingWentWrong": "משהו השתבש. אנא נסה שוב.",
+    "notifications": {
+      "title": "התראות",
+      "email": "אימייל",
+      "emailHint": "באימייל נודיע לך כשהצעה גבוהה יותר עוקפת את שלך, כשזכית או מכרת, וכשקיבלת הודעה.",
+      "sms": "הודעות SMS",
+      "smsHint": "הודעות SMS נשלחות רק כשזכית או כשמוצע לך רכב.",
+      "alwaysSent": "קודי כניסה ואימות נשלחים תמיד.",
+      "saved": "נשמר.",
+      "failed": "השמירה נכשלה. נסה שוב."
+    }
+  },
+  "tickets": {
+    "incorrectCarDetails": "פרטי רכב לא נכונים",
+    "fraudOrScam": "הונאה או רמאות",
+    "requestAuctionStop": "בקש עצירת מכרז",
+    "requestCarRemoval": "בקש הסרת רכב",
+    "noCompletionOfDeal": "אי השלמת עסקה",
+    "other": "אחר",
+    "open": "פתוח",
+    "inReview": "בבדיקה",
+    "waitingForUser": "ממתין למשתמש",
+    "resolved": "נפתר",
+    "rejected": "נדחה",
+    "unknown": "לא ידוע",
+    "attachments": "קבצים מצורפים",
+    "openAttachment": "פתח קובץ מצורף {{index}}",
+    "attachmentAlt": "קובץ מצורף {{index}}",
+    "attachmentUnavailable": "לא זמין"
+  },
+  "contactSupport": {
+    "title": "צריך עזרה?",
+    "subtitle": "פתח כרטיס והצוות שלנו יגיב בהקדם האפשרי.",
+    "openTicket": "פתח כרטיס תמיכה",
+    "openTicketDescription": "תאר את הבעיה ונחזור אליך.",
+    "type": "סוג",
+    "reason": "פרטי בעיה",
+    "carMakeModel": "מותג/דגם רכב",
+    "carPlateOrVin": "לוחית או VIN (אופציונלי)",
+    "auctionRef": "קישור או מזהה מכרז (אופציונלי)",
+    "pleaseDescribeIssue": "אנא תאר את הבעיה שלך.",
+    "submitting": "שולח...",
+    "submit": "שלח כרטיס",
+    "ticketCreated": "כרטיס נוצר. תוכל לעקוב אחריו בחשבון שלך.",
+    "somethingWentWrong": "משהו השתבש. אנא נסה שוב.",
+    "attachments": "קבצים מצורפים (צילומי מסך או תמונות)",
+    "uploadImages": "העלה תמונות",
+    "attachmentsHint": "ניתן לצרף עד 5 תמונות. הן נשמרות בצורה מאובטחת ומוצגות בתוך הכרטיס.",
+    "attachmentUploadFailed": "לא ניתן היה להעלות אחת מהתמונות. נסה שוב."
+  },
+  "watchlist": {
+    "title": "המכרזים שאתה עוקב אחריהם",
+    "empty": "רשימת המעקב שלך ריקה.",
+    "browseAuctions": "חזור על המכרזים שאתה עוקב אחריהם וקפוץ חזרה למכרז מיד."
+  },
+  "admin": {
+    "title": "מנהל",
+    "control": "בקרת מנהל",
+    "role": "תפקיד",
+    "loginRequired": "התחבר כדי לצפות בנתוני הפלטפורמה.",
+    "description": {
+      "full": "שליטה מלאה במכרזים, משתמשים ובריאות המערכת. כל פעולה נבדקת."
+    },
+    "commandCenter": "מרכז פיקוד מנהלי",
+    "marketplaceTitle": "שוק + מכרזים + משתמשים",
+    "commandCenterDesc": "השהיה גלובלית, סגירות ידניות, ניהול תפקידים ותצורה כולם בלוח אחד.",
+    "ticketsNav": "כרטיסים",
+    "ticketsPanel": {
+      "description": "שרשורי תמיכת משתמשים והערות הסלמה.",
+      "viewAuction": "צפה במכרז",
+      "table": {
+        "ticket": "כרטיס",
+        "user": "משתמש",
+        "auction": "מכרז",
+        "lastReply": "תגובה אחרונה"
+      }
+    },
+    "noTickets": "אין כרטיסים עדיין.",
+    "nav": {
+      "overview": "סקירה",
+      "users": "משתמשים",
+      "auctions": "מכרזים",
+      "logs": "יומנים",
+      "settings": "הגדרות",
+      "reports": "דוחות",
+      "risk": "סיכונים",
+      "deals": "עסקאות",
+      "money": "כספים",
+      "verification": "אימות מוכרים"
+    },
+    "stats": {
+      "totalUsers": "סה\"כ משתמשים",
+      "totalAuctions": "סה\"כ מכרזים",
+      "liveAuctions": "מכרזים חיים",
+      "newUsersToday": "משתמשים חדשים היום"
+    },
+    "serverStatus": {
+      "title": "סטטוס שרת",
+      "description": "בריאות מודולי המנוע והמנועים."
+    },
+    "users": {
+      "description": "ניהול תפקידים, חסימה או מחיקת חשבונות.",
+      "role": "תפקיד",
+      "actions": "פעולות",
+      "ban": "חסום",
+      "unban": "בטל חסימה"
+    },
+    "auctions": {
+      "description": "ערוך, השעה או מחק מכרזים.",
+      "suspended": "מושעה",
+      "resume": "המשך",
+      "suspend": "השעה",
+      "delete": "מחק מכרז",
+      "table": {
+        "car": "רכב",
+        "price": "מחיר",
+        "ends": "מסתיים",
+        "winner": "זוכה"
+      }
+    },
+    "logs": {
+      "audit": {
+        "title": "יומני ביקורת מנהל",
+        "description": "כל פעולה מנהלית בפלטפורמה.",
+        "actor": "שחקן",
+        "target": "יעד",
+        "targetTypes": {
+          "user": "משתמש",
+          "systemConfig": "הגדרות מערכת",
+          "auction": "מכרז",
+          "car": "רכב",
+          "ticket": "כרטיס",
+          "category": "קטגוריה"
+        }
+      },
+      "api": {
+        "title": "יומני API",
+        "description": "שליפות רכב ושגיאות אינטגרציה.",
+        "code": "קוד"
+      }
+    },
+    "settings": {
+      "title": "תצורת שרת",
+      "description": "מנהל יכול לערוך את הגדרות המערכת והדגלים הגלובליים.",
+      "pauseAllAuctions": "השהה את כל המכרזים",
+      "maintenanceMode": "מצב תחזוקה",
+      "saveConfig": "שמור תצורה"
+    },
+    "reports": {
+      "title": "דוחות ואותות",
+      "description": "אינדיקטורים מהירים שנשלפו מיומנים ומונה חיים.",
+      "pendingActions": "פעולות ממתינות",
+      "last200Events": "200 אירועי מנהל אחרונים",
+      "apiErrors": "שגיאות API",
+      "recentLookups": "חיפושים ובדיקות אחרונות",
+      "liveAuctions": "מכרזים חיים",
+      "activeBidding": "סשני מכרז פעילים",
+      "pendingTitle": "פעולות ממתינות (200 אירועי מנהל אחרונים)",
+      "pendingCleared": "פעולות ממתינות (נמחקו מקומית)",
+      "errorsTitle": "שגיאות API (חיפושים ובדיקות אחרונות)",
+      "errorsCleared": "שגיאות API (נמחקו מקומית)",
+      "liveTitle": "מכרזים חיים",
+      "liveCleared": "מכרזים חיים (נמחקו מקומית)",
+      "clearedRefresh": "נמחק לתצוגה זו. רענן כדי לטעון מחדש.",
+      "noAdminActions": "לא נרשמו פעולות מנהל עדיין.",
+      "noApiErrors": "לא זוהו שגיאות API.",
+      "noLiveAuctions": "אין מכרזים חיים כרגע.",
+      "noMessage": "אין הודעה",
+      "car": "רכב",
+      "endsAt": "מסתיים ב",
+      "current": "נוכחי",
+      "clearView": "נקה תצוגה"
+    },
+    "status": {
+      "healthy": "בריא",
+      "online": "מקוון",
+      "running": "פועל",
+      "draft": "טיוטה",
+      "paused": "מושהה",
+      "cancelled": "בוטל",
+      "offline": "מנותק",
+      "error": "שגיאה",
+      "degraded": "מושפל",
+      "warning": "אזהרה"
+    },
+    "actions": {
+      "pauseAllAuctions": "השהה את כל המכרזים",
+      "resumeAuctions": "המשך מכרזים"
+    },
+    "flash": {
+      "userUpdated": "משתמש עודכן",
+      "userDeleted": "משתמש נמחק",
+      "auctionSuspended": "מכרז הושעה",
+      "auctionResumed": "מכרז חודש",
+      "auctionDeleted": "המכרז נמחק",
+      "allAuctionsPaused": "כל המכרזים הושעו",
+      "auctionsResumed": "מכרזים חודשו",
+      "ticketUpdated": "כרטיס עודכן",
+      "configUpdated": "תצורה עודכנה"
+    },
+    "errors": {
+      "failedToLoad": "טעינת נתוני מנהל נכשלה",
+      "failedToUpdateUser": "עדכון המשתמש נכשל",
+      "failedToDeleteUser": "מחיקת המשתמש נכשלה",
+      "failedToUpdateAuction": "עדכון המכרז נכשל",
+      "failedToDeleteAuction": "מחיקת המכרז נכשלה",
+      "failedToPause": "השהיית המכרזים נכשלה",
+      "failedToResume": "חידוש המכרזים נכשל",
+      "failedToUpdateTicket": "עדכון הכרטיס נכשל",
+      "failedToUpdateConfig": "עדכון התצורה נכשל",
+      "insufficientRole": "תפקיד לא מספיק"
+    },
+    "confirm": {
+      "deleteUser": "מחק את המשתמש הזה?",
+      "deleteAuction": "למחוק את המכרז הזה לצמיתות? גם ההצעות שלו יימחקו. לא ניתן לבטל פעולה זו."
+    },
+    "reasons": {
+      "manualSuspension": "השהיה ידנית"
+    },
+    "services": {
+      "database": "מסד נתונים",
+      "auctionEngine": "מנוע מכרזים",
+      "chat": "צ'אט",
+      "email": "דוא\"ל (SendGrid)",
+      "sms": "SMS (Twilio)",
+      "payments": "תשלומים",
+      "media": "אחסון קבצים"
+    },
+    "risk": {
+      "title": "בדיקת סיכונים",
+      "description": "מה שמנוע הסיכונים זיהה. אשרו מה שהוא הונאה ודחו מה שלא.",
+      "empty": "אין כאן כלום.",
+      "failedToLoad": "לא ניתן לטעון את תור הסיכונים.",
+      "failedToSave": "לא ניתן לשמור את ההחלטה.",
+      "notePrompt": "הוסיפו הערה (לא חובה)",
+      "confirm": "אישור הונאה",
+      "dismiss": "דחייה",
+      "reopen": "פתיחה מחדש",
+      "seller": "המוכר",
+      "score": "ציון סיכון",
+      "byEngine": "הוגבל אוטומטית על ידי מנוע הסיכונים",
+      "memberSince": "חבר מאז",
+      "linkedAccounts": "חשבונות אחרים באותו מכשיר או כתובת",
+      "noLinked": "לא נמצאו.",
+      "signalsAbout": "התראות על החשבון הזה",
+      "seenFrom": "נצפה מ־",
+      "noTraces": "עדיין לא נרשם דבר.",
+      "showing": "מוצגים {{shown}} מתוך {{total}}",
+      "columns": {
+        "signal": "התראה",
+        "accounts": "חשבונות",
+        "auction": "מכרז",
+        "decision": "החלטה"
+      },
+      "filter": {
+        "OPEN": "פתוחות",
+        "CONFIRMED": "אושרו",
+        "DISMISSED": "נדחו",
+        "ALL": "הכול"
+      },
+      "severity": {
+        "CRITICAL": "קריטית",
+        "HIGH": "גבוהה",
+        "MEDIUM": "בינונית",
+        "LOW": "נמוכה"
+      },
+      "signalStatus": {
+        "OPEN": "פתוחה",
+        "CONFIRMED": "אושרה",
+        "DISMISSED": "נדחתה"
+      },
+      "status": {
+        "ACTIVE": "פעיל",
+        "LIMITED": "מוגבל",
+        "UNDER_REVIEW": "בבדיקה",
+        "SUSPENDED": "מושעה",
+        "BANNED": "חסום"
+      },
+      "shared": {
+        "device": "אותו מכשיר",
+        "ip": "אותה כתובת"
+      },
+      "types": {
+        "SELLER_BIDDER_LINK": "מציע המקושר למוכר",
+        "LINKED_BIDDERS": "שני מציעים במכשיר אחד",
+        "SHILL_BIDDING_RISK": "חשד למציע פיקטיבי",
+        "SUSPICIOUS_BIDDING_PATTERN": "שני מציעים שמחליפים הצעות",
+        "MANY_ACCOUNTS_ONE_DEVICE": "כמה חשבונות במכשיר אחד"
+      },
+      "explain": {
+        "SELLER_BIDDER_LINK": "מציע במכרז הזה והמוכר חולקים: {{shared}}.",
+        "LINKED_BIDDERS": "שני מציעים במכרז הזה משתמשים באותו מכשיר.",
+        "SHILL_BIDDING_RISK": "הציע ב־{{auctionsWithSeller}} מהמכרזים של המוכר הזה (מתוך {{auctionsTotal}} מכרזים בסך הכול) ולא זכה באף אחד.",
+        "SUSPICIOUS_BIDDING_PATTERN": "השניים הגישו {{pairBids}} מתוך {{bids}} ההצעות ({{percent}}%) והחליפו את ההובלה {{turns}} פעמים.",
+        "MANY_ACCOUNTS_ONE_DEVICE": "{{accounts}} חשבונות שימשו ממכשיר אחד."
+      },
+      "activity": {
+        "bids": "{{bids}} הצעות ב־{{auctions}} מכרזים",
+        "won": "מכרזים שזכה בהם: {{count}}",
+        "listed": "מכרזים שפרסם: {{count}}"
+      },
+      "actions": {
+        "MARK_SAFE": "סימון כתקין",
+        "LIMIT": "הגבלה",
+        "UNDER_REVIEW": "העברה לבדיקה",
+        "SUSPEND": "השעיה",
+        "BAN": "חסימה"
+      },
+      "trace": {
+        "device": "מכשיר",
+        "ip": "כתובת"
+      },
+      "strikes": "מכירות שנפלו בגלל החשבון הזה: {{count}}"
+    },
+    "deals": {
+      "title": "עסקאות",
+      "description": "המכירה שאחרי המכרז. עסקה שדווחה ממתינה כאן להחלטתך.",
+      "failedToLoad": "לא ניתן היה לטעון את העסקאות.",
+      "failedToSave": "לא ניתן היה לשמור את ההחלטה.",
+      "empty": "אין כאן דבר.",
+      "secondChance": "הזדמנות שנייה",
+      "reportedBy": "דיווח מאת {{side}}:",
+      "notePlaceholder": "הערה לתיעוד (לא חובה)",
+      "filter": {
+        "disputed": "דווחו",
+        "open": "בתהליך",
+        "all": "הכול"
+      },
+      "outcome": {
+        "completed": "המכירה בוצעה",
+        "buyer_fault": "הקונה אשם",
+        "seller_fault": "המוכר אשם",
+        "no_fault": "אף אחד לא אשם"
+      }
+    },
+    "money": {
+      "title": "עמלות ופיקדונות",
+      "description": "אלה הסכומים שהאתר גובה. שינוי חל על עסקאות שיושלמו אחריו (העמלות מחושבות ברגע שהעסקה מושלמת) ועל פיקדונות שייתפסו אחריו.",
+      "schedule": "תעריפון העמלות",
+      "failedToLoad": "לא ניתן לטעון את תעריפון העמלות.",
+      "failedToSave": "לא ניתן לשמור את השינויים.",
+      "save": "שמירת השינויים",
+      "discard": "ביטול השינויים",
+      "saved": "נשמר.",
+      "fixErrors": "יש לתקן את השדות המסומנים כדי לשמור.",
+      "summary": {
+        "title": "מה נגבה עד כה",
+        "kind": "סוג החיוב",
+        "paid": "נגבה",
+        "pending": "בגבייה",
+        "failed": "לא נגבה",
+        "count": "חיובים: {{n}}",
+        "total": "סך הכול",
+        "empty": "עדיין לא נוצרו חיובים.",
+        "waived": "חיובים שבוטלו: {{n}}, בסך {{amount}}",
+        "failedToLoad": "לא ניתן לטעון את סיכום הגבייה."
+      },
+      "kind": {
+        "buyer_commission": "עמלת קונה",
+        "seller_commission": "עמלת מוכר",
+        "buyer_cancellation": "דמי ביטול מקונה (הפיקדון שנשאר)",
+        "seller_cancellation": "דמי ביטול ממוכר",
+        "featured_listing": "מודעה מודגשת",
+        "subscription": "מסלול סוחר"
+      },
+      "enabled": {
+        "label": "גביית פיקדונות ועמלות",
+        "on": "פעיל",
+        "off": "כבוי",
+        "provider": "ספק התשלומים:",
+        "noProvider": "לא הוגדר ספק תשלומים.",
+        "sandbox": "זהו ספק לבדיקות: הוא לא גובה כסף אמיתי.",
+        "noProviderWarning": "אי אפשר להפעיל פיקדונות ועמלות כל עוד לא הוגדר ספק תשלומים."
+      },
+      "tiers": {
+        "title": "פיקדון להשתתפות במכרז",
+        "hint": "הפיקדון שנתפס בכרטיס המציע ומוחזר לו, לפי מחיר הרכב.",
+        "upTo": "מחיר רכב עד",
+        "deposit": "פיקדון",
+        "above": "כל מחיר מעל זה",
+        "add": "הוספת מדרגה"
+      },
+      "commission": {
+        "title": "עמלות",
+        "hint": "אחוז ממחיר המכירה, לא פחות מהמינימום ולא יותר מהמקסימום.",
+        "buyer": "עמלת קונה",
+        "seller": "עמלת מוכר",
+        "rate": "שיעור",
+        "min": "מינימום",
+        "max": "מקסימום"
+      },
+      "deadlines": {
+        "title": "מועדים",
+        "dealDays": "ימים להשלמת המכירה אחרי סיום המכרז",
+        "secondChanceHours": "שעות שיש למציע הבא לקחת את הרכב כשהזוכה פורש",
+        "days": "ימים",
+        "hours": "שעות"
+      },
+      "vat": {
+        "title": "מע\"מ",
+        "label": "שיעור המע\"מ",
+        "hint": "כל העמלות כוללות מע\"מ."
+      },
+      "featured": {
+        "title": "מודעות מודגשות",
+        "label": "מחיר הדגשת מודעה",
+        "hint": "0 מבטל את האפשרות להדגיש מודעות."
+      },
+      "plans": {
+        "title": "מסלולי סוחרים",
+        "hint": "מסלולים חודשיים שסוחר מאומת יכול להצטרף אליהם. בלי מסלולים אין מנויים.",
+        "empty": "אין מסלולי סוחרים.",
+        "untitled": "מסלול חדש",
+        "remove": "הסרת המסלול",
+        "name": "שם המסלול",
+        "id": "מזהה המסלול",
+        "idHint": "אותיות קטנות באנגלית, ספרות ומקפים. המנויים מקושרים למזהה הזה, לכן אין לשנות אותו אחרי שסוחרים הצטרפו.",
+        "monthlyFee": "מחיר לתקופה",
+        "periodHint": "תקופה היא 30 יום.",
+        "featuredPerMonth": "מודעות מודגשות הכלולות בכל תקופה",
+        "sellerCommission": "עמלת מוכר למנויים",
+        "add": "הוספת מסלול"
+      },
+      "confirm": {
+        "on": "הפעלה פירושה שמעכשיו מציעים צריכים כרטיס ופיקדון.",
+        "off": "כיבוי מפסיק פיקדונות ועמלות בהצעות חדשות; מה שכבר חייבים נשאר חוב.",
+        "yesOn": "להפעיל ולשמור",
+        "yesOff": "לכבות ולשמור"
+      },
+      "errors": {
+        "required": "שדה חובה",
+        "wholeShekels": "יש להזין סכום בשקלים שלמים, בלי אגורות",
+        "amountTooLarge": "הסכום המרבי הוא 10,000,000 ₪",
+        "positiveAmount": "הסכום חייב להיות גדול מאפס",
+        "percentFormat": "יש להזין אחוז עם שתי ספרות לכל היותר אחרי הנקודה, למשל 1.5",
+        "rateRange": "בין 0% ל-20%",
+        "vatRange": "בין 0% ל-50%",
+        "maxBelowMin": "המקסימום לא יכול להיות נמוך מהמינימום",
+        "duplicateTier": "כבר קיימת מדרגה עם המחיר הזה",
+        "tooManyTiers": "אפשר להגדיר עד 12 מדרגות, כולל האחרונה",
+        "tooManyPlans": "אפשר להגדיר עד 6 מסלולים",
+        "daysRange": "מספר שלם בין 1 ל-60",
+        "hoursRange": "מספר שלם בין 1 ל-336",
+        "planIdFormat": "אותיות קטנות באנגלית וספרות, עם מקף יחיד ביניהן, עד 40 תווים",
+        "planIdDuplicate": "המזהה הזה כבר משמש מסלול אחר",
+        "planNameLength": "עד 60 תווים",
+        "featuredRange": "מספר שלם בין 0 ל-100",
+        "noProvider": "אי אפשר להפעיל פיקדונות ועמלות כשלא הוגדר ספק תשלומים."
+      }
+    },
+    "verification": {
+      "title": "אימות מוכרים",
+      "description": "בקשות לאימות זהות ולחשבון סוחר. בדוק את המסמכים והחלט.",
+      "failedToLoad": "לא ניתן היה לטעון את בקשות האימות.",
+      "failedToSave": "לא ניתן היה לשמור את ההחלטה.",
+      "empty": "אין כאן דבר.",
+      "filter": {
+        "pending": "ממתינות",
+        "approved": "אושרו",
+        "rejected": "נדחו",
+        "all": "הכול"
+      },
+      "setting": {
+        "label": "מוכרים פרטיים חייבים לאמת את זהותם לפני פרסום רכב",
+        "hint": "לא חל על סוחרים: הם נבדקים כשהם מאושרים כסוחרים.",
+        "failedToSave": "לא ניתן היה לשמור את ההגדרה.",
+        "uploadsOff": "העלאת הקבצים כבויה, ולכן איש לא יוכל לשלוח מסמך. הפעל תחילה את העלאת הקבצים."
+      },
+      "account": "החשבון",
+      "entered": "הפרטים שהוזנו",
+      "role": {
+        "user": "משתמש",
+        "dealer": "סוחר",
+        "admin": "מנהל"
+      },
+      "memberSince": "החשבון נפתח ב-{{date}} ({{ago}})",
+      "memberToday": "החשבון נפתח היום",
+      "details": {
+        "fullName": "שם מלא",
+        "businessName": "שם העסק",
+        "businessNumber": "מספר העסק",
+        "licenceNumber": "מספר רישיון הסחר"
+      },
+      "documents": {
+        "title": "מסמכים",
+        "open": "פתח את מסמך {{number}}",
+        "pdf": "PDF",
+        "deleted": "המסמכים נמחקו, 30 יום לאחר ההחלטה.",
+        "none": "לא צורפו מסמכים.",
+        "linksExpire": "הקישורים תקפים ל-15 דקות. רענן אם מסמך אינו נפתח."
+      },
+      "sent": "נשלחה ב-{{date}}",
+      "decided": "הוחלט ב-{{date}}",
+      "note": "הערה",
+      "notePlaceholder": "הערה למוכר (חובה בדחייה)",
+      "noteHint": "המוכר רואה את ההערה הזו כשהבקשה נדחית.",
+      "approve": "אשר",
+      "reject": "דחה",
+      "errors": {
+        "ALREADY_DECIDED": "הבקשה הזו כבר טופלה."
+      }
+    }
+  },
+  "footer": {
+    "copyright": "© {{year}} שוק המכרזים · פלטפורמת מכרזים בלבד.",
+    "linksLabel": "קישורי האתר",
+    "howItWorks": "איך זה עובד",
+    "auctions": "מכרזים",
+    "contactSupport": "פנייה לתמיכה",
+    "terms": "תנאי שימוש",
+    "privacy": "מדיניות פרטיות",
+    "accessibility": "הצהרת נגישות"
+  },
+  "auctionCard": {
+    "lot": "מכרז",
+    "noImage": "אין תמונה זמינה",
+    "unverifiedPlate": "לוחית לא מאומתת",
+    "plate": "לוחית {{plate}}",
+    "mileageNA": "קילומטראז' לא זמין",
+    "mileage": "{{mileage}} ק\"מ",
+    "highBid": "הצעה גבוהה",
+    "unknownCar": "רכב לא ידוע",
+    "featured": "מודגש",
+    "verifiedDealer": "סוחר מאומת"
+  },
+  "language": {
+    "switch": "החלף שפה",
+    "english": "English",
+    "arabic": "العربية",
+    "hebrew": "עברית",
+    "current": "שפה נוכחית: {{lang}}"
+  },
+  "validation": {
+    "required": "שדה זה נדרש",
+    "emailInvalid": "כתובת אימייל לא תקינה",
+    "phoneInvalid": "מספר טלפון לא תקין",
+    "minLength": "חייב להיות לפחות {{min}} תווים",
+    "maxLength": "חייב להיות לכל היותר {{max}} תווים",
+    "passwordsDoNotMatch": "הסיסמאות אינן תואמות",
+    "mediaRequired": "אנא ודא שכל התמונות הועלו כראוי. נסה להעלות אותן שוב.",
+    "mediaKeyRequired": "העלאת התמונות נכשלה. אנא נסה להעלות תמונות שוב.",
+    "mediaUploadFailed": "העלאת התמונות נכשלה. אנא נסה להעלות אותן שוב באמצעות כפתור ההעלאה.",
+    "error": "אירעה שגיאת אימות",
+    "identityRequired": "יש לאמת את הזהות לפני פרסום רכב. אפשר לעשות זאת בעמוד האימות שבתפריט החשבון."
+  },
+  "messages": {
+    "failedToLoad": "טעינת ההודעות נכשלה",
+    "failedToSend": "שליחת ההודעה נכשלה",
+    "failedToLoadConversations": "טעינת השיחות נכשלה",
+    "noMessages": "אין הודעות עדיין. התחל את השיחה.",
+    "typeMessage": "הקלד את ההודעה שלך",
+    "send": "שלח",
+    "sending": "שולח...",
+    "chatWithSeller": "צ'אט עם המוכר",
+    "chatWithWinner": "צ'אט עם הזוכה",
+    "pleaseLogIn": "אנא התחבר כדי לצ'אט עם המוכר.",
+    "selectConversation": "בחר שיחה כדי להגיב לקונה.",
+    "conversations": "שיחות",
+    "noBuyersYet": "עדיין לא שלחו לך קונים הודעות.",
+    "selectBuyerConversation": "בחר שיחת קונה כדי לצפות בהודעות.",
+    "winnerContact": "פרטי קשר זוכה",
+    "sellerContact": "פרטי קשר מוכר",
+    "noContactDetails": "אין פרטי קשר עדיין.",
+    "loadingContact": "טוען קשר…",
+    "participant": "משתתף",
+    "phoneUnavailable": "טלפון לא זמין",
+    "pleaseLogInToChat": "אנא התחבר כדי להתחיל לצ'אט.",
+    "you": "אתה",
+    "seller": "מוכר",
+    "selectConversationToReply": "בחר שיחה כדי להגיב",
+    "messageCount": "{{count}} הודעה",
+    "messageCount_one": "{{count}} הודעה",
+    "messageCount_other": "{{count}} הודעות",
+    "autoRefresh": "הודעות מתעדכנות אוטומטית כל כמה שניות.",
+    "closed": "המכירה לא יצאה לפועל. השיחה סגורה."
+  },
+  "heroSlider": {
+    "auctionFeature": "מכרז מוביל",
+    "auctionResult": "תוצאת מכרז",
+    "bidders": "הצעות",
+    "checkBackSoon": "בדוק שוב בקרוב או התחל מכרז חדש.",
+    "currentBid": "הצעה נוכחית",
+    "liveAuctionFeature": "מכרז חי מוביל",
+    "noAuctions": "אין מכרזים שפורסמו עם תמונות עדיין.",
+    "startingBid": "מחיר פתיחה",
+    "startsOn": "מתחיל ב-{{date}}",
+    "upcomingAuction": "מכרז קרוב",
+    "viewAuction": "צפה במכרז"
+  },
+  "activity": {
+    "title": "הפעילות שלי",
+    "subtitle": "ההצעות שלך, הרכבים שזכית בהם והרכבים שאתה מוכר.",
+    "tabBids": "ההצעות שלי",
+    "tabPurchases": "זכיתי",
+    "tabSales": "המכירות שלי",
+    "emptyBids": "עדיין לא הגשת הצעות.",
+    "emptyPurchases": "עדיין לא זכית במכרז.",
+    "emptySales": "עדיין לא פרסמת רכב.",
+    "myHighest": "ההצעה הגבוהה שלי",
+    "myBidsCount": "הצעות: {{count}}",
+    "standing": {
+      "leading": "מוביל",
+      "outbid": "עקפו אותך",
+      "won": "זכית",
+      "lost": "הפסדת",
+      "closed": "נסגר"
+    }
+  },
+  "notifications": {
+    "title": "התראות",
+    "empty": "אין התראות עדיין.",
+    "viewAll": "לפעילות שלי",
+    "outbid": "מישהו עקף אותך ב-{{title}}: {{amount}}",
+    "won": "זכית ב-{{title}} במחיר {{amount}}",
+    "sold": "ה-{{title}} שלך נמכר במחיר {{amount}}",
+    "endedNoBids": "המכרז על {{title}} הסתיים ללא הצעות",
+    "dealOffer": "הזוכה פרש. אפשר לקנות את {{title}} תמורת {{amount}}",
+    "dealConfirmNeeded": "הצד השני אישר את מכירת {{title}}. נא לאשר גם מצדך",
+    "dealDisputed": "עסקת {{title}} בבדיקה",
+    "dealCompleted": "עסקת {{title}} הושלמה",
+    "dealCancelled": "עסקת {{title}} בוטלה",
+    "message": "הודעה חדשה בנוגע ל-{{title}}"
+  },
+  "money": {
+    "title": "תשלומים",
+    "subtitle": "הכרטיסים שלך, ומה שאתה חייב או שילמת לאתר. מחיר הרכב משולם ישירות למוכר, ולעולם לא כאן.",
+    "goToBilling": "לעמוד התשלומים",
+    "settleInBilling": "אפשר להסדיר זאת בעמוד התשלומים.",
+    "unpaidBanner": "לא ניתן היה לגבות עמלה מהכרטיס שלך. עד שתשולם לא תוכל להציע או לפרסם רכב.",
+    "cards": "כרטיסי תשלום",
+    "noCards": "עדיין אין כרטיס שמור.",
+    "defaultCard": "בשימוש",
+    "makeDefault": "השתמש בכרטיס הזה",
+    "noProvider": "תשלום בכרטיס עדיין לא זמין.",
+    "testMode": "מצב בדיקה",
+    "testModeHint": "לא עובר כסף אמיתי וכרטיסים אמיתיים נדחים. בחר אחד מכרטיסי הבדיקה שלמטה.",
+    "cardNumber": "מספר כרטיס",
+    "expMonth": "חודש",
+    "expYear": "שנה",
+    "addCard": "הוספת כרטיס",
+    "cardFailed": "לא ניתן היה להוסיף את הכרטיס.",
+    "failedToLoad": "לא ניתן היה לטעון את התשלומים שלך.",
+    "fees": "עמלות",
+    "noFees": "אין עמלות עד כה.",
+    "feeFailedHint": "הכרטיס שלך דחה את העמלה. החלף כרטיס אם צריך, ואז שלם.",
+    "payNow": "שלם עכשיו",
+    "receipts": "קבלות",
+    "noReceipts": "עדיין אין קבלות.",
+    "receiptNumber": "קבלה מס' {{number}}",
+    "includesVat": "כולל מע\"מ {{vat}}",
+    "receiptsNote": "אלה קבלות תשלום. חשבוניות מס מופקות בנפרד.",
+    "testCard": {
+      "4242424242424242": "מאושר תמיד",
+      "5555555555554444": "מאושר תמיד",
+      "4000000000000002": "דוחה הכול",
+      "4000000000009995": "פיקדון מאושר, חיוב נדחה"
+    },
+    "terms": {
+      "title": "איך העמלות עובדות",
+      "off": "כרגע לא נדרש פיקדון ולא נגבות עמלות.",
+      "intro": "האתר לעולם לא מחזיק את מחיר הרכב. הוא תופס פיקדון שמוחזר בכרטיס המציע, וגובה עמלה כשמכירה מושלמת.",
+      "deposit": "פיקדון להשתתפות, לפי מחיר הרכב ברגע ההצטרפות",
+      "tierUpTo": "עד {{price}}: {{deposit}}",
+      "tierAbove": "מעל זה: {{deposit}}",
+      "buyerCommission": "עמלת קונה: {{rate}} מהמחיר, לפחות {{min}} ולכל היותר {{max}}, נלקחת קודם מהפיקדון.",
+      "sellerCommission": "עמלת מוכר: {{rate}} מהמחיר, לפחות {{min}} ולכל היותר {{max}}.",
+      "cancellation": "קונה שפורש מאבד את הפיקדון. מוכר שפורש מחויב בסכום הפיקדון של אותו רכב. שניהם מקבלים הערת הפרה.",
+      "deadline": "יש להשלים את המכירה בתוך {{days}} ימים מסיום המכרז."
+    },
+    "feeKind": {
+      "buyer_commission": "עמלת קונה",
+      "seller_commission": "עמלת מוכר",
+      "buyer_cancellation": "דמי ביטול (הפיקדון שנשאר)",
+      "seller_cancellation": "דמי ביטול",
+      "featured_listing": "מודעה מודגשת",
+      "subscription": "מסלול לסוחרים"
+    },
+    "feeStatus": {
+      "pending": "בגבייה",
+      "paid": "שולם",
+      "failed": "לא שולם",
+      "waived": "בוטל"
+    },
+    "errors": {
+      "DEPOSIT_REQUIRED": "נדרש פיקדון לפני הגשת הצעה.",
+      "PAYMENT_METHOD_REQUIRED": "יש להוסיף קודם כרטיס תשלום.",
+      "OUTSTANDING_FEES": "יש לך עמלה שלא שולמה. שלם אותה קודם.",
+      "CARD_DECLINED": "הכרטיס נדחה.",
+      "INSUFFICIENT_FUNDS": "אין מספיק יתרה בכרטיס.",
+      "INVALID_CARD": "לא ניתן להשתמש בכרטיס הזה. בדוק את המספר ואת התוקף.",
+      "INVALID_SETUP_TOKEN": "לא ניתן היה לאמת את הכרטיס. נא להזין אותו שוב.",
+      "PAYMENTS_UNAVAILABLE": "התשלומים אינם זמינים זמנית. נסה שוב בעוד רגע.",
+      "CARD_IN_USE": "הכרטיס הזה מבטיח פיקדון, מודעה או עסקה בתהליך. הוסף קודם כרטיס אחר, או המתן עד שיסתיימו.",
+      "TOO_MANY_CARDS": "הגעת למספר הכרטיסים המרבי. הסר אחד קודם.",
+      "DEPOSIT_IN_PROGRESS": "הפיקדון שלך בטיפול. נסה שוב בעוד רגע.",
+      "OFFER_CLOSED": "ההצעה הזאת כבר לא פתוחה.",
+      "DEAL_NOT_OPEN": "העסקה הזאת כבר לא ממתינה לשני הצדדים.",
+      "ALREADY_CONFIRMED": "כבר אישרת שהמכירה הושלמה.",
+      "ALREADY_FEATURED": "המודעה כבר מודגשת.",
+      "FEATURE_NOT_AVAILABLE": "מודעות מודגשות אינן זמינות כרגע.",
+      "DEALERS_ONLY": "המסלולים מיועדים לסוחרים מאושרים. שלח קודם את רישיון הסחר שלך.",
+      "ALREADY_SUBSCRIBED": "כבר יש לך מסלול.",
+      "PLAN_NOT_AVAILABLE": "המסלול הזה אינו זמין כרגע.",
+      "NO_SUBSCRIPTION": "אין לך מסלול."
+    },
+    "plan": {
+      "title": "מסלול לסוחרים",
+      "intro": "תשלום קבוע כל 30 יום תמורת עמלת מוכר נמוכה יותר ומספר מודעות מודגשות ללא תשלום נוסף.",
+      "price": "{{amount}} כל 30 יום, כולל מע\"מ",
+      "period": "כל 30 יום, כולל מע\"מ",
+      "renewsOn": "מתחדש ב-{{date}}",
+      "endsOn": "מסתיים ב-{{date}} ולא יתחדש",
+      "featuredLeft": "מודעות מודגשות שנותרו בתקופה הזאת: {{count}}",
+      "featuredIncluded": "מודעות מודגשות הכלולות בכל תקופה: {{count}}",
+      "stop": "הפסקת החידוש",
+      "resume": "להמשיך לחדש",
+      "stopTitle": "להפסיק את החידוש?",
+      "stopBody": "המסלול נשאר בתוקף עד {{date}} ולא תחויב עליו שוב לאחר מכן. אפשר להחזיר את החידוש עד אז.",
+      "stopYes": "כן, להפסיק את החידוש",
+      "stopNo": "להמשיך לחדש",
+      "take": "הצטרפות למסלול",
+      "confirmTitle": "להצטרף למסלול {{name}}?",
+      "confirmBody": "הכרטיס שבשימוש יחויב עכשיו ב-{{amount}}, ושוב כל 30 יום עד שתפסיק את החידוש.",
+      "confirmYes": "כן, להצטרף",
+      "started": "המסלול שלך התחיל.",
+      "startedPending": "המסלול נפתח. הוא ייכנס לתוקף כשהתשלום ייגבה מהכרטיס שלך.",
+      "startedUnpaid": "המסלול נפתח, אבל הכרטיס שלך דחה את התשלום.",
+      "stopped": "החידוש הופסק. המסלול בתוקף עד {{date}}.",
+      "resumed": "המסלול יתחדש ב-{{date}}.",
+      "unpaid": "התשלום על התקופה הזאת לא שולם, ולכן המסלול עדיין לא נותן דבר. שלם אותו ברשימת העמלות.",
+      "collecting": "התשלום על התקופה הזאת בגבייה. המסלול ייכנס לתוקף כשישולם.",
+      "withdrawn": "המסלול הזה כבר לא מוצע. הוא לא נותן דבר ולא יתחדש.",
+      "toFees": "לרשימת העמלות",
+      "dealersOnly": "המסלולים מיועדים לסוחרים מאושרים.",
+      "getVerified": "לאישור כסוחר",
+      "failed": "זה לא הצליח. נסה שוב."
+    }
+  },
+  "deals": {
+    "title": "העסקאות שלי",
+    "subtitle": "המכירות שאתה צד בהן אחרי מכרז, כקונה או כמוכר.",
+    "empty": "עדיין אין עסקאות. עסקה נפתחת כשמכרז מסתיים עם זוכה.",
+    "failedToLoad": "לא ניתן היה לטעון את העסקה.",
+    "actionFailed": "זה לא הצליח. נסה שוב.",
+    "room": "חדר העסקה",
+    "openRoom": "פתח את חדר העסקה",
+    "viewOffer": "צפה בהצעה שקיבלת",
+    "allDeals": "כל העסקאות שלי",
+    "backToAuction": "חזרה למכרז",
+    "price": "מחיר המכירה",
+    "youAreBuyer": "אתה הקונה",
+    "youAreSeller": "אתה המוכר",
+    "until": "עד {{until}}",
+    "confirmed": "אישר",
+    "waiting": "ממתין",
+    "theSeller": "המוכר",
+    "theBuyer": "הקונה",
+    "buyerSide": "קונה",
+    "sellerSide": "מוכר",
+    "moneyTitle": "פיקדון ועמלות",
+    "deposit": "פיקדון",
+    "depositStatus": {
+      "pending": "בטיפול",
+      "held": "תפוס בכרטיס שלך",
+      "captured": "שימש לעמלה והיתרה שוחררה",
+      "released": "שוחרר",
+      "failed": "לא נתפס"
+    },
+    "state": {
+      "offered": "הצעה",
+      "pending": "בתהליך",
+      "disputed": "בבדיקה",
+      "completed": "הושלמה",
+      "cancelled": "בוטלה",
+      "declined": "לא התקבלה"
+    },
+    "outcome": {
+      "confirmed": "שני הצדדים אישרו. המכירה הושלמה.",
+      "confirmed_by_deadline": "הושלמה: צד אחד אישר והשני לא התנגד בזמן.",
+      "admin_completed": "צוות האתר קבע שהמכירה בוצעה.",
+      "buyer_cancelled": "הקונה ביטל את המכירה.",
+      "seller_cancelled": "המוכר ביטל את המכירה.",
+      "buyer_fault": "בוטלה: צוות האתר קבע שהקונה אשם.",
+      "seller_fault": "בוטלה: צוות האתר קבע שהמוכר אשם.",
+      "no_fault": "בוטלה על ידי צוות האתר. אף אחד לא חויב.",
+      "expired": "אף צד לא אישר בזמן. העסקה פקעה ואף אחד לא חויב.",
+      "offer_declined": "ההצעה נדחתה.",
+      "offer_expired": "ההצעה לא נענתה בזמן."
+    },
+    "offer": {
+      "title": "הרכב יכול להיות שלך",
+      "body": "הזוכה במכרז פרש. כמציע הבא בתור אפשר לקנות את הרכב בהצעה שלך: {{amount}}. ההצעה פתוחה עד {{until}}.",
+      "deposit": "קבלת ההצעה תופסת פיקדון בסך {{amount}} בכרטיס שלך, והוא מוחזר.",
+      "accept": "מקבל וקונה",
+      "decline": "לא, תודה"
+    },
+    "pending": {
+      "title": "השלמת המכירה",
+      "bodyBuyer": "צור קשר עם המוכר, בדוק את הרכב, ושלם למוכר ישירות בעת העברת הבעלות. לעולם אל תשלם דרך מי שמציג את עצמו כאתר.",
+      "bodySeller": "צור קשר עם הקונה ותאם את המסירה. הקונה משלם לך ישירות בעת העברת הבעלות.",
+      "deadline": "יש להשלים עד {{until}}.",
+      "youConfirmed": "אישרת. ממתינים לצד השני."
+    },
+    "disputed": {
+      "title": "בבדיקת צוות האתר",
+      "byYou": "דיווחת על בעיה. נבדוק ונחליט.",
+      "byOther": "הצד השני דיווח על בעיה. נבדוק וייתכן שניצור איתך קשר."
+    },
+    "actions": {
+      "confirm": "הרכב עבר ידיים: אישור המכירה",
+      "confirmHint": "כששני הצדדים מאשרים, תחויב העמלה שלך בסך {{amount}}.",
+      "confirmHintFree": "המכירה מושלמת כששני הצדדים מאשרים.",
+      "report": "דיווח על בעיה",
+      "cancel": "פרישה מהמכירה"
+    },
+    "cancel": {
+      "title": "לפרוש מהמכירה הזאת?",
+      "costBuyer": "פרישה תעלה לך את הפיקדון בסך {{amount}} והערת הפרה בחשבון. שתי הערות מעכבות את החשבון לבדיקה.",
+      "costSeller": "פרישה תעלה לך דמי ביטול בסך {{amount}} מהכרטיס והערת הפרה בחשבון. שתי הערות מעכבות את החשבון לבדיקה.",
+      "costFree": "פרישה רושמת הערת הפרה בחשבון. שתי הערות מעכבות את החשבון לבדיקה.",
+      "yes": "כן, לפרוש",
+      "no": "להשאיר את המכירה"
+    },
+    "report": {
+      "title": "מה קרה?",
+      "hint": "השתמש בזה כשהצד השני לא מתקדם עם המכירה. צוות האתר יחליט; הצד השני רואה שדיווחת, לא מה שכתבת.",
+      "placeholder": "תאר מה קרה (לפחות 10 תווים)",
+      "send": "שלח דיווח"
+    },
+    "documents": {
+      "title": "מסמכים",
+      "intro": "אחרי העברת הבעלות אפשר לצרף כאן את אישור העברת הבעלות. שני הצדדים וצוות האתר רואים את מה שמצורף.",
+      "empty": "עדיין אין מסמכים.",
+      "pdf": "PDF",
+      "open": "פתח",
+      "added": "המסמך נוסף.",
+      "removed": "המסמך הוסר.",
+      "addFailed": "לא ניתן היה להוסיף את המסמך. נסה שוב.",
+      "removeFailed": "לא ניתן היה להסיר את המסמך. נסה שוב.",
+      "removeConfirm": "להסיר את המסמך הזה? הצד השני לא יראה אותו יותר.",
+      "removeYes": "כן, להסיר",
+      "removeNo": "להשאיר",
+      "kind": {
+        "transfer_proof": "אישור העברת בעלות",
+        "other": "מסמך אחר"
+      },
+      "by": {
+        "you": "צורף על ידך",
+        "buyer": "צורף על ידי הקונה",
+        "seller": "צורף על ידי המוכר"
+      },
+      "add": {
+        "title": "הוספת מסמך",
+        "kind": "סוג המסמך",
+        "file": "קובץ",
+        "hint": "תמונה (JPEG, PNG או WebP) או קובץ PDF, עד 8 מ\"ב.",
+        "submit": "העלאה",
+        "uploading": "מעלה..."
+      },
+      "errors": {
+        "UNSUPPORTED_FILE_TYPE": "סוג הקובץ הזה לא מתקבל. בחר תמונה מסוג JPEG, PNG או WebP, או קובץ PDF.",
+        "FILE_TOO_LARGE": "הקובץ גדול מדי. הגודל המרבי הוא 8 מ\"ב.",
+        "TOO_MANY_UPLOADS": "יותר מדי העלאות בזמן קצר. המתן מעט ונסה שוב.",
+        "MEDIA_UNAVAILABLE": "לא ניתן להעלות קבצים כרגע. נסה שוב בעוד רגע.",
+        "INVALID_UPLOAD": "לא ניתן היה להשתמש בקובץ שהועלה. בחר את הקובץ שוב.",
+        "TOO_MANY_DOCUMENTS": "העסקה כבר מכילה את מספר המסמכים המרבי (10). הסר אחד קודם."
+      }
+    },
+    "chat": {
+      "withSeller": "שיחה עם המוכר",
+      "withBuyer": "שיחה עם הקונה"
+    }
+  },
+  "verification": {
+    "title": "אימות מוכר",
+    "subtitle": "הראה מי אתה, כדי שקונים יוכלו לסמוך על הרכבים שאתה מציע למכירה.",
+    "failedToLoad": "לא ניתן היה לטעון את מצב האימות שלך.",
+    "privacy": "את המסמכים רואים רק מנהלי האתר, והם נמחקים 30 יום לאחר ההחלטה.",
+    "requiredToList": "עליך לאמת את זהותך לפני שתוכל לפרסם רכב למכירה.",
+    "unavailable": "האימות אינו זמין כרגע. נסה שוב מאוחר יותר.",
+    "submitted": "הבקשה נשלחה. נודיע לך לאחר שמנהל יבדוק אותה.",
+    "summary": {
+      "identity": "זהות",
+      "identityVerified": "מאומתת",
+      "identityNotVerified": "לא מאומתת",
+      "dealer": "חשבון סוחר",
+      "dealerVerified": "סוחר מאושר",
+      "dealerNamed": "סוחר מאושר · {{name}}",
+      "dealerNone": "לא סוחר",
+      "underReview": "בבדיקה"
+    },
+    "identity": {
+      "title": "אימות הזהות שלי",
+      "intro": "למוכרים פרטיים. צרף צילום של תעודת הזהות או של רישיון הנהיגה שלך."
+    },
+    "dealer": {
+      "title": "אני סוחר רכב",
+      "intro": "לעסקים למסחר ברכב. צרף את רישיון הסחר ברכב ואת תעודת רישום העסק.",
+      "alsoIdentity": "אישור כסוחר מאמת גם את זהותך."
+    },
+    "fields": {
+      "fullName": "שם מלא (כפי שמופיע במסמך)",
+      "businessName": "שם העסק",
+      "businessNumber": "מספר העסק (עוסק מורשה / ח.פ.)",
+      "businessNumberHint": "4 עד 20 תווים: אותיות באנגלית, ספרות, מקף (-) או לוכסן (/).",
+      "licenceNumber": "מספר רישיון הסחר",
+      "licenceNumberHint": "4 עד 30 תווים: אותיות באנגלית, ספרות, מקף (-) או לוכסן (/)."
+    },
+    "documents": {
+      "label": "מסמכים",
+      "hint": "עד 4 קבצים: JPEG, PNG, WebP או PDF, עד 8MB לכל קובץ.",
+      "choose": "בחר קבצים",
+      "addMore": "הוסף קובץ נוסף",
+      "remove": "הסר את {{name}}",
+      "size": "{{size}} MB"
+    },
+    "submit": {
+      "send": "שלח לבדיקה",
+      "uploading": "מעלה מסמך {{current}} מתוך {{total}}…",
+      "sending": "שולח את הבקשה…"
+    },
+    "validation": {
+      "fullName": "הזן את שמך המלא.",
+      "businessName": "הזן את שם העסק (לפחות 2 תווים).",
+      "businessNumber": "מספר העסק צריך להכיל 4 עד 20 תווים: אותיות באנגלית, ספרות, מקף (-) או לוכסן (/).",
+      "licenceNumber": "מספר הרישיון צריך להכיל 4 עד 30 תווים: אותיות באנגלית, ספרות, מקף (-) או לוכסן (/).",
+      "noFiles": "צרף לפחות מסמך אחד.",
+      "tooManyFiles": "ניתן לצרף עד 4 מסמכים.",
+      "fileTooLarge": "הקובץ {{name}} גדול מ-8MB.",
+      "fileType": "הקובץ {{name}} אינו מסוג נתמך. צרף קובץ JPEG, PNG, WebP או PDF."
+    },
+    "errors": {
+      "REQUEST_PENDING": "כבר יש לך בקשה שממתינה לבדיקה.",
+      "ALREADY_VERIFIED": "החשבון הזה כבר מאומת.",
+      "INVALID_UPLOAD": "אחד המסמכים לא התקבל. צרף את הקבצים מחדש ונסה שוב.",
+      "ACCOUNT_NOT_VERIFIED": "תחילה עליך לאמת את כתובת האימייל ואת מספר הטלפון שלך.",
+      "UNSUPPORTED_FILE_TYPE": "סוג הקובץ אינו נתמך. צרף קובץ JPEG, PNG, WebP או PDF.",
+      "FILE_TOO_LARGE": "הקובץ גדול מדי. הגודל המרבי הוא 8MB.",
+      "TOO_MANY_UPLOADS": "העלית יותר מדי קבצים בזמן קצר. המתן מעט ונסה שוב.",
+      "MEDIA_UNAVAILABLE": "העלאת קבצים אינה זמינה כרגע. נסה שוב מאוחר יותר.",
+      "generic": "לא ניתן היה לשלוח את הבקשה. נסה שוב."
+    },
+    "requests": {
+      "title": "הבקשות שלי",
+      "empty": "עדיין לא שלחת בקשה.",
+      "sent": "נשלחה ב-{{date}}",
+      "note": "הערת המנהל",
+      "resendHint": "אפשר לתקן ולשלוח את הבקשה מחדש."
+    },
+    "kind": {
+      "identity": "אימות זהות",
+      "dealer": "חשבון סוחר"
+    },
+    "requestStatus": {
+      "pending": "ממתינה לבדיקה",
+      "approved": "אושרה",
+      "rejected": "נדחתה"
+    }
+  },
+  "a11y": {
+    "pages": {
+      "actionOn": "{{action}}: {{target}}",
+      "admin": {
+        "sectionsNav": "מדורי לוח הניהול",
+        "users": {
+          "caption": "חשבונות המשתמשים, עם התפקיד, הסטטוס והפעולות של כל חשבון",
+          "roleOf": "התפקיד של {{name}}",
+          "statusOf": "הסטטוס של {{name}}",
+          "ban": "חסום את {{name}}",
+          "unban": "בטל חסימה של {{name}}",
+          "delete": "מחק את החשבון של {{name}}",
+          "deleteTitle": "למחוק את החשבון של {{name}}?",
+          "deleteBody": "החשבון ייסגר והפרטים האישיים שלו יימחקו. ההצעות והמכירות שלו יישארו רשומות.",
+          "deleteYes": "כן, למחוק את החשבון"
+        },
+        "auctions": {
+          "caption": "המכרזים, עם הסטטוס, המחיר, מועד הסיום, הזוכה והפעולות של כל מכרז",
+          "deleteTitle": "למחוק את המכרז של {{title}}?",
+          "deleteBody": "המכרז יימחק לצמיתות, יחד עם ההצעות שהוגשו בו. לא ניתן לבטל את הפעולה.",
+          "deleteYes": "כן, למחוק את המכרז"
+        },
+        "risk": {
+          "caption": "התראות סיכון, עם החשבונות המעורבים, המכרז וההחלטה"
+        },
+        "money": {
+          "summaryCaption": "חיובים לפי סוג: מה נגבה, מה בגבייה ומה לא נגבה",
+          "tier": "מדרגה {{number}}"
+        },
+        "verification": {
+          "documentAlt": "מסמך {{number}} מאת {{name}} ({{kind}})"
+        }
+      },
+      "billing": {
+        "card": "כרטיס {{brand}} שמסתיים ב-{{last4}}"
+      }
+    },
+    "shell": {
+      "mainNav": "ניווט ראשי",
+      "menu": "תפריט",
+      "openMenu": "פתיחת התפריט",
+      "closeMenu": "סגירת התפריט",
+      "accountMenu": "{{greeting}} – תפריט החשבון",
+      "notificationsUnread_one": "התראות, אחת שלא נקראה",
+      "notificationsUnread_two": "התראות, שתיים שלא נקראו",
+      "notificationsUnread_many": "התראות, {{count}} שלא נקראו",
+      "notificationsUnread_other": "התראות, {{count}} שלא נקראו",
+      "showPassword": "הצג סיסמה",
+      "hidePassword": "הסתר סיסמה",
+      "profilePicture": "תמונת פרופיל",
+      "imageAlt": "תמונה {{index}}",
+      "viewImage": "הצגת תמונה {{index}} בגודל מלא",
+      "removeImage": "הסרת תמונה {{index}}",
+      "auctionStatus": "מצב המכרז",
+      "sortBy": "מיון לפי",
+      "actions": "פעולות",
+      "ticketStatus": "סטטוס כרטיס מספר {{id}}",
+      "opensInNewTab": "נפתח בלשונית חדשה",
+      "chatMessages": "ההודעות בשיחה",
+      "signInMethod": "אופן הכניסה"
+    }
+  },
+  "dealer": {
+    "verifiedBadge": "סוחר מאומת",
+    "verifiedOn": "אומת בתאריך {{date}}",
+    "memberSince": "באתר מאז {{date}}",
+    "completedSales_one": "מכירה אחת הושלמה",
+    "completedSales_two": "שתי מכירות הושלמו",
+    "completedSales_many": "{{count}} מכירות הושלמו",
+    "completedSales_other": "{{count}} מכירות הושלמו",
+    "auctionsTitle": "המכרזים של הסוחר",
+    "filterLabel": "סינון המכרזים לפי מצב",
+    "filter": {
+      "live": "פעילים עכשיו",
+      "upcoming": "ייפתחו בקרוב",
+      "sold": "נמכרו",
+      "ended": "הסתיימו",
+      "all": "הכול"
+    },
+    "empty": {
+      "live": "אין כרגע מכרזים פעילים.",
+      "upcoming": "אין מכרזים שעומדים להיפתח.",
+      "sold": "עדיין לא נמכרו רכבים.",
+      "ended": "אין עדיין מכרזים שהסתיימו.",
+      "all": "הסוחר עדיין לא פרסם רכבים."
+    },
+    "failedToLoad": "לא הצלחנו לטעון את עמוד הסוחר.",
+    "retry": "לנסות שוב",
+    "notFound": {
+      "title": "עמוד הסוחר הזה לא קיים",
+      "text": "ייתכן שהקישור שגוי, או שהסוחר כבר אינו פעיל באתר.",
+      "back": "חזרה למכרזים"
+    },
+    "pagination": {
+      "label": "עמודים",
+      "previous": "הקודם",
+      "next": "הבא",
+      "status": "עמוד {{page}} מתוך {{pages}}"
+    }
+  },
+  "howItWorks": {
+    "pageTitle": "איך זה עובד",
+    "title": "איך זה עובד",
+    "lead": "מה שקונה או מוכר צריכים לדעת לפני ההצעה הראשונה: השלבים, הכללים והעלויות.",
+    "onThisPage": "בעמוד הזה",
+    "buyers": {
+      "title": "לקונים",
+      "register": {
+        "title": "נרשמים ומאמתים",
+        "text": "פותחים חשבון, ומאמתים את כתובת האימייל ואת מספר הטלפון בעזרת הקודים שנשלח אליכם."
+      },
+      "deposit": {
+        "title": "פיקדון שמוחזר, לפני ההצעה הראשונה",
+        "text": "לפני ההצעה הראשונה שלכם על רכב נתפס פיקדון בכרטיס האשראי. הסכום נתפס ולא מחויב, וגובהו נקבע לפי מחיר הרכב."
+      },
+      "bid": {
+        "title": "מציעים ידנית או קובעים מקסימום",
+        "text": "אפשר להגיש כל הצעה בעצמכם, או לקבוע את הסכום המרבי שאתם מוכנים לשלם, והאתר יציע בשבילכם צעד אחר צעד, רק כשמישהו אחר מציע. אף אחד לא רואה את המקסימום שלכם."
+      },
+      "extension": {
+        "title": "בלי הצעות חטף ברגע האחרון",
+        "text": "הצעה שמוגשת ברגעים האחרונים מאריכה מעט את המכרז, כדי שלכולם יהיה זמן להגיב."
+      },
+      "win": {
+        "title": "אם זכיתם",
+        "text": "בחדר העסקה מופיעים פרטי הקשר של המוכר. את מחיר הרכב משלמים ישירות למוכר, בעת העברת הבעלות. האתר לעולם לא מחזיק את מחיר הרכב."
+      },
+      "confirm": {
+        "title": "שני הצדדים מאשרים",
+        "text": "אחרי שהרכב עבר לידיכם, גם אתם וגם המוכר מאשרים שהמכירה הושלמה. עמלת הקונה נלקחת אז מהפיקדון."
+      },
+      "lose": {
+        "title": "אם לא זכיתם",
+        "text": "הפיקדון משוחרר, ושום סכום לא נגבה."
+      }
+    },
+    "sellers": {
+      "title": "למוכרים",
+      "registry": {
+        "title": "הפרטים מגיעים ישר מהמאגר",
+        "text": "מזינים את מספר הרישוי, ופרטי הרכב נטענים ממאגר כלי הרכב הממשלתי."
+      },
+      "prices": {
+        "title": "אתם קובעים את המחירים",
+        "text": "קובעים מחיר פתיחה. אפשר להוסיף מחיר מינימום סודי, שמתחתיו הרכב לא יימכר, וגם מחיר \"קנה עכשיו\" למי שמעדיף לדלג על ההתמחרות."
+      },
+      "commission": {
+        "title": "עמלה רק כשהמכירה מושלמת",
+        "text": "עמלת המוכר נגבית רק אחרי שהמכירה הושלמה."
+      },
+      "backingOut": {
+        "title": "לפרישה ממכירה יש מחיר",
+        "text": "מוכר שפורש ממכירה אחרי שהמכרז הסתיים מחויב בדמי ביטול ומקבל הערת הפרה בחשבון."
+      },
+      "featured": {
+        "title": "מודעות מודגשות",
+        "text": "בתשלום אפשר להדגיש מודעה, והיא תוצג לפני האחרות כל עוד המכרז שלה פעיל."
+      }
+    },
+    "dealers": {
+      "title": "לסוחרים",
+      "verification": {
+        "title": "אימות באמצעות רישיון הסחר",
+        "text": "שולחים את רישיון הסחר ברכב ואת תעודת רישום העסק. אחרי האישור החשבון הופך לחשבון של סוחר מאומת."
+      },
+      "page": {
+        "title": "עמוד סוחר פומבי",
+        "text": "העסק מקבל עמוד משלו, עם תג הסוחר המאומת וכל המכרזים שלכם, והתג מופיע גם על כל מודעה שלכם."
+      },
+      "plans": {
+        "title": "מסלולים לסוחרים"
+      }
+    },
+    "safety": {
+      "title": "אמון וביטחון",
+      "registry": {
+        "title": "רכבים שנבדקו מול המאגר",
+        "text": "פרטי הרכב נלקחים ממאגר כלי הרכב הממשלתי לפי מספר הרישוי, ולא מוקלדים בידי המוכר."
+      },
+      "verified": {
+        "title": "סוחרים וזהויות מאומתים",
+        "text": "סוחרים מאומתים באמצעות רישיון הסחר ומסומנים בתג. מוכרים פרטיים יכולים לאמת את זהותם באמצעות תעודה מזהה."
+      },
+      "neverPay": {
+        "title": "לא משלמים למי שמציג את עצמו כאתר",
+        "text": "האתר לעולם לא יבקש שתעבירו אליו את מחיר הרכב, ואף אחד לא רשאי לגבות אותו בשמו. מחיר הרכב עובר רק מהקונה למוכר, בעת העברת הבעלות. פיקדונות ועמלות מחויבים רק בכרטיס שהוספתם בעמוד התשלומים."
+      },
+      "report": {
+        "title": "איך מדווחים על בעיה",
+        "text": "משתמשים מחוברים יכולים לדווח מתוך המכרז על פרטים שגויים או על חשד להונאה, ולדווח מחדר העסקה על מכירה שלא מתקדמת. אפשר גם לפנות לתמיכה."
+      },
+      "contactSupport": "פנייה לתמיכה"
+    },
+    "numbers": {
+      "title": "פיקדונות ועמלות",
+      "failed": "לא הצלחנו לטעון את העמלות העדכניות.",
+      "retry": "לנסות שוב",
+      "carPrice": "מחיר הרכב",
+      "deposit": "פיקדון",
+      "priceUpTo": "עד {{price}}",
+      "priceAbove": "מעל {{price}}",
+      "priceAny": "בכל מחיר",
+      "noBuyerCommission": "קונים לא משלמים עמלה.",
+      "noSellerCommission": "מוכרים לא משלמים עמלה.",
+      "secondChance_one": "אם הזוכה פורש, למציע הבא יש שעה אחת לקחת את הרכב במחיר ההצעה שלו.",
+      "secondChance_two": "אם הזוכה פורש, למציע הבא יש שעתיים לקחת את הרכב במחיר ההצעה שלו.",
+      "secondChance_many": "אם הזוכה פורש, למציע הבא יש {{count}} שעות לקחת את הרכב במחיר ההצעה שלו.",
+      "secondChance_other": "אם הזוכה פורש, למציע הבא יש {{count}} שעות לקחת את הרכב במחיר ההצעה שלו.",
+      "featured": "מודעה מודגשת: {{amount}} למודעה. היא מוצגת לפני האחרות כל עוד המכרז שלה פעיל.",
+      "plans": "מסלולים לסוחרים",
+      "vatNote": "כל הסכומים כוללים מע\"מ ({{rate}})."
+    },
+    "faq": {
+      "title": "שאלות נפוצות",
+      "backOut": {
+        "q": "מה קורה אם הזוכה פורש?",
+        "a": "הזוכה מאבד את הפיקדון ומקבל הערת הפרה. הרכב מוצע למציע הבא במחיר ההצעה שלו עצמו, לזמן מוגבל, והוא רשאי לקבל את ההצעה או לדחות אותה."
+      },
+      "deposit": {
+        "q": "האם הפיקדון מחויב?",
+        "a": "לא. הסכום נתפס בכרטיס ולא מחויב. אם לא זכיתם, הוא משוחרר. אם זכיתם, עמלת הקונה נלקחת ממנו כשהמכירה מושלמת והיתרה משוחררת. הפיקדון אובד רק אם זכיתם ואז פרשתם מהמכירה."
+      },
+      "pay": {
+        "q": "איך משלמים על הרכב?",
+        "a": "ישירות למוכר, בדרך שתסכמו ביניכם, בעת העברת הבעלות. מחיר הרכב לעולם לא עובר דרך האתר."
+      },
+      "reserve": {
+        "q": "מה זה \"מחיר מינימום\"?",
+        "a": "מחיר המינימום הוא המחיר הנמוך ביותר שבו המוכר מסכים למכור. הסכום עצמו סודי: בעמוד המכרז רואים רק אם הוא הושג. אם המכרז מסתיים מתחת למחיר המינימום, הרכב לא נמכר."
+      },
+      "problem": {
+        "q": "מה עושים אם יש בעיה במכירה?",
+        "a": "כל אחד מהצדדים יכול לדווח על הבעיה מחדר העסקה. המכירה מוקפאת, וצוות האתר בודק את המקרה ומחליט איך היא תיסגר."
+      }
+    },
+    "cta": {
+      "title": "מוכנים להתחיל?",
+      "browse": "למכרזים",
+      "register": "פתיחת חשבון",
+      "sell": "מכירת רכב"
+    }
+  },
+  "security": {
+    "twoFactor": {
+      "title": "אימות דו-שלבי",
+      "copyFailed": "ההעתקה נכשלה. סמן את הטקסט והעתק אותו ידנית.",
+      "signIn": {
+        "title": "אימות דו-שלבי",
+        "intro": "פתח את אפליקציית האימות והזן את הקוד בן 6 הספרות שמוצג בה עבור החשבון הזה.",
+        "recoveryIntro": "הזן אחד מקודי השחזור ששמרת כשהפעלת את האימות הדו-שלבי.",
+        "codeLabel": "קוד מאפליקציית האימות",
+        "recoveryLabel": "קוד שחזור",
+        "codeHint": "אין לך גישה לאפליקציה? אפשר להזין כאן אחד מקודי השחזור במקום.",
+        "recoveryHint": "הקוד נראה כך: ABCDE-FGHIJ. כל קוד שחזור תקף לשימוש אחד בלבד.",
+        "useRecovery": "שימוש בקוד שחזור במקום",
+        "useApp": "שימוש בקוד מהאפליקציה במקום",
+        "startOver": "התחל מחדש"
+      },
+      "errors": {
+        "invalidCode": "הקוד שגוי. בדוק אותו ונסה שוב.",
+        "challengeExpired": "עבר זמן רב מדי מאז השלב הראשון. יש להתחבר מחדש.",
+        "verifyFailed": "לא ניתן היה לבדוק את הקוד. נסה שוב.",
+        "locked": "הוזנו יותר מדי קודים שגויים. המתן כמה דקות ונסה שוב.",
+        "wrongPassword": "הסיסמה שגויה.",
+        "alreadyOn": "האימות הדו-שלבי כבר מופעל.",
+        "notStarted": "יש להתחיל את ההגדרה מחדש. הזן את הסיסמה שלך.",
+        "alreadyOff": "האימות הדו-שלבי כבר כבוי.",
+        "loadFailed": "לא ניתן היה לטעון את הגדרות האימות הדו-שלבי."
+      },
+      "card": {
+        "requiredTitle": "חובה למנהלים",
+        "requiredBody": "כלי הניהול נשארים נעולים עד שתפעיל אימות דו-שלבי.",
+        "retry": "נסה שוב",
+        "off": "כבוי.",
+        "offIntro": "הוסף שלב שני להתחברות: אחרי הסיסמה תזין קוד מאפליקציית אימות בטלפון שלך. גם מי שגילה את הסיסמה שלך לא יוכל להיכנס לחשבון.",
+        "setUp": "הגדר אימות דו-שלבי",
+        "on": "מופעל.",
+        "onIntro": "בהתחברות תתבקש להזין קוד מאפליקציית האימות אחרי הסיסמה.",
+        "codesLeft": "קודי שחזור שנותרו: {{left}}",
+        "codesLow": "קודי השחזור שלך עומדים להיגמר. כדי לקבל קודים חדשים, כבה את האימות הדו-שלבי והגדר אותו מחדש.",
+        "turnOff": "כבה אימות דו-שלבי",
+        "turnedOn": "האימות הדו-שלבי מופעל.",
+        "adminLocked": "חשבונות מנהל חייבים להשאיר את האימות הדו-שלבי פעיל, ולכן אי אפשר לכבות אותו כאן."
+      },
+      "setup": {
+        "passwordTitle": "אשר שזה אתה",
+        "passwordIntro": "הזן את הסיסמה הנוכחית שלך כדי להתחיל בהגדרה.",
+        "starting": "בודק...",
+        "continue": "המשך",
+        "scanTitle": "הוסף את החשבון לאפליקציית האימות",
+        "scanIntro": "פתח אפליקציית אימות בטלפון (למשל Google Authenticator, Microsoft Authenticator או Authy) וסרוק את קוד ה-QR הזה.",
+        "qrAlt": "קוד QR שמוסיף את החשבון הזה לאפליקציית האימות",
+        "qrFailed": "לא ניתן היה להציג את קוד ה-QR. הקלד באפליקציה את המפתח שמופיע למטה.",
+        "manualIntro": "לא מצליח לסרוק? הקלד את המפתח הזה באפליקציה:",
+        "copyKey": "העתק מפתח",
+        "keyCopied": "המפתח הועתק.",
+        "codeLabel": "קוד בן 6 ספרות מהאפליקציה",
+        "codeHint": "הזן את הקוד שהאפליקציה מציגה כעת. כך נוודא שהאפליקציה הוגדרה כראוי.",
+        "turningOn": "מפעיל...",
+        "turnOn": "הפעל"
+      },
+      "recovery": {
+        "title": "האימות הדו-שלבי הופעל. שמור את קודי השחזור",
+        "intro": "שמור את הקודים האלה במקום בטוח, למשל במנהל סיסמאות או על דף מודפס. אם תאבד את הטלפון, קוד שחזור יאפשר לך להתחבר במקום האפליקציה. כל קוד תקף לשימוש אחד בלבד.",
+        "onceOnly": "הקודים מוצגים פעם אחת בלבד. שמור אותם לפני שתמשיך.",
+        "listLabel": "קודי שחזור",
+        "copyAll": "העתק את כל הקודים",
+        "copied": "הקודים הועתקו.",
+        "devices": "המכשירים האחרים שלך נותקו מהחשבון. בהתחברות הבאה הם יבקשו קוד.",
+        "done": "סיום"
+      },
+      "disable": {
+        "title": "כיבוי האימות הדו-שלבי",
+        "intro": "הזן את הסיסמה שלך וקוד כדי לאשר. לאחר מכן ההתחברות תדרוש סיסמה בלבד.",
+        "codeLabel": "קוד מהאפליקציה או קוד שחזור",
+        "codeHint": "קוד שחזור נראה כך: ABCDE-FGHIJ.",
+        "turningOff": "מכבה...",
+        "confirm": "כבה",
+        "done": "האימות הדו-שלבי כבוי."
+      }
+    },
+    "adminNotice": {
+      "title": "כלי הניהול נעולים",
+      "body": "חשבונות של מנהלים מחויבים באימות דו-שלבי: קוד מאפליקציית אימות בנוסף לסיסמה. עד שתפעיל אותו, כלי הניהול יישארו נעולים.",
+      "next": "ההגדרה אורכת כשתי דקות. מיד לאחר ההפעלה הכלים ייפתחו.",
+      "action": "הגדר אימות דו-שלבי"
+    },
+    "terms": {
+      "accept": "קראתי ואני מאשר/ת את <terms>תנאי השימוש</terms> ואת <privacy>מדיניות הפרטיות</privacy>.",
+      "required": "כדי ליצור חשבון יש לאשר את תנאי השימוש ואת מדיניות הפרטיות."
+    },
+    "captcha": {
+      "label": "בדיקת אבטחה",
+      "unavailable": "ההתחברות ויצירת החשבון אינן זמינות כרגע בגלל בעיית הגדרות בצד שלנו. נסה שוב מאוחר יותר.",
+      "failed": "בדיקת האבטחה לא עברה. השלם אותה שוב ונסה פעם נוספת.",
+      "loadFailed": "לא ניתן היה לטעון את בדיקת האבטחה. בדוק את החיבור לאינטרנט ונסה שוב.",
+      "retry": "נסה שוב",
+      "error": "אירעה תקלה בבדיקת האבטחה. המתן רגע או טען את הדף מחדש."
+    },
+    "phoneCountry": "אפשר להשתמש רק במספרי טלפון ישראליים (⁦+972⁩)."
+  },
+  "legal": {
+    "common": {
+      "onThisPage": "בעמוד הזה",
+      "lastUpdated": "עודכן לאחרונה: {{date}}",
+      "draftNotice": "טיוטה: הנוסח הזה עדיין לא אושר בידי יועץ משפטי.",
+      "toBeCompleted": "[יושלם לפני העלייה לאוויר]",
+      "pendingCounsel": "ממתין ליועץ המשפטי",
+      "pendingOwner": "ממתין לבעל האתר",
+      "feesLink": "הסכומים העדכניים של הפיקדון והעמלות, בעמוד \"איך זה עובד\"",
+      "privacyLink": "מדיניות הפרטיות",
+      "supportLink": "פנייה לתמיכה (למשתמשים מחוברים)",
+      "details": {
+        "operatorName": "מפעיל האתר",
+        "operatorId": "מספר חברה או עוסק מורשה",
+        "address": "כתובת",
+        "email": "אימייל",
+        "phone": "טלפון",
+        "coordinatorName": "רכז/ת הנגישות",
+        "coordinatorPhone": "הטלפון של רכז/ת הנגישות",
+        "coordinatorEmail": "האימייל של רכז/ת הנגישות",
+        "statementDate": "תאריך ההצהרה"
+      }
+    },
+    "terms": {
+      "pageTitle": "תנאי שימוש",
+      "title": "תנאי שימוש",
+      "lead": "הכללים לשימוש באתר: מה האתר עושה, מה הוא לא עושה, ומה מתחייבים קונים ומוכרים כשהם משתמשים בו.",
+      "operator": {
+        "title": "מי מפעיל את האתר",
+        "intro": "האתר מופעל בידי הגוף שפרטיו מופיעים כאן. בתנאים האלה \"האתר\" ו\"אנחנו\" הם המפעיל, ו\"אתם\" הם כל מי שמשתמש באתר: כדי לגלוש, כדי להציע או כדי למכור."
+      },
+      "service": {
+        "title": "מהו השירות, ומה הוא לא",
+        "marketplace": "האתר הוא זירת מסחר מקוונת. מוכרים, שהם סוחרים מאומתים או אנשים פרטיים, מעמידים רכבים משומשים למכרז מוגבל בזמן, ומשתמשים רשומים מגישים עליהם הצעות.",
+        "notParty": "האתר אינו צד למכירה. המכירה היא הסכם בין המוכר לקונה בלבד.",
+        "price": "מחיר הרכב לעולם לא עובר דרך האתר, והאתר לעולם לא מחזיק בו. הקונה משלם למוכר ישירות, בעת העברת הבעלות.",
+        "income": "ההכנסה של האתר עצמו היא העמלות שמתוארות בסעיף \"פיקדון ועמלות\".",
+        "registry": "היצרן, הדגם, שנת הייצור, הצבע, סוג הדלק, סוג הבעלות ותוקף רישיון הרכב נלקחים ממאגר כלי הרכב הממשלתי (data.gov.il) לפי מספר הרישוי, ומוצגים כפי שהתקבלו מהמאגר. המוכר מוסיף את התיאור, את הקילומטראז' ואת התמונות.",
+        "noInspection": "האתר לא בודק את הרכבים, לא בודק את מה שהמוכר כתב או צילם, ולא בודק שהמוכר הוא בעל הרכב או שהוא רשאי למכור אותו.",
+        "noWarranty": "לכן האתר אינו נותן שום אחריות לגבי רכב: לא לגבי מצבו, לא לגבי נכונות המודעה או נתוני המאגר, ולא לגבי זכותו של המוכר למכור אותו.",
+        "inspect": "בדקו את הרכב ואת מסמכיו בעצמכם לפני שאתם משלמים עליו."
+      },
+      "accounts": {
+        "title": "זכאות וחשבונות",
+        "register": "כדי להציע או למכור צריך חשבון. בהרשמה מוסרים שם, כתובת אימייל, מספר טלפון וסיסמה, ומאשרים את התנאים האלה. גרסת התנאים שאישרתם ומועד האישור נרשמים בחשבון.",
+        "verify": "את כתובת האימייל ואת מספר הטלפון מאמתים בקודים שנשלחים אליהם. חשבון שהאימות שלו לא הושלם נמחק אוטומטית.",
+        "signIn": "נכנסים לחשבון בסיסמה, או בקוד חד-פעמי שנשלח לטלפון. אפשר להוסיף לכניסה שלב שני, באמצעות אפליקציית אימות; למנהלי האתר השלב הזה חובה.",
+        "session": "הכניסה לחשבון מסתיימת מעצמה אחרי תקופה בלי שימוש, ומיד כשהסיסמה מוחלפת.",
+        "yourDuties": "מסרו פרטים נכונים ועדכנו אותם כשהם משתנים. שמרו את הסיסמה ואת הקודים לעצמכם, והודיעו לנו אם נראה לכם שמישהו אחר השתמש בחשבון שלכם.",
+        "eligibility": "מי רשאי לפתוח חשבון (גיל מינימלי, כשרות משפטית, תאגידים): הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "listing": {
+        "title": "העמדת רכב למכירה",
+        "who": "משתמש רשום שאימת את האימייל ואת הטלפון שלו, ושחשבונו פעיל, יכול להעמיד רכב למכירה. האתר רשאי לדרוש ממוכר פרטי לעבור קודם אימות זהות. סוחר שולח רישיון סחר ופרטי עסק, ואחרי האישור הוא מוצג כסוחר מאומת.",
+        "card": "כל עוד העמלות בתוקף, מוכר צריך כרטיס תשלום שמור בחשבון לפני שהוא מעמיד רכב למכירה.",
+        "registry": "מודעה מתחילה ממספר הרישוי של הרכב: פרטי הרכב נטענים ממאגר כלי הרכב הממשלתי, והמוכר לא יכול לשנות אותם. המוכר מוסיף את מה שהמאגר לא יודע: התיאור, הקילומטראז' והתמונות.",
+        "dutiesIntro": "מוכר שמעמיד רכב למכירה מאשר ש:",
+        "duties": {
+          "right": "הוא בעל הרכב, או שהוא רשאי למכור אותו;",
+          "accurate": "התיאור, הקילומטראז' והתמונות נכונים, עדכניים ושייכים לאותו רכב;",
+          "material": "הוא לא השמיט שום פרט מהותי שידוע לו על מצב הרכב או על מצבו המשפטי;",
+          "complete": "אם המכרז יסתיים במכירה, הוא ימכור את הרכב לזוכה במחיר שבו המכרז נסגר."
+        },
+        "prices": "המוכר קובע את מחיר הפתיחה. הוא רשאי להוסיף מחיר מינימום סודי, שמתחתיו הרכב לא נמכר, ומחיר \"קנה עכשיו\".",
+        "cancel": "מוכר יכול לבטל מכרז בעצמו רק זמן קצר אחרי הפרסום, ורק כל עוד אף אחד לא הגיש הצעה. אחרי כן הביטול טעון החלטה של מנהל האתר.",
+        "ownBid": "מוכר אינו רשאי להגיש הצעה במכרז של עצמו, לא בעצמו ולא באמצעות אחר.",
+        "dealerName": "שם העסק של סוחר מאומת מוצג בפומבי במודעות שלו ובעמוד הסוחר שלו. מספרי הרישום לא מוצגים.",
+        "featured": "מוכר יכול לשלם על מודעה מודגשת, שמוצגת לפני האחרות כל עוד המכרז שלה פעיל."
+      },
+      "bidding": {
+        "title": "הגשת הצעות",
+        "who": "משתמש רשום שאימת את האימייל ואת הטלפון שלו, ושחשבונו פעיל, יכול להגיש הצעות. כל עוד העמלות בתוקף, קודם לכן נתפס פיקדון (ראו \"פיקדון ועמלות\").",
+        "binding": "הצעה היא מחייבת, ואי אפשר לחזור ממנה. אם ההצעה שלכם זכתה, התחייבתם לקנות את הרכב מהמוכר במחיר הזה.",
+        "largeBid": "הצעה שגבוהה בהרבה מהמחיר הנוכחי מתקבלת רק אחרי שאישרתם אותה פעם נוספת, כי בדרך כלל מדובר בטעות הקלדה.",
+        "auto": "במקום להציע צעד אחר צעד אפשר לקבוע סכום מרבי. הסכום המרבי סודי. כשמישהו אחר מציע, המערכת מציעה בשבילכם, צעד אחד מעל ההצעה האחרת, עד הסכום המרבי שקבעתם. אם שני מציעים קבעו אותו סכום מרבי, מוביל מי שקבע אותו קודם.",
+        "extension": "הצעה שמוגשת בדקות האחרונות של המכרז מאריכה אותו בכמה דקות, כדי שלאחרים יהיה זמן להגיב. מספר ההארכות מוגבל.",
+        "reserve": "אם המוכר קבע מחיר מינימום, בעמוד המכרז רואים שיש מחיר כזה ואם הוא הושג; הסכום עצמו סודי. מכרז שמסתיים מתחת למחיר המינימום מסתיים בלי מכירה.",
+        "buyNow": "אם המוכר קבע מחיר \"קנה עכשיו\", מציע יכול לסיים את המכרז בקנייה במחיר הזה, כל עוד ההצעות עדיין לא הגיעו אליו. התנאים זהים לתנאים של הצעה.",
+        "pause": "מנהלי האתר יכולים להשעות מכרז או להשהות את כל הזירה. בזמן הזה אי אפשר להציע, וכשהמכרזים מתחדשים הזמן מוחזר להם.",
+        "label": "משתמשים אחרים רואים מציע תחת כינוי ששונה ממכרז למכרז, ולא תחת שמו.",
+        "win": "כשמכרז מסתיים ומחיר המינימום, אם נקבע, הושג, המציע הגבוה ביותר זוכה, ונפתחת עסקה בינו לבין המוכר (ראו \"אחרי המכרז\")."
+      },
+      "fees": {
+        "title": "פיקדון ועמלות",
+        "schedule": "כל הסכומים נקבעים בלוח עמלות שהאתר רשאי לשנות. הסכומים שבתוקף מוצגים תמיד בעמוד \"איך זה עובד\". כל העמלות כוללות מע\"מ.",
+        "scheduleWhen": "פיקדון נקבע לפי לוח העמלות שבתוקף ברגע שהוא נתפס. עמלה נקבעת לפי לוח העמלות שבתוקף ברגע שהמכירה מושלמת.",
+        "off": "האתר יכול לכבות את כל מנגנון הפיקדון והעמלות. כל עוד הוא כבוי, שום סכום לא נתפס ושום סכום לא נגבה.",
+        "deposit": "לפני ההצעה הראשונה שלכם על רכב נתפס בכרטיס התשלום שלכם פיקדון שמוחזר. הסכום נתפס ולא מחויב. גובהו נקבע לפי מחיר הרכב באותו רגע.",
+        "release": "כשהמכרז מסתיים, הפיקדון של כל המציעים חוץ מהזוכה משוחרר אוטומטית.",
+        "buyerCommission": "אחרי שמכירה הושלמה הקונה משלם עמלה: אחוז ממחיר הרכב, עם סכום מינימלי וסכום מרבי. העמלה נלקחת קודם מהפיקדון, ויתרת הפיקדון משוחררת. אם הפיקדון לא מכסה אותה, ההפרש מחויב בכרטיס של הקונה.",
+        "sellerCommission": "אחרי שמכירה הושלמה המוכר משלם עמלה, שגם היא אחוז ממחיר הרכב עם סכום מינימלי וסכום מרבי. היא מחויבת בכרטיס של המוכר.",
+        "expired": "אם תפיסת הסכום בכרטיס כבר פקעה במועד שבו צריך לקחת ממנה עמלה, העמלה מחויבת בכרטיס עצמו.",
+        "featured": "מודעה מודגשת היא רשות, והיא מחויבת בכרטיס של המוכר בעת ההזמנה.",
+        "dealerPlan": "סוחר מאומת רשאי להצטרף למסלול לסוחרים: תשלום על כל תקופה של 30 יום, תמורת עמלת מוכר נמוכה יותר ומספר מודעות מודגשות. כל תקופה מחויבת כשהיא מתחילה, והמסלול מתחדש עד שהסוחר מפסיק אותו. כל עוד תקופה לא שולמה, המסלול לא מקנה דבר.",
+        "cards": "מספרי כרטיסים לעולם לא מגיעים לשרתי האתר. בכרטיסים מטפל ספק תשלומים; האתר שומר רק אסימון (טוקן), את סוג הכרטיס, את ארבע הספרות האחרונות שלו ואת תוקפו.",
+        "receipts": "על כל עמלה ששולמה מופקת קבלה. חשבוניות מס מופקות בנפרד, באמצעות ספק חשבוניות.",
+        "unpaid": "משתמש שיש לו עמלה שלא שולמה לא יכול להציע או להעמיד רכב למכירה עד שהיא משולמת."
+      },
+      "deal": {
+        "title": "אחרי המכרז",
+        "open": "כשמכרז מסתיים במכירה, נפתח לזוכה ולמוכר חדר עסקה. כל צד רואה בו את השם, את מספר הטלפון ואת כתובת האימייל של הצד השני, ויש בו צ'אט פרטי ומקום למסמכים, למשל אישור על העברת הבעלות.",
+        "deadline": "לשני הצדדים יש מספר קבוע של ימים להשלים את המכירה. מספר הימים מוצג בעמוד \"איך זה עובד\", והמועד עצמו מוצג בחדר העסקה.",
+        "payment": "הקונה משלם למוכר ישירות, בדרך שהשניים מסכמים ביניהם, בעת העברת הבעלות. האתר לא מקבל את מחיר הרכב, לא מחזיק בו ולא מעביר אותו.",
+        "confirm": "כל צד מאשר בחדר העסקה שהרכב עבר לידי הקונה. כששני הצדדים אישרו, המכירה הושלמה והעמלות נגבות.",
+        "oneConfirm": "אם עד המועד אישר רק צד אחד, המכירה נחשבת למכירה שהושלמה והעמלות נגבות. אם אף צד לא אישר, העסקה פוקעת ושום סכום לא נגבה.",
+        "buyerBacksOut": "קונה שפורש מהמכירה מאבד את הפיקדון כדמי ביטול, ומקבל הערת הפרה.",
+        "sellerBacksOut": "מוכר שפורש מהמכירה מחויב בדמי ביטול בגובה הפיקדון שנקבע לרכב במחיר הזה, ומקבל הערת הפרה.",
+        "strikes": "פרישה ממכירה, או קביעה של מנהל שצד אחראי לכך שהמכירה לא יצאה לפועל, גוררות הערת הפרה. שתי הערות הפרה בתוך שנה אחת משעות את החשבון עד שמנהל בודק אותו. הערת הפרה נרשמת גם כשמנגנון העמלות כבוי.",
+        "secondChance": "אם הקונה פרש, הרכב מוצע למציע הבא אחריו, במחיר ההצעה הגבוהה ביותר של אותו מציע, למספר קבוע של שעות, בתנאי שההצעה הזאת מגיעה למחיר המינימום ושהרכב לא נקנה במחיר \"קנה עכשיו\". המציע רשאי לקבל את ההצעה, ואז נתפס פיקדון חדש, או לדחות אותה בלי עלות. אם אף אחד לא מקבל אותה, המכרז מסתיים בלי זוכה ואפשר להעמיד את הרכב למכירה מחדש.",
+        "report": "כל צד יכול לדווח בחדר העסקה שהצד השני לא מתקדם במכירה. לעסקה שדווחה אין מועד אחרון. מנהל בודק אותה, רשאי לקרוא את הצ'אט ואת המסמכים של העסקה, ומחליט אחת מארבע: המכירה הושלמה, הקונה אחראי, המוכר אחראי, או שאף צד אינו אחראי.",
+        "fault": "צד שנקבע שהוא אחראי נושא באותם דמי ביטול ובאותה הערת הפרה כמו צד שפרש."
+      },
+      "conduct": {
+        "title": "התנהגות אסורה, ומה האתר רשאי לעשות",
+        "intro": "אסור:",
+        "list": {
+          "shill": "להגיש הצעות על רכב שלכם, או לגרום למי שקשור אליכם להגיש עליו הצעות, כדי להעלות את המחיר (הצעות פיקטיביות);",
+          "accounts": "לפתוח יותר מחשבון אחד, או להשתמש ביותר מחשבון אחד;",
+          "false": "למסור פרטים כוזבים או מסמכים כוזבים, עליכם או על רכב;",
+          "fees": "לעקוף את עמלות האתר, למשל בסגירה מחוץ לאתר של מכירה שהתחילה בו."
+        },
+        "detection": "כדי לאתר התנהגות כזאת האתר רושם את כתובות האינטרנט שמהן חשבון מתחבר ואת מזהה המכשיר שלו, ומתעד כל ניסיון להגיש הצעה (ראו במדיניות הפרטיות). מערכת אוטומטית מחפשת סימנים להתנהגות כזאת, והיא יכולה להגביל חשבון, כך שלא יוכל להציע או להעמיד רכב למכירה, עד שמנהל בודק אותו. המערכת האוטומטית לעולם לא חוסמת חשבון בעצמה.",
+        "measures": "כשהתנאים האלה מופרים, מנהלי האתר רשאים להגביל חשבון, להשעות אותו או לחסום אותו, להשעות או לבטל מכרז, ולהסיר מודעה."
+      },
+      "content": {
+        "title": "תוכן שאתם מעלים",
+        "what": "אתם מעלים לאתר תוכן: תמונות ותיאורים של רכבים, תמונת פרופיל, הודעות לצד השני בעסקה, מסמכים, וקבצים שמצורפים לפניות לתמיכה.",
+        "public": "תמונות ותיאורים של רכבים גלויים לכול. בעת ההעלאה מוסר מהתמונה המידע שמוטמע בה, למשל המקום שבו צולמה. התמונות של מודעה חייבות להיות קבצים שהועלו לאתר; קישורים לאתרים אחרים לא מתקבלים.",
+        "private": "מסמכי אימות, מסמכי עסקה וקבצים שצורפו לפניות לתמיכה אינם גלויים לכול; במדיניות הפרטיות מפורט מי רואה אותם.",
+        "duties": "העלו רק תוכן שאתם רשאים להעלות, שהוא נכון ושהוא חוקי.",
+        "removal": "מנהלי האתר רשאים להסיר מודעה או תוכן שמפרים את התנאים האלה. רכב שהוסר נשאר ברשומות של המכרזים שכבר הסתיימו.",
+        "licence": "ההרשאה שאתם נותנים לאתר להציג ולשמור את מה שאתם מעלים: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "changes": {
+        "title": "שינויים בתנאים",
+        "text": "האתר רשאי לשנות את התנאים האלה. גרסה חדשה מתפרסמת בעמוד הזה עם התאריך שלה, והגרסה שכל חשבון אישר נרשמת בחשבון.",
+        "notice": "איך מודיעים למשתמשים על גרסה חדשה, וממתי היא חלה עליהם: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "liability": {
+        "title": "הגבלת אחריות",
+        "pending": "הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "consumer": {
+        "title": "ביטול עסקה לפי דיני הגנת הצרכן",
+        "pending": "אם ואיך זכויות הביטול שבדיני הגנת הצרכן חלות על עמלות האתר, ועל קנייה ממוכר שהוא סוחר: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "law": {
+        "title": "הדין החל וסמכות השיפוט",
+        "pending": "הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "licence": {
+        "title": "רישוי פעילות האתר",
+        "pending": "השאלה אם פעילות האתר טעונה רישיון, למשל רישיון לתיווך בכלי רכב, היא שאלה ליועץ המשפטי של האתר. הסעיף הזה יושלם לפני העלייה לאוויר."
+      },
+      "contact": {
+        "title": "יצירת קשר",
+        "intro": "שאלות על התנאים האלה אפשר להפנות למפעיל האתר:",
+        "support": "משתמש מחובר יכול גם לפתוח פנייה לתמיכה."
+      }
+    },
+    "privacy": {
+      "pageTitle": "מדיניות פרטיות",
+      "title": "מדיניות פרטיות",
+      "lead": "איזה מידע האתר מחזיק עליכם, למה, מי רואה אותו, כמה זמן הוא נשמר, ומה אתם יכולים לבקש.",
+      "controller": {
+        "title": "מי אחראי למידע שלכם",
+        "intro": "המידע מוחזק בידי מפעיל האתר:",
+        "registration": "אם מאגר המידע של האתר חייב ברישום, ואם יש למנות ממונה על הגנת הפרטיות ולציין אותו כאן: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "collected": {
+        "title": "מה אנחנו אוספים, למה, מי רואה את זה וכמה זמן זה נשמר",
+        "intro": "בטבלה מפורטים כל סוגי המידע האישי שהאתר מחזיק.",
+        "source": "את רוב המידע אתם מוסרים בעצמכם: בהרשמה, בהעמדת רכב למכירה, בהגשת הצעה, או בכתיבה לצד השני בעסקה או לתמיכה. כתובות האינטרנט ומזהה המכשיר נרשמים אוטומטית כשאתם נכנסים לחשבון או מגישים הצעה.",
+        "table": {
+          "caption": "המידע האישי שהאתר מחזיק",
+          "columns": {
+            "data": "המידע",
+            "purpose": "למה",
+            "access": "מי רואה",
+            "retention": "כמה זמן נשמר"
+          },
+          "rows": {
+            "account": {
+              "name": "חשבון",
+              "data": "שם, כתובת אימייל, מספר טלפון, סיסמה (נשמרת רק כגיבוב, hash, ולעולם לא כפי שהוקלדה), שפה, תמונת פרופיל, התפקיד והסטטוס של החשבון, וגרסת התנאים שאישרתם ומועד האישור.",
+              "purpose": "כדי לפתוח ולנהל את החשבון, לאפשר לכם להיכנס אליו, ולהודיע לכם מה קורה במכרזים ובעסקאות שלכם.",
+              "access": "אתם ומנהלי האתר. השם, מספר הטלפון וכתובת האימייל שלכם מוצגים לצד השני בעסקה שאתם צד לה. תמונת פרופיל, אם הוספתם, נגישה לכל מי שיש בידו הכתובת שלה. שם העסק של סוחר מאומת גלוי לכול.",
+              "retention": "עד שהחשבון נמחק. חשבון שהאימייל והטלפון שלו לא אומתו נמחק אוטומטית."
+            },
+            "verification": {
+              "name": "מסמכי אימות מוכר",
+              "data": "מוכר פרטי: תמונה או קובץ PDF של תעודה מזהה. סוחר: רישיון הסחר ופרטי העסק.",
+              "purpose": "כדי לבדוק מיהו המוכר לפני שהוא מוכר באתר.",
+              "access": "רק אתם ומנהלי האתר. שם העסק של סוחר מוצג בפומבי אחרי האישור; מספרי הרישום לא מוצגים.",
+              "retention": "הקבצים נמחקים 30 יום אחרי ההחלטה. ההחלטה עצמה נשמרת."
+            },
+            "traces": {
+              "name": "כתובות אינטרנט ומזהה מכשיר",
+              "data": "כתובות האינטרנט (IP) שמהן החשבון התחבר, ומזהה מכשיר אקראי שנשמר בדפדפן. הם נרשמים בכל כניסה לחשבון ובכל ניסיון להגיש הצעה.",
+              "purpose": "כדי לאתר הצעות פיקטיביות (מוכר, או מי שקשור אליו, שמעלה את מחיר הרכב של המוכר עצמו) ושימוש של אדם אחד בכמה חשבונות.",
+              "access": "מנהלי האתר.",
+              "retention": "נמחקים 180 יום אחרי הפעם האחרונה שנראו."
+            },
+            "auctions": {
+              "name": "מודעות, הצעות ועסקאות",
+              "data": "הרכבים שהעמדתם למכירה, ההצעות והסכומים המרביים שקבעתם, המכרזים שזכיתם בהם או שמכרתם בהם, העסקאות שבאו אחריהם ואיך הן הסתיימו, והערות הפרה.",
+              "purpose": "כדי לנהל את המכרזים ולשמור תיעוד של מה נמכר, למי ובכמה.",
+              "access": "מודעה גלויה לכול. הצעה גלויה לכול תחת כינוי שמשתנה ממכרז למכרז, ולא תחת שמכם; את הסכום המרבי שלכם לא רואה אף אחד. את זהות הזוכה רואים המוכר, הזוכה ומנהלי האתר.",
+              "retention": "נשמרים כרשומות עסקיות. את התקופה יקבעו היועץ המשפטי ורואה החשבון של האתר לפני העלייה לאוויר."
+            },
+            "payments": {
+              "name": "כרטיס תשלום, עמלות וקבלות",
+              "data": "לגבי כרטיס: אסימון (טוקן) מספק התשלומים, סוג הכרטיס, ארבע הספרות האחרונות שלו ותוקפו. מספר הכרטיס עצמו לעולם לא מגיע לאתר. בנוסף: הפיקדונות שנתפסו, העמלות שנגבו והקבלות שהופקו.",
+              "purpose": "כדי לתפוס פיקדונות, לגבות את עמלות האתר ולהפיק קבלות.",
+              "access": "אתם, מנהלי האתר וספק התשלומים.",
+              "retention": "פרטי הכרטיס: כרטיס שהסרתם כבר לא משמש לחיוב, והרשומה שלו נשמרת עד שהחשבון נמחק. עמלות וקבלות: נשמרות כרשומות עסקיות, לתקופה שיקבעו היועץ המשפטי ורואה החשבון של האתר לפני העלייה לאוויר."
+            },
+            "messages": {
+              "name": "הודעות ומסמכי עסקה",
+              "data": "מה שהקונה והמוכר בעסקה כותבים זה לזה, והמסמכים שהם מוסיפים לעסקה.",
+              "purpose": "כדי ששני הצדדים יוכלו לתאם ולתעד את המכירה, וכדי שמנהל יוכל להכריע במחלוקת.",
+              "access": "שני הצדדים לעסקה. מנהלי האתר יכולים לפתוח את המסמכים, ויכולים לקרוא את ההודעות כדי להכריע במחלוקת.",
+              "retention": "נשמרים עם העסקה, כרשומות עסקיות, לתקופה שיקבעו היועץ המשפטי ורואה החשבון של האתר לפני העלייה לאוויר."
+            },
+            "support": {
+              "name": "פניות לתמיכה",
+              "data": "מה שאתם כותבים לתמיכה, והקבצים שאתם מצרפים.",
+              "purpose": "כדי לענות לכם ולטפל במה שדיווחתם עליו.",
+              "access": "אתם ומנהלי האתר.",
+              "retention": "את התקופה יקבע בעל האתר לפני העלייה לאוויר."
+            },
+            "photos": {
+              "name": "תמונות רכב",
+              "data": "התמונות שאתם מעלים של רכב. מידע שמוטמע בתמונה, למשל המקום שבו צולמה, מוסר בעת ההעלאה.",
+              "purpose": "כדי להציג את הרכב למציעים.",
+              "access": "כולם: תמונות רכב גלויות לכול.",
+              "retention": "נשמרות עם המודעה (ראו \"מודעות, הצעות ועסקאות\")."
+            }
+          }
+        },
+        "businessRecords": "התקופה שבה נשמרות רשומות עסקיות (מודעות, הצעות, עסקאות, עמלות, קבלות, הודעות ומסמכי עסקה) תושלם בידי היועץ המשפטי ורואה החשבון של האתר לפני העלייה לאוויר."
+      },
+      "notifications": {
+        "title": "הודעות אימייל והודעות SMS שהאתר שולח",
+        "what": "האתר שולח הודעות אימייל והודעות SMS רק על הפעילות שלכם: מישהו הציע יותר מכם, זכיתם, הרכב שלכם נמכר או לא נמכר, אירועים בעסקה, הודעה חדשה מהצד השני, תשובה מהתמיכה, החלטה בבקשת האימות שלכם, וקודים לכניסה לחשבון ולאימות הפרטים שלכם.",
+        "off": "אפשר לכבות את הודעות האימייל ואת הודעות ה-SMS בהגדרות החשבון. קודים לכניסה ולאימות נשלחים בכל מקרה.",
+        "noMarketing": "האתר לא שולח הודעות שיווקיות."
+      },
+      "automated": {
+        "title": "החלטות אוטומטיות",
+        "engine": "מערכת אוטומטית משווה בין כתובות האינטרנט ומזהי המכשיר של חשבונות, ובין דפוסי ההצעות שלהם, כדי למצוא סימנים להצעות פיקטיביות ולשימוש של אדם אחד בכמה חשבונות. מה שהיא מוצאת נרשם לעיונם של מנהלי האתר.",
+        "restrict": "כשהסימנים נגד חשבון חמורים מספיק, המערכת מגבילה אותו בעצמה: עדיין אפשר להיכנס לחשבון ולגלוש, אבל אי אפשר להציע או להעמיד רכב למכירה, והסכומים המרביים שנקבעו בחשבון מפסיקים להציע. המערכת לעולם לא חוסמת חשבון.",
+        "review": "מנהל בודק את מה שהמערכת מצאה, ומאשר את הממצא או דוחה אותו. כשהממצא נדחה, ההגבלה מוסרת.",
+        "strikes": "בנפרד מזה, חשבון שקיבל שתי הערות הפרה בתוך שנה אחת מושעה אוטומטית עד שמנהל בודק אותו.",
+        "ask": "אם החשבון שלכם הוגבל ולדעתכם זו טעות, כתבו לנו לפי פרטי הקשר שבעמוד הזה."
+      },
+      "processors": {
+        "title": "ספקים חיצוניים",
+        "intro": "האתר מעביר מידע לספקים החיצוניים האלה, לכל אחד רק מה שנדרש לתפקידו:",
+        "list": {
+          "email": "אימייל: SendGrid. מקבל את כתובת האימייל שלכם ואת תוכן הודעות האימייל שהאתר שולח אליכם.",
+          "sms": "הודעות SMS: Twilio. מקבל את מספר הטלפון שלכם ואת תוכן הודעות ה-SMS שהאתר שולח אליכם.",
+          "payment": "תשלומים: ספק תשלומים. מקבל את פרטי הכרטיס ישירות מהדפדפן שלכם, ומבצע את תפיסות הסכומים ואת החיובים שהאתר מבקש. שם הספק:",
+          "storage": "אחסון קבצים: ספק אחסון ששומר את הקבצים שהועלו לאתר. שם הספק:",
+          "cloudflare": "Cloudflare: מתוכנן לעמוד בחזית האתר, כך שהתעבורה לאתר, ובכללה כתובת האינטרנט שלכם, תעבור דרכו. ייתכן שההגנה שלו מפני בוטים (Turnstile) תופעל בטופסי הכניסה.",
+          "registry": "מאגר כלי הרכב הממשלתי (data.gov.il): האתר שולח אליו את מספר הרישוי של רכב כדי לאתר את פרטיו. רק מספר הרישוי נשלח."
+        },
+        "abroad": "אם מידע מועבר אל מחוץ לישראל, לאן ועל סמך מה: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "cookies": {
+        "title": "עוגיות ואחסון בדפדפן",
+        "session": "האתר שומר עוגייה אחת, והיא הכרחית: היא משאירה אתכם מחוברים. סקריפטים בעמוד לא יכולים לקרוא אותה. הכניסה לחשבון מסתיימת אחרי 7 ימים בלי שימוש, אחרי 30 יום בכל מקרה, ומיד כשאתם מתנתקים או מחליפים סיסמה.",
+        "local": "באחסון המקומי של הדפדפן נשמרים שני דברים: השפה שבחרתם, ומזהה המכשיר האקראי שתואר למעלה.",
+        "none": "האתר לא שומר עוגיות פרסום, ולא עוגיות לניתוח שימוש (אנליטיקה)."
+      },
+      "security": {
+        "title": "איך המידע מוגן",
+        "intro": "אלה האמצעים שקיימים בפועל:",
+        "list": {
+          "passwords": "סיסמאות נשמרות רק כגיבוב (hash) מסוג Argon2id; האתר לא יכול לשחזר אותן.",
+          "session": "סקריפטים בעמוד לא יכולים לקרוא את עוגיית הכניסה (httpOnly), ובמסד הנתונים של האתר נשמר רק גיבוב שלה.",
+          "twoStep": "המפתחות של הכניסה הדו-שלבית נשמרים מוצפנים.",
+          "documents": "לקבצים פרטיים, כמו מסמכי אימות ומסמכי עסקה, אין כתובת ציבורית; הם מוגשים רק דרך קישורים חתומים שתוקפם פג אחרי זמן קצר.",
+          "cards": "מספרי כרטיסים לא נשמרים באתר ולא מגיעים לשרתים שלו.",
+          "photos": "המידע שמוטמע בתמונות מוסר מהן בעת ההעלאה."
+        }
+      },
+      "rights": {
+        "title": "הזכויות שלכם, ואיך מממשים אותן",
+        "self": "אתם יכולים לראות את הפרטים שלכם בהגדרות החשבון, ולשנות שם את כתובת האימייל, את מספר הטלפון, את הסיסמה, את השפה, את תמונת הפרופיל ואת העדפות ההודעות.",
+        "requests": "כדי לבקש לעיין במידע שמוחזק עליכם, לתקן אותו או למחוק אותו, פנו למפעיל האתר:",
+        "deletion": "כשחשבון נמחק, נמחקים ממנו הפרטים שמזהים אתכם: שם, כתובת אימייל, מספר טלפון, סיסמה, תמונה, כרטיסי תשלום וכניסות פעילות. ההצעות, המכירות והעמלות שלכם נשמרות בלי הפרטים האלה. אי אפשר למחוק חשבון כל עוד יש לו מכרז פתוח, הצעה במכרז פתוח, עסקה בתהליך או עמלה שלא הוסדרה.",
+        "legal": "נוסח הזכויות שלכם לפי דיני הגנת הפרטיות בישראל, והזמן שבתוכו נענית פנייה: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "legalBasis": {
+        "title": "הבסיס החוקי",
+        "pending": "הבסיס החוקי להחזקת המידע ולשימוש בו, והשאלה אם חלה עליכם חובה חוקית למסור אותו: הסעיף הזה יושלם בידי היועץ המשפטי של האתר לפני העלייה לאוויר."
+      },
+      "changes": {
+        "title": "שינויים במדיניות",
+        "text": "כשהמדיניות הזאת משתנה, הגרסה החדשה מתפרסמת בעמוד הזה עם התאריך שלה."
+      }
+    },
+    "accessibility": {
+      "pageTitle": "הצהרת נגישות",
+      "title": "הצהרת נגישות",
+      "lead": "מה נעשה כדי שאנשים עם מוגבלות יוכלו להשתמש באתר, מה עדיין מוגבל, ולמי פונים כשנתקלים בבעיה.",
+      "standard": {
+        "title": "התקן שהאתר שואף לעמוד בו",
+        "text": "האתר שואף לעמוד בתקן הישראלי ת\"י 5568 ובהנחיות WCAG 2.1 ברמה AA.",
+        "status": "האתר עדיין לא נבדק בידי מומחה נגישות חיצוני. לכן ההצהרה הזאת מתארת את מה שנעשה, ואינה קובעת שהאתר עומד בתקן במלואו."
+      },
+      "done": {
+        "title": "מה נעשה",
+        "list": {
+          "keyboard": "אפשר להפעיל את כל האתר מהמקלדת, עם סימון מיקוד (פוקוס) שנראה לעין וקישור \"דילוג לתוכן\".",
+          "dialogs": "חלונות ותפריטים שומרים את המיקוד בתוכם כל עוד הם פתוחים, מחזירים אותו כשהם נסגרים, ונסגרים במקש Escape.",
+          "forms": "לכל שדה בטופס יש תווית שטכנולוגיה מסייעת יכולה לקרוא, ושגיאות מוקראות.",
+          "headings": "לכל עמוד יש כותרת עמוד משלו וכותרת ראשית אחת.",
+          "live": "הצעות חדשות, מצב החיבור והודעות חדשות מוקראים לקוראי מסך ברגע שהם קורים.",
+          "direction": "עברית וערבית מוצגות מימין לשמאל ואנגלית משמאל לימין, ואפשר להחליף שפה בכל רגע.",
+          "motion": "האתר מכבד את ההגדרה \"הפחתת תנועה\" שבמכשיר שלכם.",
+          "contrast": "הניגודיות של הטקסט בעמודים הראשיים נבדקה אוטומטית מול רמה AA.",
+          "targets": "הפקדים הראשיים הם בגודל של 44 פיקסלים לפחות, לנוחות המגע.",
+          "images": "לתמונות יש טקסט חלופי."
+        }
+      },
+      "limits": {
+        "title": "מגבלות ידועות",
+        "intro": "החלקים האלה עדיין לא נגישים במלואם:",
+        "list": {
+          "photos": "לתמונות רכב שמוכרים מעלים יש רק טקסט חלופי כללי (כותרת הרכב), ולא תיאור של מה שרואים בכל תמונה.",
+          "pdf": "מסמכי PDF שמשתמשים מעלים עשויים שלא להיות נגישים.",
+          "overlay": "טקסט שמוצג על גבי תמונות ועל גבי מעברי צבע, למשל בכרטיסי המכרז, לא נכלל בבדיקת הניגודיות האוטומטית.",
+          "audit": "האתר עדיין לא נבדק בידי מומחה נגישות חיצוני, ולא נבדק עם אנשים שמשתמשים בטכנולוגיה מסייעת.",
+          "admin": "בחלקים מהאזור של מנהלי האתר יש טקסט באנגלית שלא תורגם."
+        }
+      },
+      "contact": {
+        "title": "דיווח על בעיית נגישות",
+        "intro": "אם נתקלתם בבעיית נגישות באתר, פנו לרכז/ת הנגישות:",
+        "include": "כדאי לציין באיזה עמוד זה קרה, מה ניסיתם לעשות, ובאיזה דפדפן ובאיזו טכנולוגיה מסייעת אתם משתמשים.",
+        "answer": "כל פנייה תיענה.",
+        "responseTime": "הזמן שבתוכו נענית פנייה: יושלם בידי בעל האתר לפני העלייה לאוויר.",
+        "support": "משתמש מחובר יכול גם לפתוח פנייה לתמיכה."
+      },
+      "premises": {
+        "title": "נגישות במשרדי המפעיל",
+        "pending": "אם המפעיל מקבל קהל במשרדיו, ומה הסדרי הנגישות שם: יושלם בידי בעל האתר לפני העלייה לאוויר."
+      },
+      "date": {
+        "title": "תאריך ההצהרה",
+        "text": "ההצהרה עודכנה לאחרונה בתאריך שמופיע כאן."
+      }
+    }
+  }
+}
