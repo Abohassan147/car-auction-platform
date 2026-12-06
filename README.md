@@ -7,6 +7,41 @@ details are verified against the Israeli government vehicle registry by plate nu
 then opens an auction. Signed-in users bid in real time, and the server closes each
 auction on time, picks the winner and opens the deal between buyer and seller.
 
+## Demo
+
+[![Market Auction: a bid being placed on a live auction](docs/demo.jpg)](docs/demo.mp4)
+
+A 29-second recording of the app running locally on seeded demo data: browsing live auctions, placing a bid, being
+outbid in real time by a second demo buyer, and the Arabic interface. [Watch the recording](docs/demo.mp4) or read
+the [case study](https://mohamad-slemany.pages.dev/work/car-auction).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  C["React client<br/>Vite, Tailwind, i18next"]
+  subgraph API["API instances: Fastify, TypeScript"]
+    R["REST routes<br/>Zod validation"]
+    S["Socket.IO gateway"]
+    J["Timed jobs<br/>each under a database lock"]
+  end
+  DB[("PostgreSQL<br/>Drizzle ORM, SQL migrations")]
+  M[("Media<br/>local disk or S3")]
+  X["data.gov.il<br/>vehicle registry"]
+  N["Email and SMS providers"]
+  C -- HTTPS --> R
+  C <-- websocket --> S
+  R --> DB
+  J --> DB
+  DB -- notifications --> S
+  R --> M
+  R --> X
+  J --> N
+```
+
+Any number of API instances can run behind one address. They share nothing but the database: a bid is one
+transaction, and the notification that tells every watcher about it travels through PostgreSQL as well.
+
 ## What it does
 
 - **Live bidding.** Bids reach every watcher over WebSockets, with automatic bidding
