@@ -15,6 +15,17 @@ A 29-second recording of the app running locally on seeded demo data: browsing l
 outbid in real time by a second demo buyer, and the Arabic interface. [Watch the recording](docs/demo.mp4) or read
 the [case study](https://mohamad-slemany.pages.dev/work/car-auction).
 
+## Screens
+
+| Home | A live auction |
+| --- | --- |
+| ![The home page, with the featured live auction](docs/screens/home.jpg) | ![An auction page with the live price and the bid form](docs/screens/auction.jpg) |
+
+![The sign-in page](docs/screens/sign-in.jpg)
+
+Taken from the app running locally on seeded demo data. The car photographs in the demo
+listings were generated for the project; see `client/public/demo-cars/CREDITS.md`.
+
 ## Architecture
 
 ```mermaid
@@ -69,6 +80,48 @@ transaction, and the notification that tells every watcher about it travels thro
   daily job deletes what the privacy policy promises to delete.
 - **Admin panel.** Users, auctions, support tickets and an audit log of admin actions.
 - **Three languages.** English, Hebrew and Arabic, including right-to-left layouts.
+
+## Identity documents and privacy
+
+A seller proves who they are with a picture of an identity card or a trade licence.
+That picture is the most sensitive thing the marketplace holds, so the whole path is
+built around it.
+
+| Too far: the frame is red | Everything right: the shutter releases | What the administrator sees |
+| --- | --- | --- |
+| ![The document camera asking the user to move closer](docs/screens/camera-too-far.jpg) | ![The document camera with every check passed](docs/screens/camera-ready.jpg) | ![An identity request with the number the server read](docs/screens/admin-reading.jpg) |
+
+**Taking the picture.** The document camera works the way a banking app photographs a
+cheque. It shows a frame to fit the document in and a level in the middle, both red
+until the picture is good. Each camera frame is measured in the browser: is the phone
+flat, does the document's edge sit on the frame, is the print sharp, is there enough
+light, is a lamp reflected on it, is the hand still. The user is told the one thing to
+fix ("Move closer", "Hold the phone flat"), and the shutter releases by itself after
+everything has stayed right for a moment. The checks are plain arithmetic on pixels
+(`client/src/components/scanner/frameChecks.js`) and are unit tested without a camera.
+
+**Reading it.** The server levels the picture, turns it upright if it was sideways or
+upside down, and reads the numbers with Tesseract running in the API process, with its
+language data from `node_modules`. The picture is never sent to a third party. An
+Israeli identity number is accepted only when its check digit fits, which catches any
+single misread digit; a nine-digit number that does not check out is shown to the
+administrator as a misread or a forgery rather than stored as if it were right
+(`api/src/services/documentReader.ts`).
+
+**Keeping it.**
+
+- Uploaded documents are sealed with AES-256-GCM before they reach the disk or the
+  bucket, and opened only when the API serves them to someone allowed to see them.
+- What was read is stored encrypted, in the same row as the file, and is deleted with it.
+- Two accounts that sent in the same identity number are linked by a keyed fingerprint
+  (HMAC) of the number, so the number itself is never stored in the clear and cannot be
+  read back from what links them.
+- A daily job deletes the documents 30 days after the decision, device traces after 180
+  days and closed support requests after three years, as the privacy policy says.
+
+**What this is not.** The reader was exercised with drawn specimen cards and a simulated
+camera. It has not been validated against real identity cards, and it is a help for the
+administrator who decides, not a replacement for them.
 
 ## Stack
 
