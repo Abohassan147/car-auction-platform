@@ -45,13 +45,14 @@ export default function Watchlist() {
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 min-w-0">
-          {watchlistItems.map((auction) => {
+          {watchlistItems.map((auction, index) => {
             const id = idOf(auction);
             if (!id) return null;
             const busy = isPending(id);
             return (
               <div key={id} className="border-animated rounded-2xl">
                 <AuctionCard
+                  index={index}
                   auction={auction}
                   onClick={() => navigate(`/auctions/${id}`)}
                   action={(

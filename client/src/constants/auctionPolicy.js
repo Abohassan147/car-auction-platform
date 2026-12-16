@@ -24,6 +24,8 @@ export const DEFAULT_POLICY = Object.freeze({
   maxProfilePictureBytes: 5 * 1024 * 1024,
   /** Largest listing image the upload endpoint accepts (bytes). */
   maxUploadBytes: 8 * 1024 * 1024,
+  /** The version of the terms of use in force; empty until the API has answered. */
+  termsVersion: '',
 });
 
 /**
@@ -35,9 +37,12 @@ export const DEFAULT_POLICY = Object.freeze({
 export function mergePolicy(remote) {
   const merged = { ...DEFAULT_POLICY };
   for (const key of Object.keys(DEFAULT_POLICY)) {
+    if (key === 'termsVersion') continue;
     const value = Number(remote?.[key]);
     if (Number.isFinite(value) && value >= 0) merged[key] = value;
   }
+  // The one value that is a label, not a number.
+  if (typeof remote?.termsVersion === 'string') merged.termsVersion = remote.termsVersion;
   return merged;
 }
 

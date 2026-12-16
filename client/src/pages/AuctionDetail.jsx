@@ -1,10 +1,13 @@
-import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import useEntrance from '../components/useEntrance';
+import LivePrice from './auction-detail/LivePrice';
+import React, { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import ChatPanel from '../components/ChatPanel';
 import Countdown from '../components/Countdown';
 import ReportAuctionModal from '../components/ReportAuctionModal';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageTitle, { usePageDescription } from '../hooks/usePageTitle';
 import useReportAuction from '../hooks/useReportAuction';
 import useAuctionDetail from './auction-detail/useAuctionDetail';
 import useLiveSignals from './auction-detail/useLiveSignals';
@@ -37,6 +40,7 @@ export default function AuctionDetail() {
   const { t } = useTranslation();
   const { id } = useParams();
   const { auction, bids, error, setError, reload, user, facts, setAuction, viewers, extended, applyDeposit } = useAuctionDetail(id);
+  const entrance = useEntrance();
   const { freshBidIds, priceBump, announcedPrice, timeExtended } = useLiveSignals(auction, bids, facts?.state ?? null);
   const { report, openReport, closeReport } = useReportAuction();
   const [showChat, setShowChat] = useState(false);
@@ -44,8 +48,44 @@ export default function AuctionDetail() {
   const [removalRequested, setRemovalRequested] = useState(false);
   const [modal, setModal] = useState(null); // 'cancel' | 'removal' | 'edit' | null
   const closeModal = () => setModal(null);
+  // Whether the bid form is on screen: the bar at the bottom of a phone hides while it is.
+  const bidFormRef = useRef(null);
+  const [bidFormVisible, setBidFormVisible] = useState(false);
+  const bidFormShown = Boolean(facts?.canBid);
+  useEffect(() => {
+    const node = bidFormRef.current;
+    if (!node || typeof IntersectionObserver === 'undefined') return undefined;
+    const observer = new IntersectionObserver(([entry]) => setBidFormVisible(entry.isIntersecting), { threshold: 0.2 });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [bidFormShown]);
   // The tab is named after the car once it is known.
   usePageTitle(auction && facts ? carTitle(facts.car, t) : null);
+  // What a search engine is told about this car: its name, its price and that it is for sale by auction.
+  const listedTitle = auction && facts ? carTitle(facts.car, t) : '';
+  const listedPrice = auction ? auction.currentPrice || auction.startPrice : null;
+  const listedImage = (auction?.media || []).find((item) => item?.url && /^https?:/.test(item.url))?.url || null;
+  usePageDescription(
+    listedTitle ? t('auctionDetail.metaDescription', { car: listedTitle, price: formatMoney(listedPrice) }) : null,
+    {
+      image: listedImage,
+      structuredData: listedTitle
+        ? {
+            '@context': 'https://schema.org',
+            '@type': 'Product',
+            name: listedTitle,
+            ...(listedImage ? { image: listedImage } : {}),
+            offers: {
+              '@type': 'Offer',
+              priceCurrency: 'ILS',
+              price: listedPrice,
+              availability: facts?.state === 'live' ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+              url: typeof window === 'undefined' ? undefined : `${window.location.origin}${window.location.pathname}`,
+            },
+          }
+        : null,
+    }
+  );
 
   if (error && !auction) return <div role="alert" className="py-10 text-center text-red-600">{error}</div>;
   if (!auction || !facts) return <div role="status" className="py-10 text-center text-gray-500">{t('common.loading')}</div>;
@@ -66,8 +106,12 @@ export default function AuctionDetail() {
     reload();
   };
 
+  // The seller of a listing that waits for approval is told that, not that it was suspended.
+  const suspendedText = t(
+    auction?.suspensionReason === 'PENDING_REVIEW' ? 'auctionDetail.awaitingReviewMessage' : 'auctionDetail.suspendedMessage'
+  );
   const blockedNotice = isSuspended
-    ? t('auctionDetail.suspendedMessage')
+    ? suspendedText
     : state === 'sold'
       ? t('auctionDetail.auctionSold')
       : state === 'upcoming'
@@ -77,8 +121,7 @@ export default function AuctionDetail() {
           : t('auctionDetail.auctionEnded');
 
   return (
-    <section className="relative w-full max-w-full min-w-0 overflow-x-hidden py-10 px-4 sm:px-6">
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 pointer-events-none overflow-hidden" />
+    <section className={`relative w-full max-w-full min-w-0 overflow-x-hidden py-10 px-4 sm:px-6 ${canBid ? 'pb-28 lg:pb-10' : ''}`}>
       <div className="relative w-full max-w-full min-w-0 lg:max-w-6xl mx-auto space-y-8">
         <AuctionHeader auction={auction} facts={facts} timeExtended={timeExtended} />
 
@@ -87,13 +130,13 @@ export default function AuctionDetail() {
           {announcedPrice !== null ? t('auctionDetail.announce.newBid', { amount: formatMoney(announcedPrice) }) : ''}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[1.1fr,0.9fr] gap-4 sm:gap-6 items-start min-w-0">
+        <motion.div {...entrance} className="grid grid-cols-1 lg:grid-cols-[1.1fr,0.9fr] gap-4 sm:gap-6 items-start min-w-0">
           <AuctionGallery key={id} car={car} alt={carTitle(car, t)} />
 
           <div className="rounded-3xl border border-white/10 bg-slate-900/70 shadow-xl p-4 sm:p-6 space-y-5 min-w-0">
             {isSuspended && (
               <div className="rounded-xl border border-amber-400/40 bg-amber-500/15 px-4 py-3 text-amber-100 text-sm font-semibold">
-                {t('auctionDetail.suspendedMessage')}
+                {suspendedText}
               </div>
             )}
             {(wasExtended || extended) && state === 'live' && (
@@ -102,13 +145,14 @@ export default function AuctionDetail() {
               </div>
             )}
 
-            <AuctionSummary auction={auction} facts={facts} viewers={state === 'live' ? viewers : null} priceBump={priceBump} />
+            <AuctionSummary key={auction._id} signedIn={Boolean(user)} auction={auction} facts={facts} viewers={state === 'live' ? viewers : null} priceBump={priceBump} />
 
             <SellerPanel facts={facts} />
 
             {canBid ? (
               <>
                 <StandingBanner standing={facts.standing} />
+                <div id="bid-form" ref={bidFormRef} className="scroll-mt-24">
                 <BidForm
                   auction={auction}
                   minBidAmount={minBidAmount}
@@ -121,6 +165,7 @@ export default function AuctionDetail() {
                   error={error}
                   setError={setError}
                 />
+                </div>
               </>
             ) : (
               <div className="rounded-xl border border-white/10 bg-slate-800/70 px-4 py-3 text-slate-200">{blockedNotice}</div>
@@ -142,9 +187,11 @@ export default function AuctionDetail() {
               setError={setError}
             />
           </div>
-        </div>
+        </motion.div>
 
-        <BidHistory bids={bids} freshBidIds={freshBidIds} />
+        <motion.div {...entrance}>
+          <BidHistory bids={bids} freshBidIds={freshBidIds} />
+        </motion.div>
 
         {showChat && canChat && (
           <ChatPanel
@@ -157,6 +204,24 @@ export default function AuctionDetail() {
           />
         )}
       </div>
+
+      {/* On a phone the bid form sits below the photos and the details. While it is out
+          of view, the price and a way to it stay at the bottom of the screen. */}
+      {canBid && !bidFormVisible && (
+        <div className="lg:hidden fixed inset-x-0 bottom-0 z-30 flex items-center justify-between gap-3 border-t border-white/10 bg-slate-950/95 px-4 py-3 backdrop-blur">
+          <div className="min-w-0">
+            <div className="text-[11px] text-slate-400">{t('auctionDetail.currentBid')}</div>
+            <div className="truncate text-lg font-bold text-cyan-200"><LivePrice value={auction.currentPrice || auction.startPrice} /></div>
+          </div>
+          <button
+            type="button"
+            onClick={() => bidFormRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+            className="min-h-tap shrink-0 rounded-xl bg-gradient-to-r from-cyan-700 to-blue-700 px-5 py-2 font-semibold text-white"
+          >
+            {t('auctionDetail.placeBid')}
+          </button>
+        </div>
+      )}
 
       <ReportAuctionModal open={report.open} type={report.type} auctionId={auction._id} carId={car._id} onClose={closeReport} />
       <CancelAuctionModal open={modal === 'cancel'} onClose={closeModal} auctionId={auction._id} onDone={reload} />

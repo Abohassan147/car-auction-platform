@@ -1,3 +1,4 @@
+import AuthShell from '../components/AuthShell';
 import React, { useCallback, useEffect, useId, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
@@ -78,7 +79,7 @@ export default function ResetPassword() {
   const step = !reset.codeSent && !codeConfirmed ? 1 : codeConfirmed ? 3 : 2;
 
   return (
-    <section className="w-full max-w-full min-w-0 overflow-x-hidden min-h-[70vh] flex items-center justify-center px-4">
+    <AuthShell>
       <div className="w-full max-w-md surface-card rounded-2xl shadow p-6 space-y-4 animate-fade-up min-w-0">
         <h1 className="text-2xl font-bold text-center">{t('auth.forgotPassword')}</h1>
         {reset.error && <div id={errorId} role="alert" className="text-red-600 text-sm text-center">{reset.error}</div>}
@@ -115,6 +116,6 @@ export default function ResetPassword() {
           </form>
         )}
       </div>
-    </section>
+    </AuthShell>
   );
 }

@@ -1,3 +1,4 @@
+import AuthShell from '../components/AuthShell';
 import React, { useId, useState } from 'react';
 import PhoneInput from 'react-phone-number-input/input';
 import { isAcceptedPhone } from '../utils/phone';
@@ -88,7 +89,7 @@ export default function Register() {
   };
 
   return (
-    <section className="w-full max-w-full min-w-0 overflow-x-hidden min-h-[70vh] flex items-center justify-center px-4">
+    <AuthShell>
       <form onSubmit={onSubmit} className="w-full max-w-md surface-card rounded-2xl shadow p-6 space-y-4 animate-fade-up min-w-0">
         <h1 className="text-2xl font-bold text-center">{t('auth.signUp')}</h1>
         {error && <div id={errorId} role="alert" className="text-red-600 text-sm text-center">{error}</div>}
@@ -142,6 +143,6 @@ export default function Register() {
           {t('auth.alreadyHaveAccount')} <Link to="/login" className="text-blue-600 underline">{t('auth.signInLink')}</Link>
         </p>
       </form>
-    </section>
+    </AuthShell>
   );
 }

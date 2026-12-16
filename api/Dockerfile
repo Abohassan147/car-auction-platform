@@ -21,6 +21,9 @@ RUN npm ci --omit=dev && npm cache clean --force
 COPY --from=build /app/api/dist ./dist
 # The migrations are applied by `node dist/db/migrate.js`, which looks for them here.
 COPY api/drizzle ./drizzle
+# Where uploads go with MEDIA_STORAGE=disk. A new volume mounted here takes this
+# ownership; without it the folder belongs to root and every upload fails.
+RUN mkdir -p /data/media && chown node:node /data/media
 USER node
 EXPOSE 5002
 HEALTHCHECK --interval=15s --timeout=3s --start-period=20s --retries=3 \

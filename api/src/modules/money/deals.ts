@@ -47,8 +47,8 @@ import { lockAuction } from '../auctions/lifecycle.ts';
 import { addFee } from './fees.ts';
 import { authorizeHold } from './holds.ts';
 import { dealEvent } from './openDeal.ts';
-import { activePlan } from './subscriptions.ts';
 import { loadMoneySettings } from './settings.ts';
+import { chargesApply, termsOf } from './terms.ts';
 import { hasUnpaidFees } from './standing.ts';
 
 /** Written to `users.status_reason` when strikes, not a person, put the account on hold. */
@@ -153,13 +153,15 @@ async function completeDeal(
   await tx.update(cars).set({ status: 'sold' }).where(eq(cars.id, auction.carId));
 
   const settings = await loadMoneySettings(tx);
-  if (settings.enabled) {
+  // The rates the two sides bid and listed under, not whatever the settings say today.
+  const terms = await termsOf(tx, deal, settings, now);
+  if (chargesApply(terms, settings)) {
     await addFee(tx, {
       userId: deal.buyerUserId,
       kind: 'buyer_commission',
       dealId: deal.id,
       auctionId: deal.auctionId,
-      amountAgorot: commissionFor(deal.priceAgorot, settings.buyerCommission),
+      amountAgorot: commissionFor(deal.priceAgorot, terms.buyerCommission),
       holdId: deal.depositHoldId,
     });
     await addFee(tx, {
@@ -167,11 +169,8 @@ async function completeDeal(
       kind: 'seller_commission',
       dealId: deal.id,
       auctionId: deal.auctionId,
-      // A dealer on a plan pays the plan's rate.
-      amountAgorot: commissionFor(
-        deal.priceAgorot,
-        (await activePlan(tx, deal.sellerUserId, now, settings))?.plan.sellerCommission ?? settings.sellerCommission
-      ),
+      // Recorded with the seller's dealer plan already applied.
+      amountAgorot: commissionFor(deal.priceAgorot, terms.sellerCommission),
     });
   }
   await announce(tx, closed);
@@ -245,6 +244,8 @@ async function offerSecondChance(
       state: 'offered',
       secondChance: true,
       deadlineAt: secondChanceDeadline(now, settings),
+      // The same sale, so the same rules as the deal that fell through.
+      terms: failed.terms,
     })
     .returning();
   if (offer) await announce(tx, offer);
@@ -266,10 +267,12 @@ async function failDeal(tx: Tx, deal: Deal, outcome: DealOutcome, now: Date, dec
 
   const auction = await mustLockAuction(tx, deal.auctionId);
   const settings = await loadMoneySettings(tx);
+  const terms = await termsOf(tx, deal, settings, now);
+  const charges = chargesApply(terms, settings);
   const fault = AT_FAULT[outcome];
 
   if (fault === 'buyer') {
-    if (settings.enabled && deal.depositHoldId) {
+    if (charges && deal.depositHoldId) {
       // The deposit is what the buyer agreed to lose by backing out.
       const [hold] = await tx.select().from(depositHolds).where(eq(depositHolds.id, deal.depositHoldId));
       if (hold?.status === 'held') {
@@ -285,13 +288,13 @@ async function failDeal(tx: Tx, deal: Deal, outcome: DealOutcome, now: Date, dec
     }
     await addStrike(tx, deal.buyerUserId, deal, outcome, now);
   } else if (fault === 'seller') {
-    if (settings.enabled) {
+    if (charges) {
       await addFee(tx, {
         userId: deal.sellerUserId,
         kind: 'seller_cancellation',
         dealId: deal.id,
         auctionId: deal.auctionId,
-        amountAgorot: depositFor(agorotToShekels(deal.priceAgorot), settings.depositTiers),
+        amountAgorot: depositFor(agorotToShekels(deal.priceAgorot), terms.depositTiers),
       });
     }
     await addStrike(tx, deal.sellerUserId, deal, outcome, now);

@@ -20,9 +20,12 @@ import {
   type User,
 } from '../../db/schema.ts';
 import { AppError } from '../../http/errors.ts';
-import { limit, requireUser } from '../../http/security.ts';
-import { parse, uuid } from '../../http/validation.ts';
+import { clearSessionCookie, limit, requireUser } from '../../http/security.ts';
+import { existingPassword, parse, uuid } from '../../http/validation.ts';
+import { exportAccount, openBusiness, wipeAccount } from '../account/closure.ts';
 import { needsRefresh, refreshAuction } from '../auctions/lifecycle.ts';
+import { verifyPassword } from '../auth/passwords.ts';
+import { deleteUploads } from '../media/uploads.ts';
 import { presentAuctionCard, type Viewer } from '../auctions/present.ts';
 import { getPagination, paginate } from '../auctions/query.ts';
 import { messageNotifications } from '../messages/routes.ts';
@@ -41,6 +44,7 @@ const pageQuery = z.object({
   limit: z.coerce.number().int().min(1).max(100).optional().catch(undefined),
 });
 const watchParams = z.object({ auctionId: uuid });
+const closeBody = z.object({ password: existingPassword });
 
 type Standing = 'won' | 'lost' | 'leading' | 'outbid' | 'closed';
 
@@ -166,6 +170,37 @@ export function meRoutes(ctx: MarketContext) {
   }
 
   return async function routes(app: FastifyInstance): Promise<void> {
+    // Everything the site holds that this user gave or did, as a file they can keep.
+    app.get('/export', limit(5, 15), async (request, reply) => {
+      const user = requireUser(request);
+      void reply.header('content-disposition', 'attachment; filename="my-data.json"');
+      void reply.header('cache-control', 'no-store');
+      return exportAccount(db, user);
+    });
+
+    // The user closes their own account. The password is asked for again, because a
+    // session left open on a shared computer should not be enough to do this.
+    app.post('/account/close', limit(5, 15), async (request, reply) => {
+      const user = requireUser(request);
+      const { password } = parse(closeBody, request.body);
+      if (user.role === 'admin') {
+        throw new AppError(403, 'FORBIDDEN', 'An administrator account is closed by another administrator.');
+      }
+      if (!(await verifyPassword(user.passwordHash, password))) {
+        throw new AppError(400, 'WRONG_PASSWORD', 'Current password is incorrect');
+      }
+      const files = await db.transaction(async (tx) => {
+        const open = await openBusiness(tx, user.id);
+        if (open.length > 0) {
+          throw new AppError(409, 'USER_HAS_OPEN_BUSINESS', `This account still has ${open.join(', ')}.`, { open });
+        }
+        return wipeAccount(tx, user);
+      });
+      await deleteUploads(ctx.uploads, files);
+      clearSessionCookie(reply, ctx.env);
+      return { ok: true };
+    });
+
     app.get('/watchlist', async (request) => {
       const user = requireUser(request);
       const { page, limit: size, offset } = getPagination(parse(pageQuery, request.query));

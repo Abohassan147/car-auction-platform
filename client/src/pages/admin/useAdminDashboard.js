@@ -28,6 +28,8 @@ export default function useAdminDashboard() {
   const [clearedReports, setClearedReports] = useState({});
 
   const isAdmin = Boolean(user) && user.role === 'admin';
+  // A staff administrator has the daily tools; the logs are the owners'.
+  const isOwner = isAdmin && user.adminLevel !== 'staff';
 
   // Loads every dataset in parallel; admin lists arrive as { items, total }.
   const load = useCallback(async () => {
@@ -39,8 +41,8 @@ export default function useAdminDashboard() {
         backend.adminUsers(),
         backend.adminAuctions(),
         backend.adminTickets(),
-        backend.adminAuditLogs(),
-        backend.adminApiLogs(),
+        isOwner ? backend.adminAuditLogs() : { items: [] },
+        isOwner ? backend.adminApiLogs() : { items: [] },
         backend.adminServerStatus(),
         backend.adminConfig(),
       ]);
@@ -62,7 +64,7 @@ export default function useAdminDashboard() {
     } finally {
       setLoading(false);
     }
-  }, [isAdmin, t]);
+  }, [isAdmin, isOwner, t]);
 
   useEffect(() => { load(); }, [load]);
 
@@ -81,6 +83,7 @@ export default function useAdminDashboard() {
 
   const actions = useMemo(() => ({
     updateUser: (id, payload) => act(() => backend.adminUpdateUser(id, payload), 'admin.flash.userUpdated', 'admin.errors.failedToUpdateUser'),
+    setAdminLevel: (id, adminLevel) => act(() => backend.adminSetLevel(id, adminLevel), 'admin.flash.userUpdated', 'admin.errors.failedToUpdateUser'),
     deleteUser: (id) => act(() => backend.adminDeleteUser(id), 'admin.flash.userDeleted', 'admin.errors.failedToDeleteUser'),
     suspendAuction: (id, isSuspended) => act(
       () => backend.adminSuspendAuction(id, { isSuspended, reason: isSuspended ? t('admin.reasons.manualSuspension') : '' }),
@@ -171,6 +174,7 @@ export default function useAdminDashboard() {
   return {
     user,
     isAdmin,
+    isOwner,
     stats,
     serverStatus,
     ...lists,

@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useReducedMotion } from 'framer-motion';
+import LivePrice from './LivePrice';
 import { useTranslation } from 'react-i18next';
 import { formatMoney } from '../../utils/formatMoney';
 import { formatNumber } from '../../utils/format';
@@ -39,21 +41,47 @@ function buildSpecs(car, t) {
  * @param {number} [props.priceBump] - Moves each time a new bid arrives; the price
  *   bumps once when it does. 0 until the first one, so nothing moves on load.
  */
-export default function AuctionSummary({ auction, facts, viewers = null, priceBump = 0 }) {
+export default function AuctionSummary({ auction, facts, signedIn, viewers = null, priceBump = 0 }) {
   const { t } = useTranslation();
   const { car, topBid } = facts;
+  const priceBox = useRef(null);
+  const reduced = useReducedMotion();
+  const leading = Boolean(signedIn) && facts.standing === 'leading';
+  const wasLeading = useRef(leading);
+
+  useEffect(() => {
+    const tookLead = leading && !wasLeading.current;
+    wasLeading.current = leading;
+    if (!tookLead || reduced) return;
+
+    let cancelled = false;
+    async function celebrate() {
+      const confetti = (await import('canvas-confetti')).default;
+      if (cancelled || !priceBox.current) return;
+      const box = priceBox.current.getBoundingClientRect();
+      const x = (box.left + box.width / 2) / window.innerWidth;
+      const y = (box.top + box.height / 2) / window.innerHeight;
+      if (y < 0 || y > 1) return;
+      confetti({
+        origin: { x, y }, disableForReducedMotion: true,
+        particleCount: 28, spread: 105, ticks: 48, startVelocity: 16,
+        gravity: 0.65, scalar: 0.65, colors: ['#67e8f9', '#a5b4fc', '#99f6e4'],
+      });
+    }
+    // A missing optional chunk must never interfere with bidding.
+    celebrate().catch(() => {});
+    return () => { cancelled = true; };
+  }, [leading, reduced]);
+
   const specs = buildSpecs(car, t);
   return (
     <>
       <div className="flex items-start justify-between gap-4 min-w-0">
         <div className="min-w-0">
           <div className="text-sm text-slate-400">{t('auctionDetail.highestBid')}</div>
-          {/* The key restarts the bump for each new bid; a plain re-render leaves it alone. */}
-          <div
-            key={priceBump}
-            className={`block w-fit max-w-full text-2xl sm:text-3xl font-extrabold text-cyan-200 break-words ${priceBump > 0 ? 'animate-price-bump' : ''}`}
-          >
-            {formatMoney(auction.currentPrice || auction.startPrice)}
+          <div ref={priceBox} className="relative w-fit max-w-full text-2xl sm:text-3xl font-extrabold text-cyan-200">
+            {priceBump > 0 && <span key={priceBump} aria-hidden="true" className="price-glow" />}
+            <LivePrice value={auction.currentPrice || auction.startPrice} />
           </div>
           <div className="text-xs text-slate-400 mt-1 break-words">{t('auctionDetail.startingAt')} {formatMoney(auction.startPrice)}</div>
           {topBid && (

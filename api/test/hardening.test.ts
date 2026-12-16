@@ -824,7 +824,7 @@ describe('a listing people have bid on', () => {
     client = await signIn(h, seller);
   });
 
-  const listed = (owner: User = seller) => makeCar(database.db, owner, { description: 'As listed' });
+  const listed = (owner: User = seller) => makeCar(database.db, owner, { description: 'As listed', images: [] });
   const edit = (car: Car, body: Record<string, unknown> = { description: 'Rewritten' }, who: Client = client) =>
     who.put(`/api/cars/${car.id}`, body);
   const stored = async (car: Car) => (await database.db.select().from(cars).where(eq(cars.id, car.id)))[0]!;

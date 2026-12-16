@@ -7,14 +7,17 @@
  * that many accounts share is treated as public and links nobody.
  */
 import { BlockList, isIP } from 'node:net';
-import { and, eq, lt, sql } from 'drizzle-orm';
+import { and, eq, sql } from 'drizzle-orm';
 import type { Db, DbOrTx } from '../../db/client.ts';
 import { accountTraces, type TraceKind } from '../../db/schema.ts';
+
+import { RETENTION } from '../retention/job.ts';
+export { deleteOldTraces } from '../retention/job.ts';
 
 /** An address seen on more accounts than this is a shared one (carrier, campus) and says nothing. */
 export const SHARED_ADDRESS_LIMIT = 8;
 /** Traces not seen again for this long are deleted. */
-export const TRACE_RETENTION_MS = 180 * 24 * 60 * 60 * 1000;
+export const TRACE_RETENTION_MS = RETENTION.tracesMs;
 
 const notRoutable = new BlockList();
 for (const [network, prefix] of [
@@ -101,9 +104,12 @@ const uuidList = (ids: string[]) =>
     sql`, `
   );
 
-/** A shared address counts only while few enough accounts share it; a shared device always does. */
+/**
+ * A shared address counts only while few enough accounts share it; a shared device,
+ * business number or identity document always does.
+ */
 const linkingValue = (alias: string) => sql`(
-  ${sql.raw(alias)}.kind = 'device'
+  ${sql.raw(alias)}.kind <> 'ip'
   or (select count(*) from account_traces c where c.kind = ${sql.raw(alias)}.kind and c.value = ${sql.raw(alias)}.value) <= ${SHARED_ADDRESS_LIMIT}
 )`;
 
@@ -163,9 +169,62 @@ export async function deviceClusters(db: DbOrTx, since: Date, minAccounts: numbe
   return rows.map((row) => ({ deviceId: row.value, userIds: row.user_ids }));
 }
 
-/** Removes traces that were not seen again within the retention period. Run periodically. */
-export async function deleteOldTraces(db: Db, now: Date = new Date()): Promise<void> {
-  await db.delete(accountTraces).where(lt(accountTraces.lastSeenAt, new Date(now.getTime() - TRACE_RETENTION_MS)));
+/** What a business number looks like once spacing, dashes and case stop mattering. */
+export const normalBusinessNumber = (value: string): string => value.replace(/[^0-9a-z]/gi, '').toUpperCase();
+
+/**
+ * Notes, for every account, what it has told the site about who it is: the business
+ * and licence numbers of a dealer (from the profile and from every request, approved
+ * or not), and the fingerprint of each identity document it sent in. They are kept as
+ * traces, so two accounts that gave the same one are linked like two accounts on one
+ * device. Run before each scan: a value still on file is "seen" again, and one that
+ * was deleted ages out with the other traces.
+ */
+export async function recordIdentityTraces(db: Db, now: Date = new Date()): Promise<void> {
+  const stamp = now.toISOString();
+  // Numbers under five characters ("0000", "1234") say nothing and are left out below.
+  const number = (column: string) => sql`upper(regexp_replace(${sql.raw(column)}, '[^0-9A-Za-z]', '', 'g'))`;
+  await db.execute(sql`
+    insert into account_traces (user_id, kind, value, first_seen_at, last_seen_at)
+    select distinct user_id, kind::trace_kind, value, ${stamp}::timestamptz, ${stamp}::timestamptz from (
+      select user_id, 'business' as kind, 'number:' || ${number('business_number')} as value
+        from dealer_profiles where length(${number('business_number')}) >= 5
+      union all
+      select user_id, 'business', 'licence:' || ${number('licence_number')}
+        from dealer_profiles where length(${number('licence_number')}) >= 5
+      union all
+      select user_id, 'business', 'number:' || ${number("details->>'businessNumber'")}
+        from verification_requests where length(${number("coalesce(details->>'businessNumber', '')")}) >= 5
+      union all
+      select user_id, 'business', 'licence:' || ${number("details->>'licenceNumber'")}
+        from verification_requests where length(${number("coalesce(details->>'licenceNumber', '')")}) >= 5
+      union all
+      select owner_user_id, 'document', content_hash
+        from uploads where purpose = 'verification_document' and content_hash is not null and attached_at is not null
+      union all
+      select owner_user_id, 'document', 'id:' || id_fingerprint
+        from uploads where purpose = 'verification_document' and id_fingerprint is not null and attached_at is not null
+    ) found
+    on conflict (user_id, kind, value) do update set last_seen_at = excluded.last_seen_at
+  `);
+}
+
+export interface IdentityCluster {
+  kind: Extract<TraceKind, 'business' | 'document'>;
+  value: string;
+  userIds: string[];
+}
+
+/** Business numbers and identity documents that more than one account gave. */
+export async function identityClusters(db: DbOrTx): Promise<IdentityCluster[]> {
+  const rows = await db.execute<{ kind: IdentityCluster['kind']; value: string; user_ids: string[] }>(sql`
+    select kind, value, array_agg(user_id order by first_seen_at, user_id) as user_ids
+    from account_traces
+    where kind in ('business', 'document')
+    group by kind, value
+    having count(*) >= 2
+  `);
+  return rows.map((row) => ({ kind: row.kind, value: row.value, userIds: row.user_ids }));
 }
 
 /** The traces of one account, most recent first. */

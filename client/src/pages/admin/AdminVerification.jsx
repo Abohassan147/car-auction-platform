@@ -6,6 +6,57 @@ import { formatDateTime } from '../../utils/formatTime';
 import { AdminSection } from './AdminSections';
 
 const FILTERS = ['pending', 'approved', 'rejected', 'all'];
+
+const digitsOf = (value) => String(value || '').replace(/\D/g, '');
+
+/**
+ * What the server read off each document: the identity number when its check digit
+ * fits, a number that does not check out (a misread or a forgery), and whether the
+ * numbers the applicant typed are on the paper. A help for the eye, not a verdict.
+ */
+function DocumentReadings({ documents, details }) {
+  const { t } = useTranslation();
+  const read = documents.filter((doc) => doc.reading);
+  if (read.length === 0) return null;
+  const typed = [details?.businessNumber, details?.licenceNumber].map(digitsOf).filter((value) => value.length >= 5);
+  return (
+    <div className="space-y-1 rounded-lg border border-slate-200 bg-slate-50 p-2 text-xs">
+      <div className="font-semibold text-slate-700">{t('admin.verification.reading.title')}</div>
+      <ul className="space-y-1">
+        {documents.map((doc, index) => {
+          const reading = doc.reading;
+          if (!reading) return null;
+          const number = index + 1;
+          const lines = [];
+          if (reading.idNumber) {
+            lines.push(['text-emerald-700', t('admin.verification.reading.valid', { number, id: reading.idNumber })]);
+          }
+          for (const rejected of reading.rejected || []) {
+            lines.push(['text-red-700 font-semibold', t('admin.verification.reading.rejected', { number, id: rejected })]);
+          }
+          for (const value of typed) {
+            const found = (reading.numbers || []).some((seen) => seen.includes(value) || value.includes(seen));
+            lines.push([
+              found ? 'text-emerald-700' : 'text-amber-700',
+              t(found ? 'admin.verification.reading.typedFound' : 'admin.verification.reading.typedMissing', { number, value }),
+            ]);
+          }
+          if (lines.length === 0) {
+            lines.push([
+              'text-amber-700',
+              t(reading.reason === 'pdf' ? 'admin.verification.reading.pdf' : 'admin.verification.reading.unread', { number }),
+            ]);
+          }
+          return lines.map(([tone, text]) => (
+            <li key={`${doc.id}-${text}`} className={tone}>
+              <span dir="auto">{text}</span>
+            </li>
+          ));
+        })}
+      </ul>
+    </div>
+  );
+}
 const DETAIL_FIELDS = ['fullName', 'businessName', 'businessNumber', 'licenceNumber'];
 /** Shown left to right whatever the language: they are numbers, not words. */
 const LTR_FIELDS = ['businessNumber', 'licenceNumber'];
@@ -109,6 +160,7 @@ function Documents({ item }) {
               );
             })}
           </ul>
+          <DocumentReadings documents={documents} details={item.details} />
           <p className="text-[11px] text-slate-600">{t('admin.verification.documents.linksExpire')}</p>
         </>
       )}
@@ -123,7 +175,7 @@ function Documents({ item }) {
  * private seller must be verified before listing. Loads by itself; renders nothing
  * on the old server.
  */
-export default function AdminVerification() {
+export default function AdminVerification({ canChangeSettings = true }) {
   const { t, i18n } = useTranslation();
   const [filter, setFilter] = useState('pending');
   const [data, setData] = useState(null);
@@ -154,12 +206,16 @@ export default function AdminVerification() {
   }, [filter, t]);
   useEffect(() => { load(); }, [load]);
 
-  const toggleRequired = async () => {
-    const sellerIdentityRequired = !data.settings.sellerIdentityRequired;
+  // Both switches are saved together, so changing one never resets the other.
+  const saveSettings = async (change) => {
     setSavingSetting(true);
     setSettingError('');
     try {
-      const settings = await backend.adminUpdateVerificationSettings({ sellerIdentityRequired });
+      const settings = await backend.adminUpdateVerificationSettings({
+        sellerIdentityRequired: Boolean(data.settings.sellerIdentityRequired),
+        listingReviewRequired: Boolean(data.settings.listingReviewRequired),
+        ...change,
+      });
       setData((prev) => (prev ? { ...prev, settings } : prev));
     } catch (err) {
       setSettingError(
@@ -171,6 +227,8 @@ export default function AdminVerification() {
       setSavingSetting(false);
     }
   };
+  const toggleRequired = () => saveSettings({ sellerIdentityRequired: !data.settings.sellerIdentityRequired });
+  const toggleReview = () => saveSettings({ listingReviewRequired: !data.settings.listingReviewRequired });
 
   const decide = async (item, decision) => {
     const note = (notes[item.id] || '').trim();
@@ -196,6 +254,7 @@ export default function AdminVerification() {
   if (missing) return null;
   const items = data?.items || [];
   const required = Boolean(data?.settings?.sellerIdentityRequired);
+  const review = Boolean(data?.settings?.listingReviewRequired);
   const date = (value) => formatDateTime(value, i18n.language, { dateStyle: 'medium', timeStyle: 'short' });
   // A failure is shown on its request while that one is still listed, above the list once it is not.
   const failedOnItem = actionError && items.some((item) => item.id === actionError.id) ? actionError.id : null;
@@ -207,7 +266,7 @@ export default function AdminVerification() {
       description={t('admin.verification.description')}
       action={<button type="button" onClick={load} className="min-h-tap sm:min-h-0 text-xs font-semibold text-indigo-600 flex-shrink-0">{t('common.refresh')}</button>}
     >
-      {data && (
+      {data && canChangeSettings && (
         <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 space-y-2">
           <div className="flex items-start gap-3">
             <button
@@ -227,6 +286,26 @@ export default function AdminVerification() {
             <div className="min-w-0">
               <div id="admin-verification-required" className="text-sm font-semibold text-slate-900">{t('admin.verification.setting.label')}</div>
               <div id="admin-verification-required-hint" className="text-xs text-slate-600">{t('admin.verification.setting.hint')}</div>
+            </div>
+          </div>
+          <div className="flex items-start gap-3">
+            <button
+              type="button"
+              role="switch"
+              aria-checked={review}
+              aria-labelledby="admin-listing-review"
+              aria-describedby="admin-listing-review-hint"
+              disabled={savingSetting}
+              onClick={toggleReview}
+              className={`mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full p-0.5 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 disabled:opacity-60 ${
+                review ? 'justify-end bg-indigo-600' : 'justify-start bg-slate-300'
+              }`}
+            >
+              <span aria-hidden="true" className="h-5 w-5 rounded-full bg-white shadow" />
+            </button>
+            <div className="min-w-0">
+              <div id="admin-listing-review" className="text-sm font-semibold text-slate-900">{t('admin.verification.setting.reviewLabel')}</div>
+              <div id="admin-listing-review-hint" className="text-xs text-slate-600">{t('admin.verification.setting.reviewHint')}</div>
             </div>
           </div>
           {settingError && <div role="alert" className={ERROR_BOX}>{settingError}</div>}

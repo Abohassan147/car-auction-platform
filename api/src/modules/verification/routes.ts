@@ -7,7 +7,7 @@
  * no longer than needed: thirty days after the decision the files are deleted and only
  * the decision remains.
  */
-import { and, count, desc, eq, inArray, isNotNull, lt, sql } from 'drizzle-orm';
+import { and, count, desc, eq } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import type { DbOrTx } from '../../db/client.ts';
@@ -17,29 +17,39 @@ import {
   deals,
   outbox,
   systemConfig,
-  uploads,
   users,
   verificationRequests,
   type User,
   type VerificationRequest,
 } from '../../db/schema.ts';
 import { AppError, isUniqueViolation } from '../../http/errors.ts';
-import { limit, requireRole, requireUser } from '../../http/security.ts';
+import { limit, requireOwner, requireRole, requireUser } from '../../http/security.ts';
 import { parse, personName, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
 import type { MarketContext } from '../context.ts';
-import { claimUploads, deleteUploads, presentAttachments, type UploadsContext } from '../media/uploads.ts';
+import { claimUploads, presentAttachments, readingsOf, type UploadsContext } from '../media/uploads.ts';
+
+import { deleteVerificationFiles, RETENTION } from '../retention/job.ts';
 
 export const MAX_VERIFICATION_DOCUMENTS = 4;
 /** How long the documents are kept after an administrator has decided. */
-export const DOCUMENT_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+export const DOCUMENT_RETENTION_MS = RETENTION.documentsMs;
 
 export interface VerificationSettings {
   /** When on, a private seller must have an approved identity document before listing a car. */
   sellerIdentityRequired: boolean;
+  /** When on, a new listing is held until an administrator approves it. */
+  listingReviewRequired: boolean;
 }
-export const DEFAULT_VERIFICATION_SETTINGS: VerificationSettings = { sellerIdentityRequired: false };
-const settingsSchema = z.object({ sellerIdentityRequired: z.boolean() });
+export const DEFAULT_VERIFICATION_SETTINGS: VerificationSettings = {
+  sellerIdentityRequired: false,
+  listingReviewRequired: false,
+};
+// Settings saved before the second switch existed have no value for it: off.
+const settingsSchema = z.object({
+  sellerIdentityRequired: z.boolean(),
+  listingReviewRequired: z.boolean().default(false),
+});
 
 export async function loadVerificationSettings(db: DbOrTx): Promise<VerificationSettings> {
   const [row] = await db.select({ settings: systemConfig.settings }).from(systemConfig).where(eq(systemConfig.id, 1));
@@ -96,28 +106,7 @@ export async function sellerTrust(db: DbOrTx, userId: string) {
 
 /** Deletes the documents of requests decided long enough ago; the decisions stay. */
 export async function deleteReviewedDocuments(ctx: UploadsContext, now: Date = new Date()): Promise<number> {
-  const due = await ctx.db
-    .select({ id: verificationRequests.id, documents: verificationRequests.documents })
-    .from(verificationRequests)
-    .where(
-      and(
-        isNotNull(verificationRequests.reviewedAt),
-        lt(verificationRequests.reviewedAt, new Date(now.getTime() - DOCUMENT_RETENTION_MS)),
-        sql`jsonb_array_length(${verificationRequests.documents}) > 0`
-      )
-    )
-    .limit(200);
-  for (const request of due) {
-    const files = request.documents.length
-      ? await ctx.db
-          .select({ id: uploads.id, key: uploads.key })
-          .from(uploads)
-          .where(inArray(uploads.id, request.documents))
-      : [];
-    await ctx.db.update(verificationRequests).set({ documents: [] }).where(eq(verificationRequests.id, request.id));
-    await deleteUploads(ctx, files);
-  }
-  return due.length;
+  return (await deleteVerificationFiles(ctx.db, now, ctx.storage)).deleted;
 }
 
 const idNumber = (max: number) =>
@@ -318,11 +307,18 @@ export function verificationRoutes(ctx: MarketContext) {
         db.select({ n: count() }).from(verificationRequests).where(eq(verificationRequests.status, 'pending')),
       ]);
       const items = await Promise.all(
-        rows.map(async ({ request: row, user }) => ({
-          ...present(row),
-          user,
-          documents: await presentAttachments(ctx.uploads, row.documents),
-        }))
+        rows.map(async ({ request: row, user }) => {
+          const [documents, readings] = await Promise.all([
+            presentAttachments(ctx.uploads, row.documents),
+            readingsOf(ctx.uploads, row.documents),
+          ]);
+          return {
+            ...present(row),
+            user,
+            // With each document, what the server read off it. Administrators only.
+            documents: documents.map((document) => ({ ...document, reading: readings.get(document.id) ?? null })),
+          };
+        })
       );
       return { items, pending: pending?.n ?? 0, settings: await loadVerificationSettings(db) };
     });
@@ -342,7 +338,7 @@ export function verificationRoutes(ctx: MarketContext) {
     });
 
     app.put('/admin/verification/settings', limit(30), async (request) => {
-      const admin = requireRole(request, 'admin');
+      const admin = requireOwner(request);
       const settings = parse(settingsSchema, request.body);
       if (settings.sellerIdentityRequired && !ctx.uploads.storage) {
         throw new AppError(409, 'MEDIA_UNAVAILABLE', 'File uploads are off, so nobody could send in a document.');

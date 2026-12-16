@@ -11,12 +11,18 @@ export const NOTIFICATION_KINDS = [
   'won',
   'sold',
   'unsold',
+  'lost',
+  'auction_cancelled',
+  'listing_approved',
+  'listing_rejected',
   'deal_offer',
   'deal_offer_accepted',
+  'deal_confirm_waiting',
   'deal_disputed',
   'deal_completed',
   'deal_cancelled',
   'message',
+  'fee_failed',
   'ticket_update',
   'verification_approved',
   'verification_rejected',
@@ -97,6 +103,62 @@ const TEXTS: Record<NotificationKind, Localized> = {
       body: `انتهى مزاد سيارتك ${f.car} دون بيع. يمكنك عرض السيارة من جديد.`,
     }),
   },
+  lost: {
+    en: (f) => ({
+      subject: `The auction for ${f.car} ended`,
+      body: `The auction for ${f.car} has ended and your bid did not win. Other cars are open for bidding.`,
+    }),
+    he: (f) => ({
+      subject: `המכרז על ${f.car} הסתיים`,
+      body: `המכרז על ${f.car} הסתיים וההצעה שלך לא זכתה. יש רכבים אחרים הפתוחים להצעות.`,
+    }),
+    ar: (f) => ({
+      subject: `انتهى مزاد ${f.car}`,
+      body: `انتهى مزاد ${f.car} ولم تفز مزايدتك. هناك سيارات أخرى مفتوحة للمزايدة.`,
+    }),
+  },
+  auction_cancelled: {
+    en: (f) => ({
+      subject: `The auction for ${f.car} was cancelled`,
+      body: `The auction for ${f.car} was cancelled before it ended. Your bid no longer counts.`,
+    }),
+    he: (f) => ({
+      subject: `המכרז על ${f.car} בוטל`,
+      body: `המכרז על ${f.car} בוטל לפני סיומו. ההצעה שלך אינה תקפה עוד.`,
+    }),
+    ar: (f) => ({
+      subject: `أُلغي مزاد ${f.car}`,
+      body: `أُلغي مزاد ${f.car} قبل انتهائه. لم تعد مزايدتك سارية.`,
+    }),
+  },
+  listing_approved: {
+    en: (f) => ({
+      subject: `Your ${f.car} is now on the site`,
+      body: `Your listing of ${f.car} was approved and is open to bidders.`,
+    }),
+    he: (f) => ({
+      subject: `ה-${f.car} שלך עלה לאתר`,
+      body: `המודעה של ${f.car} אושרה והיא פתוחה למציעים.`,
+    }),
+    ar: (f) => ({
+      subject: `سيارتك ${f.car} معروضة الآن في الموقع`,
+      body: `تمت الموافقة على إعلان ${f.car} وهو مفتوح للمزايدين.`,
+    }),
+  },
+  listing_rejected: {
+    en: (f) => ({
+      subject: `Your listing of ${f.car} was not approved`,
+      body: `Your listing of ${f.car} was not approved and is not shown on the site. You can correct the details and list the car again, or contact support to ask why.`,
+    }),
+    he: (f) => ({
+      subject: `המודעה של ${f.car} לא אושרה`,
+      body: `המודעה של ${f.car} לא אושרה ואינה מוצגת באתר. אפשר לתקן את הפרטים ולפרסם את הרכב מחדש, או לפנות לתמיכה כדי לברר את הסיבה.`,
+    }),
+    ar: (f) => ({
+      subject: `لم تتم الموافقة على إعلان ${f.car}`,
+      body: `لم تتم الموافقة على إعلان ${f.car} ولن يُعرض في الموقع. يمكنك تصحيح البيانات وعرض السيارة من جديد، أو التواصل مع الدعم لمعرفة السبب.`,
+    }),
+  },
   deal_offer: {
     en: (f) => ({
       subject: `${f.car} is offered to you`,
@@ -123,6 +185,34 @@ const TEXTS: Record<NotificationKind, Localized> = {
     ar: (f) => ({
       subject: `مشترٍ جديد لسيارتك ${f.car}`,
       body: `قبل المزايد التالي شراء سيارتك ${f.car} بسعر ${money(f.price)}. افتح صفحة الصفقة لإتمام البيع.`,
+    }),
+  },
+  deal_confirm_waiting: {
+    en: (f) => ({
+      subject: `The other side confirmed the sale of ${f.car}`,
+      body: `The other side confirmed that the sale of ${f.car} went through. If it did, confirm it on the deal page too. If something is wrong, report it there before the deadline shown on the page.`,
+    }),
+    he: (f) => ({
+      subject: `הצד השני אישר את מכירת ${f.car}`,
+      body: `הצד השני אישר שמכירת ${f.car} הושלמה. אם כך, יש לאשר גם בעמוד העסקה. אם משהו אינו תקין, אפשר לדווח שם לפני המועד שמופיע בעמוד.`,
+    }),
+    ar: (f) => ({
+      subject: `الطرف الآخر أكّد بيع ${f.car}`,
+      body: `أكّد الطرف الآخر أن بيع ${f.car} قد تم. إن كان ذلك صحيحاً فأكّده أنت أيضاً في صفحة الصفقة. وإن كان هناك خطأ فبلّغ عنه هناك قبل الموعد الظاهر في الصفحة.`,
+    }),
+  },
+  fee_failed: {
+    en: () => ({
+      subject: `A fee could not be collected`,
+      body: `A fee on your account could not be taken from your card. Until it is paid you cannot bid or list a car. You can pay it, or change the card, on the payments page.`,
+    }),
+    he: () => ({
+      subject: `לא ניתן היה לגבות עמלה`,
+      body: `לא ניתן היה לגבות עמלה מהכרטיס שלך. עד לתשלום לא ניתן להציע או לפרסם רכב. אפשר לשלם, או להחליף כרטיס, בעמוד התשלומים.`,
+    }),
+    ar: () => ({
+      subject: `تعذّر تحصيل رسم`,
+      body: `تعذّر خصم رسم مستحق من بطاقتك. إلى أن يُدفع لا يمكنك المزايدة أو عرض سيارة. يمكنك دفعه أو تغيير البطاقة من صفحة المدفوعات.`,
     }),
   },
   deal_disputed: {

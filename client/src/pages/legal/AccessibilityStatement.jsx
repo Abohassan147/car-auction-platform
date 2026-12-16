@@ -3,8 +3,6 @@ import LegalPage from './LegalPage';
 
 /** Paragraphs, one per key. */
 const p = (...keys) => keys.map((key) => ({ type: 'p', key }));
-/** What only the owner of the site can supply. */
-const owner = (key) => ({ type: 'pending', key, by: 'owner' });
 
 /**
  * The sections of the accessibility statement, in order. The wording of each block is
@@ -45,13 +43,11 @@ const SECTIONS = [
     blocks: [
       ...p('intro'),
       { type: 'details', rows: ['coordinatorName', 'coordinatorPhone', 'coordinatorEmail'] },
-      ...p('include', 'answer'),
-      owner('responseTime'),
-      ...p('support'),
+      ...p('include', 'answer', 'responseTime', 'support'),
       { type: 'link', to: '/contact-support', label: 'legal.common.supportLink' },
     ],
   },
-  { id: 'premises', blocks: [owner('pending')] },
+  { id: 'premises', blocks: p('text') },
   { id: 'date', blocks: [...p('text'), { type: 'details', rows: ['statementDate'] }] },
 ];
 

@@ -1,4 +1,6 @@
 import React, { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import i18n from 'i18next';
+import { SUPPORTED_LANGUAGES } from '../constants/languages';
 import { backend, primeAuthCache, resetApiCache, setSessionUser, setUnauthorizedHandler } from '../services/backend';
 import { onRealtimeEvent, setRealtimeIdentity } from '../services/realtime';
 import { invalidateCache } from '../services/requestCache';
@@ -170,7 +172,11 @@ export function AuthProvider({ children }) {
       authLoading: loading,
       refreshUser,
       register: async ({ name, email, password, phone, acceptTerms, captchaToken }) => {
-        const res = await backend.register(withCaptcha({ name, email, password, phone, acceptTerms }, captchaToken));
+        // The first email and SMS are written in the language the form was read in.
+        const language = SUPPORTED_LANGUAGES.includes(i18n.resolvedLanguage) ? i18n.resolvedLanguage : undefined;
+        const res = await backend.register(
+          withCaptcha({ name, email, password, phone, acceptTerms, language }, captchaToken)
+        );
         if (startedSession(res)) setSession(res.user);
         return res;
       },
@@ -229,6 +235,16 @@ export function AuthProvider({ children }) {
       },
       resendVerification: async ({ email }) => backend.resendVerification({ email }),
       resendPhoneVerification: async ({ email }) => backend.resendPhoneVerification({ email }),
+      // Accepts the terms in force and takes the account the server answers with.
+      acceptTerms: async () => {
+        const res = await backend.acceptTerms();
+        if (res?.user) {
+          invalidateCache('me:');
+          setUser(res.user);
+          primeAuthCache(res.user);
+        }
+        return res;
+      },
       logout: () => {
         // Ends the session on the server too, so the cookie stops working everywhere.
         backend.logout().catch(() => {});

@@ -38,8 +38,8 @@ export default function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full max-w-full transition-colors duration-300 ${
-        scrolled ? 'bg-slate-900/95 backdrop-blur-lg shadow-lg' : 'bg-slate-900/50'
+      className={`sticky top-0 z-50 w-full max-w-full ${
+        scrolled ? 'bg-slate-900/95 backdrop-blur-sm shadow-lg shadow-slate-950/30' : 'bg-slate-900/50'
       } py-px px-2 sm:px-6 nav-desktop:px-10 flex flex-row items-center gap-1 sm:gap-3 border-b border-white/10 overflow-hidden`}
     >
       {/* Left: logo + language on desktop */}

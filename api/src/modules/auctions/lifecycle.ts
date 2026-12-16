@@ -7,10 +7,10 @@
  * the first one did. This replaces the old server's load-then-save finalizer, which
  * could mark an auction sold with a stale top bid while a last-second bid extended it.
  */
-import { and, desc, eq, gt, inArray, lte, min } from 'drizzle-orm';
+import { and, desc, eq, gt, inArray, isNull, lte, min } from 'drizzle-orm';
 import { NON_FINALIZABLE_STATUSES, isAuctionOver, isDueToGoLive } from '@shared';
 import type { Db, Tx } from '../../db/client.ts';
-import { auctions, bids, outbox, systemConfig, type Auction } from '../../db/schema.ts';
+import { auctions, bids, outbox, systemConfig, users, type Auction } from '../../db/schema.ts';
 import { openDeal } from '../money/openDeal.ts';
 
 const nonFinalizable: readonly string[] = NON_FINALIZABLE_STATUSES;
@@ -40,10 +40,14 @@ export async function finalizeLockedAuction(tx: Tx, auction: Auction, now: Date)
   if (auction.isSuspended) return auction;
   if (auction.endsAt.getTime() > now.getTime()) return auction;
 
+  // Only an account in good standing can win, the same rule the second-chance offer
+  // uses. A bidder who was restricted or removed after bidding is passed over, so the
+  // next bidder gets the car instead of a deal that can never complete.
   const [top] = await tx
     .select({ id: bids.id, userId: bids.userId, amountAgorot: bids.amountAgorot })
     .from(bids)
-    .where(eq(bids.auctionId, auction.id))
+    .innerJoin(users, eq(users.id, bids.userId))
+    .where(and(eq(bids.auctionId, auction.id), eq(users.status, 'ACTIVE'), isNull(users.deletedAt)))
     .orderBy(desc(bids.amountAgorot))
     .limit(1);
 
@@ -69,6 +73,9 @@ export async function finalizeLockedAuction(tx: Tx, auction: Auction, now: Date)
   // A sold auction always has its deal, opened in the same transaction.
   if (sold) await openDeal(tx, updated, now);
 
+  const bidders = await tx.selectDistinct({ userId: bids.userId }).from(bids).where(eq(bids.auctionId, auction.id));
+  const winnerUserId = sold && top ? top.userId : null;
+
   await tx.insert(outbox).values({
     topic: 'auction.closed',
     payload: {
@@ -76,6 +83,7 @@ export async function finalizeLockedAuction(tx: Tx, auction: Auction, now: Date)
       status: updated.status,
       winnerUserId: updated.winnerUserId,
       sellerUserId: updated.sellerUserId,
+      loserUserIds: bidders.map((b) => b.userId).filter((id) => id !== winnerUserId),
       finalPriceAgorot: sold ? updated.currentPriceAgorot : null,
       reserveMet,
       bidsCount: updated.bidsCount,

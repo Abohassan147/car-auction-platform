@@ -43,9 +43,11 @@ export default function CountdownPill({ endsAt, startsAt, status }) {
   } else if (hasStarted && !hasEnded && timeLeft !== null && timeLeft > 0) {
     label = `${formatDuration(timeLeft)} ${t('home.left')}`;
     counting = true;
-    urgent = isLastMinute(timeLeft);
+    urgent = status !== 'paused' && isLastMinute(timeLeft);
     tone = urgent
-      ? 'bg-danger/20 text-danger-soft border border-danger/60 shadow-sm backdrop-blur'
+      ? 'bg-rose-950/95 text-danger-soft border border-danger/60 closing-fast'
+      : status !== 'paused' && isLastMinute(timeLeft, 300000)
+        ? 'bg-amber-950/95 text-amber-100 border border-amber-300/60 closing'
       : 'bg-emerald-600/20 text-emerald-50 border border-emerald-300/50 shadow-sm backdrop-blur';
   } else if (status === 'paused' && hasStarted) {
     label = t('admin.status.paused');

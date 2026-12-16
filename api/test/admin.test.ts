@@ -109,6 +109,18 @@ describe('who may use it', () => {
   });
 });
 
+describe('the record of what administrators did', () => {
+  test('cannot be edited or deleted, even by the database user the server runs as', async () => {
+    const { db } = database;
+    const [row] = await db.insert(adminAuditLog).values({ action: 'test.action', targetType: 'user' }).returning();
+    await expect(
+      db.update(adminAuditLog).set({ action: 'rewritten' }).where(eq(adminAuditLog.id, row!.id))
+    ).rejects.toThrow();
+    await expect(db.delete(adminAuditLog).where(eq(adminAuditLog.id, row!.id))).rejects.toThrow();
+    expect(await lastAudit()).toMatchObject({ action: 'test.action' });
+  });
+});
+
 describe('figures and lists', () => {
   test('the overview counts what is there', async () => {
     await makeCategory(database.db);
@@ -517,5 +529,63 @@ describe('logs', () => {
     expect(rows[1]!.errorMessage).toHaveLength(500);
     await deleteOldApiLogs(database.db, new Date(Date.now() + API_LOG_RETENTION_MS + 60_000));
     expect(await database.db.select().from(apiLogs)).toHaveLength(0);
+  });
+});
+
+describe('administrators with the daily tools only', () => {
+  let staff: User;
+  let asStaff: Client;
+  beforeEach(async () => {
+    staff = await makeAccount(database.db, { role: 'admin', adminLevel: 'staff' });
+    asStaff = await signIn(h, staff);
+  });
+
+  test('do the daily work: see accounts and auctions, restrict an account, hold an auction', async () => {
+    expect((await asStaff.get('/api/admin/users')).statusCode).toBe(200);
+    expect((await asStaff.get('/api/admin/auctions')).statusCode).toBe(200);
+    const restricted = await asStaff.put(`/api/admin/users/${buyer.id}`, {
+      status: 'SUSPENDED',
+      statusReason: 'Check',
+    });
+    expect(restricted.statusCode).toBe(200);
+    expect((await userNow(buyer)).status).toBe('SUSPENDED');
+    const held = await asStaff.post(`/api/admin/auctions/${auction.id}/suspend`, { isSuspended: true });
+    expect(held.json()).toMatchObject({ isSuspended: true });
+    // Who they are says so, for the pages to hide what they cannot use.
+    expect((await asStaff.get('/api/auth/me')).json().user.adminLevel).toBe('staff');
+  });
+
+  test('cannot change who can do what, remove accounts, or change how the site behaves', async () => {
+    const refused: [string, () => ReturnType<Client['get']>][] = [
+      ['make a dealer', () => asStaff.put(`/api/admin/users/${buyer.id}`, { role: 'dealer' })],
+      ['remove an account', () => asStaff.delete(`/api/admin/users/${buyer.id}`)],
+      ['change a level', () => asStaff.put(`/api/admin/users/${otherAdmin.id}/level`, { adminLevel: 'staff' })],
+      ['change the settings', () => asStaff.put('/api/admin/config', { maintenanceMode: true })],
+      ['stop the marketplace', () => asStaff.post('/api/admin/auctions/pause-all')],
+      ['read the audit log', () => asStaff.get('/api/admin/logs/audit')],
+      ['change the fees', () => asStaff.put('/api/admin/money/settings', {})],
+      ['change verification', () => asStaff.put('/api/admin/verification/settings', { sellerIdentityRequired: true })],
+      ['add a category', () => asStaff.post('/api/categories', { name: 'Vans', slug: 'vans' })],
+      ['remove an auction for good', () => asStaff.delete(`/api/auctions/${auction.id}`)],
+    ];
+    for (const [what, attempt] of refused) {
+      const res = await attempt();
+      expect([what, res.statusCode, res.json().code]).toEqual([what, 403, 'OWNER_ONLY']);
+    }
+    expect((await userNow(buyer)).role).toBe('user');
+    expect((await userNow(buyer)).deletedAt).toBeNull();
+  });
+
+  test('an owner sets the level, not their own, and a new administrator starts as staff', async () => {
+    const raised = await asAdmin.put(`/api/admin/users/${staff.id}/level`, { adminLevel: 'owner' });
+    expect(raised.json()).toMatchObject({ role: 'admin', adminLevel: 'owner' });
+    expect(await lastAudit()).toMatchObject({ action: 'update_admin_level', targetId: staff.id });
+
+    const own = await asAdmin.put(`/api/admin/users/${admin.id}/level`, { adminLevel: 'staff' });
+    expect([own.statusCode, own.json().code]).toEqual([400, 'CANNOT_CHANGE_SELF']);
+    expect((await asAdmin.put(`/api/admin/users/${buyer.id}/level`, { adminLevel: 'owner' })).statusCode).toBe(400);
+
+    const promoted = await asAdmin.put(`/api/admin/users/${buyer.id}`, { role: 'admin' });
+    if (promoted.statusCode === 200) expect((await userNow(buyer)).adminLevel).toBe('staff');
   });
 });

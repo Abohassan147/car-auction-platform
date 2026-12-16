@@ -1,4 +1,7 @@
+import { motion, useReducedMotion } from 'framer-motion';
+import useEntrance from './useEntrance';
 import React, { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import CountdownPill from './CountdownPill';
 import StatusPill from './StatusPill';
@@ -6,7 +9,6 @@ import BidMetaBar from './BidMetaBar';
 import ReportAuctionModal from './ReportAuctionModal';
 import { useAuth } from '../context/AuthContext';
 import useReportAuction from '../hooks/useReportAuction';
-import { isTextInputTarget } from '../utils/keyboard';
 import { formatMoney } from '../utils/formatMoney';
 import { formatNumber } from '../utils/format';
 import { carTitle } from '../utils/carTitle';
@@ -19,8 +21,10 @@ import { getCarFallback, resolveCarImage, resolveCarImages } from '../utils/imag
  * a "verified dealer" badge when the seller is one (`auction.dealer`),
  * status/countdown pills and the bid meta bar. Logged-in users get the contextual
  * report actions (incorrect details, fraud, owner corrections, no-completion), all
- * served by one ReportAuctionModal. The card is the only interactive wrapper: parents
- * pass `onClick` instead of wrapping it in another role="button".
+ * served by one ReportAuctionModal. The title is a real link to the auction, stretched
+ * over the whole card, so the card can be opened in a new tab, is found by search
+ * engines, and holds no button inside another button: the report and watch buttons sit
+ * above the link. Parents may pass `onClick` to handle the navigation themselves.
  *
  * @param {Object} props
  * @param {Object} props.auction - Auction record (with nested carId, media, prices, timestamps, seller/winner).
@@ -28,7 +32,9 @@ import { getCarFallback, resolveCarImage, resolveCarImages } from '../utils/imag
  * @param {('md'|'lg')} [props.size] - Visual size variant controlling padding and image height.
  * @param {React.ReactNode} [props.action] - Optional action element rendered in the card body (clicks are isolated from the card).
  */
-export default function AuctionCard({ auction, onClick, size = 'md', action }) {
+export default function AuctionCard({ auction, onClick, size = 'md', action, index = 0 }) {
+  const entrance = useEntrance(index);
+  const reduced = useReducedMotion();
   const { t } = useTranslation();
   const { user } = useAuth();
   const { report, openReport, closeReport } = useReportAuction();
@@ -61,11 +67,8 @@ export default function AuctionCard({ auction, onClick, size = 'md', action }) {
   const reportButton = (type, label, className) => (
     <button
       type="button"
-      onClick={(e) => {
-        e.stopPropagation();
-        openReport(type);
-      }}
-      className={`px-3 py-1 rounded-full border ${className}`}
+      onClick={() => openReport(type)}
+      className={`relative z-10 px-3 py-1 rounded-full border ${className}`}
     >
       {label}
     </button>
@@ -73,25 +76,14 @@ export default function AuctionCard({ auction, onClick, size = 'md', action }) {
 
   return (
     <>
-      <div
-        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 via-slate-900/60 to-slate-800/70 shadow-lg hover:-translate-y-1 hover:shadow-xl transition duration-300 cursor-pointer w-full max-w-full min-w-0 h-full flex flex-col"
-        onClick={onClick}
-        role="button"
-        tabIndex={0}
-        onKeyDown={(e) => {
-          if (e.key !== 'Enter' && e.key !== ' ') return;
-          if (isTextInputTarget(e.target)) {
-            e.stopPropagation();
-            return;
-          }
-          if (!onClick) return;
-          if (e.key === ' ') e.preventDefault();
-          onClick(e);
-        }}
+      <motion.div
+        {...entrance}
+        whileHover={reduced ? undefined : { y: -4, transition: { duration: 0.18 } }}
+        className="group relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 via-slate-900/60 to-slate-800/70 shadow-lg hover:shadow-[0_12px_32px_rgba(34,211,238,0.14)] transition-shadow duration-300 w-full max-w-full min-w-0 h-full flex flex-col focus-within:ring-2 focus-within:ring-cyan-400"
       >
         <div className={`${imageHeight} shrink-0 overflow-hidden ${cardPadding}`}>
           <div className="relative h-full w-full rounded-xl overflow-hidden bg-slate-800">
-            <img src={cover} alt={title} className="h-full w-full max-w-full object-contain" />
+            <img src={cover} alt={title} className="h-full w-full max-w-full object-contain motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-[1.035]" />
             <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
             <div className="absolute top-3 inset-x-3 flex flex-wrap items-center gap-2">
               <StatusPill status={state} />
@@ -108,7 +100,21 @@ export default function AuctionCard({ auction, onClick, size = 'md', action }) {
           <div className="flex items-start justify-between gap-3 min-w-0">
             <div className="min-w-0 flex-1">
               <p className="text-xs uppercase tracking-[0.25em] text-slate-400">{t('auctionCard.lot')}</p>
-              <h3 className="text-lg font-semibold text-white leading-tight break-words">{title}</h3>
+              <h3 className="text-lg font-semibold text-white leading-tight break-words">
+                <Link
+                  to={`/auctions/${idOf(auction)}`}
+                  onClick={(e) => {
+                    // A plain click goes through the parent when it has its own way of
+                    // opening the auction; a new-tab click is left to the browser.
+                    if (!onClick || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+                    e.preventDefault();
+                    onClick(e);
+                  }}
+                  className="focus:outline-none after:absolute after:inset-0 after:content-['']"
+                >
+                  {title}
+                </Link>
+              </h3>
               <p className="text-sm text-slate-400 mt-1 break-words overflow-hidden">
                 {car.plateNumber ? t('auctionCard.plate', { plate: car.plateNumber }) : t('auctionCard.unverifiedPlate')}
                 <br />
@@ -137,7 +143,7 @@ export default function AuctionCard({ auction, onClick, size = 'md', action }) {
           )}
           {action && (
             <div className="flex justify-end">
-              <div onClick={(e) => e.stopPropagation()}>{action}</div>
+              <div className="relative z-10">{action}</div>
             </div>
           )}
           {user && !isEnded && (
@@ -165,7 +171,7 @@ export default function AuctionCard({ auction, onClick, size = 'md', action }) {
           </div>
         </div>
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-cyan-500/10 via-transparent to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition" />
-      </div>
+      </motion.div>
       <ReportAuctionModal
         open={report.open}
         type={report.type}

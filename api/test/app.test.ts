@@ -47,6 +47,16 @@ test('only listed browser origins get CORS headers', async () => {
   expect(other.headers['access-control-allow-origin']).toBeUndefined();
 });
 
+test('every answer carries its own request id', async () => {
+  const [first, second] = await Promise.all([
+    app.inject({ method: 'GET', url: '/health' }),
+    app.inject({ method: 'GET', url: '/api/nope' }),
+  ]);
+  const ids = [first, second].map((res) => String(res.headers['x-request-id']));
+  for (const id of ids) expect(id).toMatch(/^[0-9a-f-]{36}$/);
+  expect(ids[0]).not.toBe(ids[1]);
+});
+
 test('unknown routes answer 404 as JSON without internals', async () => {
   const res = await app.inject({ method: 'GET', url: '/api/nope' });
   expect(res.statusCode).toBe(404);

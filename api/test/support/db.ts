@@ -28,6 +28,9 @@ export async function makeUser(db: Db, overrides: Partial<typeof users.$inferIns
       email: `user-${tag}@example.test`,
       isEmailVerified: true,
       isPhoneVerified: true,
+      // The default TERMS_VERSION: an account made for a test has accepted the terms.
+      termsVersion: '2026-11',
+      termsAcceptedAt: new Date(),
       ...overrides,
     })
     .returning();
@@ -58,6 +61,7 @@ export async function makeCar(db: Db, owner: User, overrides: Partial<typeof car
       categoryId: overrides.categoryId ?? (await makeCategory(db)).id,
       createdBy: owner.id,
       governmentVerified: true,
+      images: ['/demo-cars/1.jpg'],
       ...overrides,
     })
     .returning();

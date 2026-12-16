@@ -2,6 +2,9 @@
   "common": {
     "appName": "Market Auction",
     "loading": "Loading...",
+    "pageErrorTitle": "Something went wrong on this page",
+    "pageErrorBody": "Reload the page. If it happens again, contact support.",
+    "reloadPage": "Reload the page",
     "error": "Error",
     "success": "Success",
     "cancel": "Cancel",
@@ -53,6 +56,26 @@
     "howItWorks": "How it works"
   },
   "auth": {
+    "verify": {
+      "emailRequired": "Enter your email address.",
+      "codeRequired": "Enter at least one verification code.",
+      "done": "Account verified.",
+      "channelEmail": "Email",
+      "channelSms": "SMS",
+      "channelVerified": "{{channel}}: verified.",
+      "channelFailed": "{{channel}}: {{reason}}",
+      "channelFailedFallback": "verification failed",
+      "nothingChanged": "Nothing was verified. Check the codes and try again.",
+      "emailRequiredToResend": "Enter your email address to get a new code.",
+      "codeResent": "A new code is on its way.",
+      "resendFailed": "The code could not be sent again.",
+      "intro": "Enter the codes sent to your email and phone. Your account is active once both are verified.",
+      "emailCodeLabel": "Email verification code",
+      "smsCodeLabel": "SMS verification code",
+      "verifyButton": "Verify account",
+      "resendSms": "Resend SMS",
+      "alreadyVerified": "Already verified?"
+    },
     "suspendedNotice": "Your account is suspended. You can browse the site, but bidding and creating auctions are disabled until an administrator reactivates your account.",
     "signIn": "Sign in",
     "signUp": "Create account",
@@ -103,6 +126,8 @@
     "verificationFailed": "Verification failed."
   },
   "home": {
+    "pageHeading": "Online car auctions",
+    "metaDescription": "Online car auctions in Israel: cars checked against the national vehicle registry, live bidding, in Arabic, Hebrew and English.",
     "title": "Car Auction Marketplace",
     "subtitle": "Browse live, upcoming, and ended car auctions. Sign in to bid, save favorites, and report listings.",
     "liveNow": "Live Now",
@@ -156,6 +181,7 @@
     }
   },
   "auctions": {
+    "metaDescription": "Browse the cars on auction now, the ones coming up and the results of finished auctions.",
     "liveAuctions": "Live Auctions",
     "upcomingAuctions": "Upcoming Auctions",
     "auctionResults": "Auction Results",
@@ -177,6 +203,10 @@
     "sortPriceHighLow": "Price: high to low"
   },
   "auctionDetail": {
+    "metaDescription": "{{car}} at auction. Current price {{price}}. Details checked against the national vehicle registry.",
+    "awaitingReviewMessage": "Your listing is waiting for the site's approval. Nobody else can see it yet, and you will get an email when it is approved.",
+    "feeOnWin": "If you win, a buyer commission is added: {{rate}} of the price, at least {{min}} and at most {{max}}.",
+    "feeDetails": "How fees work",
     "maxBidLabel": "Automatic bidding up to (optional)",
     "maxBidHint": "We bid for you, one step at a time, only when someone else bids. Nobody sees your maximum.",
     "maxBidPlaceholder": "Your maximum",
@@ -450,6 +480,14 @@
     "verify": "Verify"
   },
   "account": {
+    "myData": {
+      "title": "My information",
+      "exportBody": "Download a file with everything the site holds that you gave or did: your account details, your cars and auctions, your bids, your deals and what you wrote.",
+      "exportButton": "Download my information",
+      "deleteBody": "Closing your account wipes your name, email address, phone number, password and picture. Your bids and sales stay on record without them. An account cannot be closed while it has an open auction, a bid in a running auction, a sale in progress or an unpaid fee.",
+      "deleteButton": "Close my account",
+      "deleteConfirm": "Close my account for good"
+    },
     "title": "Account",
     "profile": "Profile",
     "name": "Name",
@@ -512,6 +550,32 @@
     }
   },
   "tickets": {
+    "detail": {
+      "replyRequired": "Write a message before sending.",
+      "loginToView": "Sign in to see your tickets.",
+      "loading": "Loading the ticket...",
+      "backToAccount": "Back to account",
+      "number": "Ticket #{{id}}",
+      "title": "My support ticket",
+      "type": "Type: {{type}}",
+      "created": "Created: {{date}}",
+      "lastUpdate": "Last update: {{date}}",
+      "status": "Status",
+      "reason": "Reason",
+      "relatedAuction": "Related auction",
+      "viewAuction": "View auction",
+      "notLinked": "Not linked",
+      "conversation": "Conversation",
+      "noMessages": "No messages yet.",
+      "replyLabel": "Reply to support",
+      "replyPlaceholder": "Write your reply...",
+      "closedPlaceholder": "This ticket is closed.",
+      "sending": "Sending...",
+      "send": "Send reply",
+      "summary": "Ticket summary",
+      "statusLabel": "Status:",
+      "resolutionNote": "Resolution note"
+    },
     "incorrectCarDetails": "Incorrect car details",
     "fraudOrScam": "Fraud or scam",
     "requestAuctionStop": "Request auction stop",
@@ -600,6 +664,8 @@
       "description": "Health of backend modules and engines."
     },
     "users": {
+      "levelOwner": "Full access",
+      "levelStaff": "Daily tools only",
       "description": "Manage roles, ban, or delete accounts.",
       "role": "Role",
       "actions": "Actions",
@@ -607,6 +673,9 @@
       "unban": "Unban"
     },
     "auctions": {
+      "riskHold": "Stopped by the risk check",
+      "approve": "Approve",
+      "awaitingReview": "Awaiting review",
       "description": "Edit, suspend, or delete auctions.",
       "suspended": "Suspended",
       "resume": "Resume",
@@ -786,7 +855,8 @@
         "LINKED_BIDDERS": "Bidders on one device",
         "SHILL_BIDDING_RISK": "Possible shill bidder",
         "SUSPICIOUS_BIDDING_PATTERN": "Two bidders trading bids",
-        "MANY_ACCOUNTS_ONE_DEVICE": "Several accounts on one device"
+        "MANY_ACCOUNTS_ONE_DEVICE": "Several accounts on one device",
+        "SHARED_IDENTITY": "Accounts sharing a business number or identity document"
       },
       "explain": {
         "SELLER_BIDDER_LINK": "A bidder on this auction and its seller share: {{shared}}.",
@@ -809,7 +879,9 @@
       },
       "trace": {
         "device": "Device",
-        "ip": "Address"
+        "ip": "Address",
+        "business": "Business number",
+        "document": "Identity document"
       },
       "strikes": "Sales that fell through because of this account: {{count}}"
     },
@@ -962,6 +1034,8 @@
         "all": "All"
       },
       "setting": {
+        "reviewLabel": "New listings wait for an administrator's approval",
+        "reviewHint": "A new listing is hidden from everyone but its seller until you approve it in the auctions table below. Listings you create yourself are not held.",
         "label": "Private sellers must verify their identity before listing",
         "hint": "Dealers are not affected: they are checked when they become dealers.",
         "failedToSave": "Could not save the setting.",
@@ -990,6 +1064,15 @@
         "none": "No documents attached.",
         "linksExpire": "The links work for 15 minutes. Refresh if a document does not open."
       },
+      "reading": {
+        "title": "Read from the documents, on this server",
+        "valid": "Document {{number}}: identity number {{id}}, check digit valid",
+        "rejected": "Document {{number}}: reads {{id}}, which is not a valid identity number. A misread, or a forged number: look closely.",
+        "typedFound": "Document {{number}}: the number typed, {{value}}, is on the document",
+        "typedMissing": "Document {{number}}: the number typed, {{value}}, was not found on the document",
+        "unread": "Document {{number}}: no number could be read. Check it by eye.",
+        "pdf": "Document {{number}}: a PDF, which is not read. Check it by eye."
+      },
       "sent": "Sent {{date}}",
       "decided": "Decided {{date}}",
       "note": "Note",
@@ -1002,7 +1085,17 @@
       }
     }
   },
+  "contact": {
+    "title": "Contact us",
+    "lead": "Questions about the site, a listing or your account: this is how to reach us. No account is needed.",
+    "whatsapp": "WhatsApp",
+    "whatsappOpen": "Open a WhatsApp chat",
+    "signedIn": "For a problem with an auction or a deal, a support request keeps the whole conversation in one place.",
+    "signedOut": "If you have an account, sign in to open a support request about an auction or a deal.",
+    "openRequest": "Open a support request"
+  },
   "footer": {
+    "contact": "Contact us",
     "copyright": "© {{year}} Market Auction · Auction-only platform.",
     "linksLabel": "Site links",
     "howItWorks": "How it works",
@@ -1076,6 +1169,11 @@
     "closed": "This sale did not go through. The conversation is closed."
   },
   "heroSlider": {
+    "welcomeTitle": "Buy and sell cars by live auction",
+    "welcomeText": "Every car is checked against the national vehicle registry. Bid in real time, straight from your phone.",
+    "pause": "Pause the slideshow",
+    "play": "Play the slideshow",
+    "goToSlide": "Show auction {{number}} of {{total}}",
     "auctionFeature": "AUCTION FEATURE",
     "auctionResult": "AUCTION RESULT",
     "bidders": "BIDS",
@@ -1464,6 +1562,7 @@
       "admin": {
         "sectionsNav": "Admin sections",
         "users": {
+          "levelOf": "Level of access of {{name}}",
           "caption": "User accounts, with each account's role, status and actions",
           "roleOf": "Role of {{name}}",
           "statusOf": "Status of {{name}}",
@@ -1472,7 +1571,11 @@
           "delete": "Delete {{name}}'s account",
           "deleteTitle": "Delete {{name}}'s account?",
           "deleteBody": "The account will be closed and its personal details wiped. Its bids and sales stay on record.",
-          "deleteYes": "Yes, delete the account"
+          "deleteYes": "Yes, delete the account",
+          "changeTitle": "Set {{name}} to {{value}}?",
+          "changeRoleBody": "This changes what the account is allowed to do, from now on.",
+          "changeStatusBody": "This changes whether the account can sign in, bid and list cars, from now on.",
+          "changeYes": "Yes, change it"
         },
         "auctions": {
           "caption": "Auctions, with each one's status, price, end time, winner and actions",
@@ -1795,6 +1898,11 @@
   },
   "legal": {
     "common": {
+      "termsChangedTitle": "The terms of use have changed",
+      "termsChanged": "The terms of use have changed. Accept the new version to keep bidding and listing cars.",
+      "termsRead": "Read the terms",
+      "termsAccept": "I accept the new terms",
+      "termsAcceptFailed": "The acceptance could not be saved. Try again.",
       "onThisPage": "On this page",
       "lastUpdated": "Last updated: {{date}}",
       "draftNotice": "Draft: this text has not yet been approved by legal counsel.",
@@ -1842,7 +1950,7 @@
         "signIn": "You sign in with your password, or with a one-time code sent to your phone. You can add a second step to signing in, with an authenticator app; for the site's administrators that step is mandatory.",
         "session": "A sign-in ends by itself after a period without use, and at once when the password is changed.",
         "yourDuties": "Give true details and update them when they change. Keep your password and your codes to yourself, and tell us if you think someone else has used your account.",
-        "eligibility": "Who may open an account (minimum age, legal capacity, companies): this section is completed by the site's legal counsel before launch."
+        "eligibility": "You may open an account only if you are 18 or older and legally able to enter into a contract. A business opens its account through a person authorised to act for it. Each person or business has one account, the details in it must be true and current, and an account may not be passed to anyone else."
       },
       "listing": {
         "title": "Listing a car for sale",
@@ -1924,28 +2032,38 @@
         "private": "Verification documents, deal documents and files attached to support requests are not public; the privacy policy says who sees them.",
         "duties": "Upload only content that you are entitled to upload, that is true and that is lawful.",
         "removal": "The site's administrators may remove a listing or content that breaks these terms. A car that was removed stays in the records of the auctions that have already ended.",
-        "licence": "The permission you give the site to display and to keep what you upload: this section is completed by the site's legal counsel before launch."
+        "licence": "The content you upload stays yours. By uploading it you allow the site, free of charge and without exclusivity, to store it, display it, resize and reformat it, and show it in the listing, in search results on the site, in previews when a listing is shared, and in the record of finished auctions, for as long as the listing and its record are kept. The site does not sell your content to others."
       },
       "changes": {
         "title": "Changes to these terms",
         "text": "The site may change these terms. A new version is published on this page with its date, and the version that each account accepted is recorded with the account.",
-        "notice": "How users are told about a new version, and from when it applies to them: this section is completed by the site's legal counsel before launch."
+        "notice": "A change that affects your rights or duties is announced at least 14 days before it takes effect, by a notice on the site, and from that date you are asked to accept the new version before you bid or list a car. If you do not accept it you may stop using the site; auctions and deals already under way are completed under the version you accepted. A change that only corrects wording, or that the law requires, takes effect when it is published."
       },
       "liability": {
         "title": "Limitation of liability",
-        "pending": "This section is completed by the site's legal counsel before launch."
+        "platform": "The site is a meeting place for sellers and buyers. It is not a party to the sale of any car, does not own the cars, does not inspect them and does not hold their price.",
+        "cars": "The description, photos, mileage, ownership history and condition of a car are stated by its seller, who alone is responsible for them. The details taken from the national vehicle registry are shown as the registry gave them and cover only what the registry records. The site does not promise that a car is as described, that the seller has the right to sell it, or that a sale will be completed.",
+        "service": "The site is provided as it is. It may be unavailable at times, for maintenance or because of a fault, and an auction may be paused or extended because of one. The site is not liable for a bid that did not arrive because of the bidder's own connection or device.",
+        "cap": "To the extent the law allows, the site's liability to you for any damage connected with the use of the site is limited to the fees you paid to the site in the twelve months before the damage occurred, and the site is not liable for indirect damage or lost profit.",
+        "keep": "Nothing in these terms limits liability that the law does not allow to be limited, including liability for fraud, for damage caused deliberately, or under consumer-protection law."
       },
       "consumer": {
         "title": "Cancelling a transaction under consumer-protection law",
-        "pending": "Whether and how the cancellation rights in consumer-protection law apply to the site's fees, and to a purchase from a seller who is a dealer: this section is completed by the site's legal counsel before launch."
+        "free": "While the site charges no fees there is no payment to the site to cancel. You can stop using the site and ask for your account to be deleted at any time.",
+        "fees": "When the site charges a fee for a service, a consumer may cancel that transaction as the Consumer Protection Law provides for a transaction made at a distance: within 14 days of the transaction or of receiving these details in writing, whichever is later, and as long as the service has not yet been given in full. For such a cancellation the site may keep a cancellation fee of 5% of the price of the service or 100 shekels, whichever is lower.",
+        "how": "To cancel, write to the operator at the email address or phone number at the end of these terms, or open a support request, and say which fee or subscription you are cancelling. A refund is made to the card that was charged, within 14 days of the request.",
+        "dealer": "A sale agreed through the site is a contract between the seller and the buyer. A buyer who is a consumer and bought from a dealer has whatever cancellation rights the law gives against that dealer, and exercises them with the dealer. The site passes on such a request when asked.",
+        "keep": "These terms do not take away any right that consumer-protection law gives you and that cannot be waived."
       },
       "law": {
         "title": "Governing law and jurisdiction",
-        "pending": "This section is completed by the site's legal counsel before launch."
+        "law": "These terms, and any dispute about the use of the site, are governed by the law of the State of Israel.",
+        "courts": "Disputes are heard by the competent courts in Israel. A consumer may also bring a claim in any court the law allows."
       },
       "licence": {
         "title": "Licensing of the site's activity",
-        "pending": "Whether the site's activity requires a licence, for example a vehicle-brokerage licence, is a question for the site's legal counsel. This section is completed before launch."
+        "marketplace": "The site is a marketplace. It does not buy or sell cars in its own name, does not take ownership of a car, does not sign a sale for a seller, and does not receive the price of a car. It does not act as a car dealer.",
+        "dealers": "A dealer who sells on the site does so under the dealer's own licence and carries the duties the law puts on a dealer, including the written disclosure form for a used car. The site checks a dealer's licence when verifying the dealer, and may ask for it again."
       },
       "contact": {
         "title": "Contact",
@@ -1960,7 +2078,7 @@
       "controller": {
         "title": "Who is responsible for your information",
         "intro": "The information is held by the operator of the site:",
-        "registration": "Whether the site's database must be registered, and whether a data protection officer must be appointed and named here: this section is completed by the site's legal counsel before launch."
+        "registration": "Under the Protection of Privacy Law as amended, a database of this kind does not have to be registered, and at its present size the operator is not required to appoint a data protection officer. Questions and requests about your information go to the contact details above."
       },
       "collected": {
         "title": "What we collect, why, who sees it and how long it is kept",
@@ -1984,14 +2102,14 @@
             },
             "verification": {
               "name": "Seller verification documents",
-              "data": "A private seller: an image or a PDF of an identity document. A dealer: the trade licence and the business details.",
+              "data": "A private seller: an image or a PDF of an identity document. A dealer: the trade licence and the business details. The numbers printed on the document are read automatically on the site's own server (the picture is not sent to anyone), an identity number is checked against its check digit, and what was read is stored encrypted and deleted with the file.",
               "purpose": "To check who the seller is before they sell on the site.",
               "access": "Only you and the site's administrators. A dealer's trading name is shown publicly after approval; registration numbers are not shown.",
               "retention": "The files are deleted 30 days after the decision. The decision itself is kept."
             },
             "traces": {
               "name": "Internet addresses and device identifier",
-              "data": "The internet (IP) addresses the account connected from, and a random device identifier kept in the browser. They are recorded at every sign-in and with every attempt to bid.",
+              "data": "The internet (IP) addresses the account connected from, and a random device identifier kept in the browser. They are recorded at every sign-in and with every attempt to bid. When a dealer gives a business or licence number, or someone sends in an identity document, the number and a fingerprint of the file (not the file itself) are compared between accounts for the same purpose, and are deleted 180 days after the number or the file is no longer held.",
               "purpose": "To detect shill bidding (a seller, or someone connected with the seller, raising the price of the seller's own car) and one person's use of several accounts.",
               "access": "The site's administrators.",
               "retention": "Deleted 180 days after the last time they were seen."
@@ -2001,28 +2119,28 @@
               "data": "The cars you listed, the bids and the maximums you set, the auctions you won or sold in, the deals that followed and how they ended, and strikes.",
               "purpose": "To run the auctions and to keep a record of what was sold, to whom and for how much.",
               "access": "A listing is public. A bid is public under a label that changes from one auction to the next, not under your name; nobody sees your maximum. The winner's identity is seen by the seller, the winner and the site's administrators.",
-              "retention": "Kept as business records. The period will be set by the site's legal counsel and accountant before launch."
+              "retention": "Kept as business records, for seven years from the end of the tax year."
             },
             "payments": {
               "name": "Payment card, fees and receipts",
               "data": "For a card: a token from the payment provider, the card's brand, its last four digits and its expiry date. The card number itself never reaches the site. In addition: the deposits that were blocked, the fees that were charged and the receipts that were issued.",
               "purpose": "To block deposits, to collect the site's fees and to issue receipts.",
               "access": "You, the site's administrators and the payment provider.",
-              "retention": "Card details: a card you remove is no longer used, and its record is kept until the account is deleted. Fees and receipts: kept as business records, for a period that will be set by the site's legal counsel and accountant before launch."
+              "retention": "Card details: a card you remove is no longer used, and its record is kept until the account is deleted. Fees and receipts: kept as business records, for seven years from the end of the tax year."
             },
             "messages": {
               "name": "Messages and deal documents",
               "data": "What the buyer and the seller of a deal write to each other, and the documents they add to the deal.",
               "purpose": "So that the two sides can arrange and document the sale, and so that an administrator can settle a dispute.",
               "access": "The two sides of the deal. The site's administrators can open the documents, and can read the messages in order to settle a dispute.",
-              "retention": "Kept with the deal, as business records, for a period that will be set by the site's legal counsel and accountant before launch."
+              "retention": "Kept with the deal, as business records, for seven years from the end of the tax year."
             },
             "support": {
               "name": "Support requests",
               "data": "What you write to support, and the files you attach.",
               "purpose": "To answer you and to deal with what you reported.",
               "access": "You and the site's administrators.",
-              "retention": "The period will be set by the site's owner before launch."
+              "retention": "Three years after the request is closed."
             },
             "photos": {
               "name": "Car photos",
@@ -2033,7 +2151,7 @@
             }
           }
         },
-        "businessRecords": "The period for which business records are kept (listings, bids, deals, fees, receipts, messages and deal documents) is completed by the site's legal counsel and accountant before launch."
+        "businessRecords": "Business records (listings, bids, deals, fees, receipts, messages and deal documents) are kept for seven years from the end of the tax year they belong to, as the bookkeeping rules require, and longer only while a dispute or a legal duty requires it."
       },
       "notifications": {
         "title": "Emails and text messages the site sends",
@@ -2055,12 +2173,12 @@
         "list": {
           "email": "Email: SendGrid. It receives your email address and the content of the emails the site sends you.",
           "sms": "Text messages: Twilio. It receives your phone number and the content of the text messages the site sends you.",
-          "payment": "Payments: a payment provider. It receives the card details directly from your browser, and carries out the blocks and the charges the site asks for. The provider's name:",
-          "storage": "File storage: a storage provider that keeps the files uploaded to the site. The provider's name:",
+          "payment": "Payments: the site charges no fees at present and uses no payment provider; no card details are asked for. If fees are introduced, the provider will be named here before any card is asked for.",
+          "storage": "File storage: the files uploaded to the site are kept on the server that runs the site, with the hosting provider the operator uses. If a separate storage provider is used, it will be named here.",
           "cloudflare": "Cloudflare: planned to stand in front of the site, so that the traffic to the site, including your internet address, passes through it. Its protection against bots (Turnstile) may be switched on in the sign-in forms.",
           "registry": "The national vehicle registry (data.gov.il): the site sends it a car's plate number in order to look up the car's details. Only the plate number is sent."
         },
-        "abroad": "Whether information is transferred outside Israel, to where and on what basis: this section is completed by the site's legal counsel before launch."
+        "abroad": "Some of these providers process information outside Israel, in the European Union and in the United States. Information is passed to them only as the regulations on transferring data abroad allow: to a country whose law protects it adequately, or to a provider that has undertaken in writing to protect it."
       },
       "cookies": {
         "title": "Cookies and browser storage",
@@ -2085,11 +2203,12 @@
         "self": "You can see your details in your account settings, and change there your email address, phone number, password, language, profile picture and notification choices.",
         "requests": "To ask to see the information held about you, to have it corrected or to have it deleted, contact the operator of the site:",
         "deletion": "When an account is deleted, the details that identify you are wiped from it: name, email address, phone number, password, picture, payment cards and active sign-ins. Your bids, sales and fees are kept without those details. An account cannot be deleted while it has an open auction, a bid in an open auction, a deal in progress or a fee that has not been settled.",
-        "legal": "The wording of your rights under Israeli privacy law, and the time within which a request is answered: this section is completed by the site's legal counsel before launch."
+        "legal": "Under the Protection of Privacy Law you may see the information held about you, and ask for information that is wrong, incomplete or out of date to be corrected or deleted. A request is answered within 30 days. If a request is refused you are told why, and you may apply to the court; you may also complain to the Privacy Protection Authority."
       },
       "legalBasis": {
         "title": "Legal basis",
-        "pending": "The legal basis for holding and using the information, and whether you are under a legal duty to provide it: this section is completed by the site's legal counsel before launch."
+        "duty": "You are under no legal duty to give the site your information; giving it is your choice and by your consent. Without the details asked for at registration the site cannot open an account for you, and without verification a seller cannot list a car.",
+        "use": "The information is used only for the purposes listed in the table above, and is passed on only to the people and providers named in this policy, or when the law requires it."
       },
       "changes": {
         "title": "Changes to this policy",
@@ -2136,17 +2255,113 @@
         "intro": "If you met an accessibility problem on the site, contact the accessibility coordinator:",
         "include": "It helps to say on which page it happened, what you were trying to do, and which browser and which assistive technology you use.",
         "answer": "Every request will be answered.",
-        "responseTime": "The time within which a request is answered: completed by the site's owner before launch.",
+        "responseTime": "A request is answered within 14 working days.",
         "support": "A signed-in user can also open a support request."
       },
       "premises": {
         "title": "Accessibility at the operator's premises",
-        "pending": "Whether the operator receives the public at its premises, and what the accessibility arrangements there are: completed by the site's owner before launch."
+        "text": "The service is given online only. The operator does not receive the public at its premises."
       },
       "date": {
         "title": "Date of this statement",
         "text": "This statement was last updated on the date shown here."
       }
     }
+  },
+  "errors": {
+    "OWNER_ONLY": "This needs an administrator with full access.",
+    "USER_HAS_OPEN_BUSINESS": "Your account still has an open auction, a bid in a running auction, a sale in progress or an unpaid fee. It can be closed once they are finished.",
+    "TERMS_NOT_ACCEPTED": "The terms of use have changed. Accept the new version to continue.",
+    "BID_TOO_LOW": "Your bid is below the minimum for this auction.",
+    "BID_TOO_HIGH": "This bid is above the highest amount the site accepts.",
+    "INVALID_AMOUNT": "The amount is not valid.",
+    "AUCTION_NOT_LIVE": "This auction has not started yet.",
+    "AUCTION_ENDED": "This auction has ended.",
+    "AUCTION_SUSPENDED": "This auction was suspended by an administrator.",
+    "AUCTION_NOT_FOUND": "Auction not found.",
+    "AUCTION_NOT_AVAILABLE": "This auction is not available.",
+    "AUCTION_NOT_CANCELLABLE": "This auction can no longer be cancelled.",
+    "CANCEL_WINDOW_EXPIRED": "The time for cancelling this auction yourself has passed. Contact support.",
+    "SELLER_CANNOT_BID": "You cannot bid on your own auction.",
+    "ADMIN_CANNOT_BID": "Administrators cannot bid.",
+    "MARKETPLACE_PAUSED": "Bidding is paused across the site for now. Try again later.",
+    "BUY_NOW_NOT_AVAILABLE": "Buy now is no longer available for this auction.",
+    "IDENTITY_REQUIRED": "Verify your identity before doing this.",
+    "ACCOUNT_NOT_VERIFIED": "Verify your account before doing this.",
+    "EMAIL_NOT_VERIFIED": "Verify your email address first.",
+    "PHONE_NOT_VERIFIED": "Verify your phone number first.",
+    "ACCOUNT_RESTRICTED": "Your account is restricted and cannot do this right now.",
+    "ACCOUNT_BANNED": "This account has been blocked.",
+    "UNAUTHORIZED": "Sign in to continue.",
+    "FORBIDDEN": "You are not allowed to do this.",
+    "INVALID_CREDENTIALS": "The email or password is wrong.",
+    "LOGIN_LOCKED": "Too many failed attempts. Try again in a few minutes.",
+    "EMAIL_IN_USE": "This email address is already registered.",
+    "PHONE_IN_USE": "This phone number is already registered.",
+    "INVALID_CODE": "The code is wrong.",
+    "CODE_EXPIRED": "The code has expired. Ask for a new one.",
+    "CODE_ATTEMPTS_EXCEEDED": "Too many wrong codes. Ask for a new one.",
+    "NO_PENDING_CODE": "There is no code waiting. Ask for a new one.",
+    "RESEND_COOLDOWN": "Wait a moment before asking for another code.",
+    "SEND_RATE_LIMITED": "Too many codes were sent. Try again later.",
+    "RATE_LIMITED": "Too many requests. Try again in a moment.",
+    "CAPTCHA_FAILED": "The security check failed. Try again.",
+    "CHALLENGE_EXPIRED": "Sign-in took too long. Start again.",
+    "WRONG_PASSWORD": "The current password is wrong.",
+    "SAME_PASSWORD": "The new password must be different from the current one.",
+    "EMAIL_SEND_FAILED": "The email could not be sent. Try again.",
+    "SMS_SEND_FAILED": "The text message could not be sent. Try again.",
+    "CAR_NOT_FOUND": "Car not found.",
+    "CAR_NOT_VERIFIED": "The plate number must be verified before opening an auction.",
+    "CAR_NEEDS_PHOTOS": "Add at least one photo of the car before opening an auction.",
+    "CAR_SOLD": "This car was already sold in an auction.",
+    "CAR_SALE_PENDING": "This car has a sale in progress and cannot be listed again yet.",
+    "CAR_HAS_ACTIVE_AUCTION": "This car already has an active auction.",
+    "PLATE_IN_USE": "This plate number is already listed.",
+    "REGISTRY_UNAVAILABLE": "The vehicle registry is not answering. Try again in a moment.",
+    "INVALID_PRICE": "One of the prices is not valid.",
+    "INVALID_SCHEDULE": "The auction dates are not valid.",
+    "FILE_TOO_LARGE": "The file is too large.",
+    "INVALID_IMAGE": "This file is not an image the site accepts.",
+    "INVALID_UPLOAD": "The file could not be uploaded.",
+    "TOO_MANY_UPLOADS": "Too many files. Remove some and try again."
+  },
+  "scanner": {
+    "open": "Photograph it with the camera",
+    "title": "Photograph the document",
+    "close": "Close",
+    "hint": "Lay the document on a table and hold the phone flat above it. The picture is taken by itself when everything is green.",
+    "advice": {
+      "starting": "Starting the camera…",
+      "tilt": "Hold the phone flat",
+      "dark": "More light is needed",
+      "closer": "Move closer",
+      "farther": "Move back a little",
+      "fit": "Fit the document inside the frame",
+      "glare": "A light is reflected on it: tilt the document or move",
+      "blurry": "Hold still until it is sharp",
+      "hold": "Hold still…",
+      "ready": "Good. Hold it there"
+    },
+    "check": {
+      "level": "Level",
+      "fit": "Distance",
+      "light": "Light",
+      "sharp": "Sharp",
+      "steady": "Steady"
+    },
+    "ok": "good",
+    "notYet": "not yet",
+    "shape": {
+      "label": "Shape of the document",
+      "card": "Card",
+      "page": "Full page"
+    },
+    "blocked": "The camera is blocked for this site. Allow it in the browser's settings, or choose a file instead.",
+    "missing": "No camera could be started on this device. Choose a file instead.",
+    "useFile": "Choose a file",
+    "retake": "Take it again",
+    "use": "Use this picture",
+    "previewAlt": "The picture just taken"
   }
 }

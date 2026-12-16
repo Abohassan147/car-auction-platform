@@ -88,12 +88,13 @@ export default function MyActivity() {
         <div className="text-sm text-slate-400 bg-slate-900/60 border border-white/5 rounded-xl p-4">{t(tab.empty)}</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 min-w-0">
-          {items.map((auction) => {
+          {items.map((auction, index) => {
             const id = idOf(auction);
             if (!id) return null;
             return (
               <div key={id} className="border-animated rounded-2xl">
                 <AuctionCard
+                  index={index}
                   auction={auction}
                   onClick={() => navigate(`/auctions/${id}`)}
                   action={auction.deal ? (

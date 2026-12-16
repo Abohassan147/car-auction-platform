@@ -8,7 +8,15 @@
 set -euo pipefail
 
 cd "$(dirname "$0")"
-set -a; . ./.env; set +a
+# Reads the settings this script needs from .env without running the file as a
+# shell script: a line such as EMAIL_FROM_NAME=Market Auction is valid for Docker
+# Compose but stops a shell that sources it.
+env_value() { sed -n "s/^$1=//p" .env | tail -n 1 | sed -e 's/^"\(.*\)"$/\1/' -e "s/^'\(.*\)'$/\1/"; }
+POSTGRES_USER="$(env_value POSTGRES_USER)"
+POSTGRES_DB="$(env_value POSTGRES_DB)"
+: "${POSTGRES_USER:?POSTGRES_USER is not set in deploy/.env}"
+: "${POSTGRES_DB:?POSTGRES_DB is not set in deploy/.env}"
+BACKUP_DIR="${BACKUP_DIR:-$(env_value BACKUP_DIR)}"
 
 BACKUP_DIR="${BACKUP_DIR:-/var/backups/market-auction}"
 file="${1:-$(ls -1t "$BACKUP_DIR"/auction-*.dump | head -n 1)}"

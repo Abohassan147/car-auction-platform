@@ -14,6 +14,10 @@ import { formatDateTime } from '../utils/formatTime';
 
 const SWIPE_THRESHOLD = 60;
 const AUTO_SLIDE_INTERVAL = 5200;
+/** Shown when there is no auction to feature. Licence: public/demo-cars/CREDITS.md. */
+const WELCOME_PHOTO = '/demo-cars/porsche-911-gt3.jpg';
+/** The site's own hero art, one cut per screen shape. Used when the files exist in public/. */
+const WELCOME_ART = { phone: '/hero-phone.webp', desktop: '/hero-desktop.webp' };
 export default function HeroAuctionSlider({ auctions = [] }) {
   const { t, i18n } = useTranslation();
   const slides = useMemo(() => {
@@ -43,7 +47,13 @@ export default function HeroAuctionSlider({ auctions = [] }) {
   const [direction, setDirection] = useState(0);
   const [brokenSlideIds, setBrokenSlideIds] = useState(() => new Set());
   const hasSlides = slides.length > 0;
+  const [ownArt, setOwnArt] = useState(true);
   const intervalRef = useRef(null);
+  // Moving content must be stoppable. It also never starts for a visitor whose system
+  // asks for reduced motion.
+  const [paused, setPaused] = useState(
+    () => typeof window !== 'undefined' && Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+  );
 
   useEffect(() => {
     if (!hasSlides) return undefined;
@@ -59,13 +69,13 @@ export default function HeroAuctionSlider({ auctions = [] }) {
       clearInterval(intervalRef.current);
       intervalRef.current = null;
     }
-    if (slides.length >= 2) {
+    if (slides.length >= 2 && !paused) {
       intervalRef.current = setInterval(() => {
         setDirection(1);
         setIdx((i) => (i + 1) % slides.length);
       }, AUTO_SLIDE_INTERVAL);
     }
-  }, [slides.length]);
+  }, [slides.length, paused]);
 
   // Set up auto-slide timer initially
   useEffect(() => {
@@ -107,12 +117,55 @@ export default function HeroAuctionSlider({ auctions = [] }) {
   };
 
   if (!hasSlides) {
+    // Nothing to show yet: say what the site is and where to go, instead of an empty frame.
     return (
-      <div className="relative w-full max-w-full min-w-0 h-[420px] md:h-[520px] overflow-hidden rounded-3xl border border-white/10 bg-slate-900 shadow-2xl flex items-center justify-center">
-        <div className="text-center px-6">
-          <p className="text-xs uppercase tracking-[0.35em] text-slate-400">{t('home.liveAuctions')}</p>
-          <p className="text-2xl font-semibold text-white mt-3">{t('heroSlider.noAuctions')}</p>
-          <p className="text-sm text-slate-400 mt-2">{t('heroSlider.checkBackSoon')}</p>
+      <div className="relative w-full max-w-full min-w-0 overflow-hidden rounded-3xl border border-white/10 bg-slate-950 shadow-2xl md:min-h-[460px] md:flex md:items-center">
+        {/* A real car first: on a phone the photo sits above the words, on a desktop behind them. */}
+        <div className="relative h-52 sm:h-64 md:absolute md:inset-0 md:h-full">
+          {ownArt ? (
+            <picture>
+              <source media="(min-width: 768px)" srcSet={WELCOME_ART.desktop} />
+              {/* Mirrored right-to-left on a desktop, so the car stays clear of the words. */}
+              <img
+                src={WELCOME_ART.phone}
+                alt=""
+                aria-hidden="true"
+                className="h-full w-full object-cover object-center rtl:md:-scale-x-100"
+                draggable={false}
+                onError={() => setOwnArt(false)}
+              />
+            </picture>
+          ) : (
+            <img src={WELCOME_PHOTO} alt="" aria-hidden="true" className="h-full w-full object-cover object-center" draggable={false} />
+          )}
+          <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent md:bg-gradient-to-r md:from-slate-950 md:via-slate-950/85 md:to-slate-950/10 rtl:md:bg-gradient-to-l" />
+        </div>
+        <div className="relative max-w-xl space-y-5 px-5 pb-8 pt-2 sm:px-10 md:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-cyan-200">{t('home.pageHeading')}</p>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold leading-tight text-white break-words">{t('heroSlider.welcomeTitle')}</h2>
+          <p className="text-base text-slate-300 break-words">{t('heroSlider.welcomeText')}</p>
+          <div className="flex flex-wrap gap-3">
+            <Link
+              to="/auctions"
+              className="inline-flex min-h-tap items-center px-5 py-3 rounded-full bg-gradient-to-r from-cyan-700 to-indigo-600 text-white font-semibold shadow-lg"
+            >
+              {t('howItWorks.cta.browse')}
+            </Link>
+            <Link
+              to="/auctions/new"
+              className="inline-flex min-h-tap items-center px-5 py-3 rounded-full border border-white/25 bg-white/5 text-white font-semibold"
+            >
+              {t('howItWorks.cta.sell')}
+            </Link>
+          </div>
+          <ul role="list" className="flex flex-wrap gap-2 pt-1">
+            {['find', 'bid', 'complete'].map((step) => (
+              <li key={step} className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs text-slate-200">
+                <span aria-hidden="true" className="text-cyan-300">✓</span>
+                {t(`home.howItWorks.steps.${step}.title`)}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     );
@@ -218,7 +271,7 @@ export default function HeroAuctionSlider({ auctions = [] }) {
                 <Link
                   to={active.href}
                   onClick={(e) => e.stopPropagation()}
-                  className="inline-flex w-fit items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-cyan-500 to-indigo-500 text-white font-semibold shadow-lg hover:shadow-xl transition"
+                  className="inline-flex w-fit items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-cyan-700 to-indigo-600 text-white font-semibold shadow-lg hover:shadow-xl transition"
                 >
                   {t('heroSlider.viewAuction')}
                 </Link>
@@ -237,8 +290,23 @@ export default function HeroAuctionSlider({ auctions = [] }) {
       </AnimatePresence>
 
       <div className="absolute top-4 left-1/2 -translate-x-1/2 flex gap-2">
+        {slides.length >= 2 && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setPaused((value) => !value);
+            }}
+            aria-pressed={paused}
+            aria-label={t(paused ? 'heroSlider.play' : 'heroSlider.pause')}
+            className="min-h-tap min-w-tap -my-3 flex items-center justify-center text-white/80 hover:text-white text-xs"
+          >
+            <span aria-hidden="true">{paused ? '▶' : '❚❚'}</span>
+          </button>
+        )}
         {slides.map((slide, i) => (
           <button
+            type="button"
             key={slide.id || i}
             onClick={(e) => {
               e.stopPropagation();
@@ -246,8 +314,15 @@ export default function HeroAuctionSlider({ auctions = [] }) {
               setIdx(i);
               resetTimer(); // Reset timer after clicking on indicator
             }}
-            className={`h-1.5 rounded-full transition-all duration-300 ${i === idx ? 'w-10 bg-white' : 'w-3 bg-white/40 hover:bg-white/70'}`}
-          />
+            aria-label={t('heroSlider.goToSlide', { number: i + 1, total: slides.length })}
+            aria-current={i === idx ? 'true' : undefined}
+            className="group -my-3 py-3"
+          >
+            {/* The bar is 6px tall; the button around it is tall enough to press. */}
+            <span
+              className={`block h-1.5 rounded-full transition-all duration-300 ${i === idx ? 'w-10 bg-white' : 'w-3 bg-white/40 group-hover:bg-white/70'}`}
+            />
+          </button>
         ))}
       </div>
     </div>

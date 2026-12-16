@@ -30,8 +30,7 @@ import {
   sendDueNotifications,
   type NotifierDeps,
 } from '../modules/notifications/queue.ts';
-import { deleteOldTraces } from '../modules/risk/traces.ts';
-import { deleteReviewedDocuments } from '../modules/verification/routes.ts';
+import { runRetention } from '../modules/retention/job.ts';
 import { deletePublishedEvents } from '../realtime/outboxPublisher.ts';
 import { deleteOldApiLogs } from '../services/apiLog.ts';
 import type { PaymentProvider } from '../services/payments.ts';
@@ -45,7 +44,7 @@ export interface Task {
    * The answer can only shorten the pause, never lengthen it.
    */
   nextDueInMs?: () => Promise<number | null>;
-  run: () => Promise<unknown>;
+  run: (log: FastifyBaseLogger) => Promise<unknown>;
 }
 
 /** A timer that fires a hair early would find nothing due yet; never spin faster than this. */
@@ -101,6 +100,11 @@ export function defaultTasks(
       },
     },
     {
+      name: 'retention',
+      everyMs: 24 * 60 * 60_000,
+      run: (log) => runRetention(db, uploads?.storage ?? null, log),
+    },
+    {
       name: 'cleanup',
       everyMs: 10 * 60_000,
       run: async () => {
@@ -109,12 +113,10 @@ export function defaultTasks(
         await deleteStaleCodes(db);
         await deleteExpiredThrottles(db);
         await deletePublishedEvents(db);
-        await deleteOldTraces(db);
         await deleteOldApiLogs(db);
         await deleteOldNotifications(db);
         if (uploads) {
           await deleteUnattachedUploads(uploads);
-          await deleteReviewedDocuments(uploads);
         }
       },
     },
@@ -135,7 +137,7 @@ export function startScheduler(tasks: Task[], log: FastifyBaseLogger): () => Pro
     const cycle: Promise<void> = (async () => {
       let pause = task.everyMs;
       try {
-        await task.run();
+        await task.run(log);
         if (task.nextDueInMs) pause = pauseBeforeNextRun(task.everyMs, await task.nextDueInMs());
       } catch (error) {
         log.error({ err: error, task: task.name }, 'scheduled task failed');

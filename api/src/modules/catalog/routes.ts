@@ -18,7 +18,7 @@ import {
 } from '@shared';
 import { categories, type Category } from '../../db/schema.ts';
 import { AppError, isUniqueViolation } from '../../http/errors.ts';
-import { limit, requireRole } from '../../http/security.ts';
+import { limit, requireOwner } from '../../http/security.ts';
 import { parse, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
 import type { MarketContext } from '../context.ts';
@@ -87,7 +87,7 @@ export function catalogRoutes(ctx: MarketContext) {
     });
 
     app.post('/categories', async (request, reply) => {
-      requireRole(request, 'admin');
+      requireOwner(request);
       const [category] = await db
         .insert(categories)
         .values(parse(categoryBody, request.body))
@@ -102,7 +102,7 @@ export function catalogRoutes(ctx: MarketContext) {
     });
 
     app.put('/categories/:id', async (request) => {
-      requireRole(request, 'admin');
+      requireOwner(request);
       const { id } = parse(params, request.params);
       const [category] = await db
         .update(categories)
@@ -116,7 +116,7 @@ export function catalogRoutes(ctx: MarketContext) {
     });
 
     app.delete('/categories/:id', async (request) => {
-      requireRole(request, 'admin');
+      requireOwner(request);
       const { id } = parse(params, request.params);
       const deleted = await db
         .delete(categories)

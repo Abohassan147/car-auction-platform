@@ -22,6 +22,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core';
 import { AUCTION_STATUSES, CAR_STATUSES, DEAL_STATUSES, SUPPORTED_LANGUAGES, USER_ROLES, USER_STATUSES } from '@shared';
+import type { AdminLevel, CommissionRule, DepositTier } from '@shared';
 
 export const userRole = pgEnum('user_role', USER_ROLES);
 export const userStatus = pgEnum('user_status', USER_STATUSES);
@@ -69,6 +70,8 @@ export const users = pgTable(
     isPhoneVerified: boolean('is_phone_verified').notNull().default(false),
     preferredLanguage: languageCode('preferred_language').notNull().default('he'),
     role: userRole('role').notNull().default('user'),
+    /** Read only for an administrator: see ADMIN_LEVELS. Every existing one is an owner. */
+    adminLevel: text('admin_level').$type<AdminLevel>().notNull().default('owner'),
     status: userStatus('status').notNull().default('ACTIVE'),
     statusReason: text('status_reason'),
     passwordHash: text('password_hash'),
@@ -254,6 +257,33 @@ export const bids = pgTable(
 );
 
 /**
+ * Bids taken out of an auction after the fact, because the account that placed them
+ * was banned. They are moved here whole, with why and when, and removed from `bids`,
+ * so that the price, the count, the history and the winner are worked out without
+ * them everywhere at once. `bid_events` still holds the record of each being placed.
+ */
+export const voidedBids = pgTable(
+  'voided_bids',
+  {
+    /** The id the bid had. */
+    id: uuid('id').primaryKey(),
+    auctionId: uuid('auction_id')
+      .notNull()
+      .references(() => auctions.id),
+    userId: uuid('user_id')
+      .notNull()
+      .references(() => users.id),
+    amountAgorot: agorot('amount_agorot').notNull(),
+    source: bidSource('source').notNull(),
+    /** When it was placed. */
+    placedAt: timestamptz('placed_at').notNull(),
+    voidedAt: timestamptz('voided_at').notNull().defaultNow(),
+    reason: text('reason').notNull(),
+  },
+  (t) => [index('voided_bids_auction_id_idx').on(t.auctionId), index('voided_bids_user_id_idx').on(t.userId)]
+);
+
+/**
  * The most a bidder is willing to pay on an auction. The system bids for them, one
  * step at a time, whenever someone else bids below this ceiling. Never shown to anyone
  * but the bidder.
@@ -294,6 +324,10 @@ export const watchlistItems = pgTable(
 );
 
 /** What an administrator did, to what, and from where. Written with the action itself. */
+/**
+ * What administrators did, and from where. Append-only: a database trigger (custom
+ * migration 0012) refuses UPDATE and DELETE.
+ */
 export const adminAuditLog = pgTable(
   'admin_audit_log',
   {
@@ -477,7 +511,12 @@ export const systemConfig = pgTable(
 
 /* ---------- risk engine ---------- */
 
-export const TRACE_KINDS = ['ip', 'device'] as const;
+/**
+ * ip, device: where an account was seen from. business: the registration or trade
+ * licence number a dealer gave. document: the fingerprint of a file sent in to prove
+ * who the account belongs to.
+ */
+export const TRACE_KINDS = ['ip', 'device', 'business', 'document'] as const;
 export type TraceKind = (typeof TRACE_KINDS)[number];
 export const traceKind = pgEnum('trace_kind', TRACE_KINDS);
 
@@ -510,6 +549,8 @@ export const accountTraces = pgTable(
  * SHILL_BIDDING_RISK: a bidder who keeps bidding on one seller's auctions and never wins.
  * SUSPICIOUS_BIDDING_PATTERN: two bidders placed almost all the bids, taking turns.
  * MANY_ACCOUNTS_ONE_DEVICE: several accounts were used from one device.
+ * SHARED_IDENTITY: several accounts gave the same business number or sent in the same
+ * identity document.
  */
 export const FRAUD_SIGNAL_TYPES = [
   'SELLER_BIDDER_LINK',
@@ -517,6 +558,7 @@ export const FRAUD_SIGNAL_TYPES = [
   'SHILL_BIDDING_RISK',
   'SUSPICIOUS_BIDDING_PATTERN',
   'MANY_ACCOUNTS_ONE_DEVICE',
+  'SHARED_IDENTITY',
 ] as const;
 export type FraudSignalType = (typeof FRAUD_SIGNAL_TYPES)[number];
 export const fraudSignalType = pgEnum('fraud_signal_type', FRAUD_SIGNAL_TYPES);
@@ -670,6 +712,14 @@ export const depositHolds = pgTable(
  * disputed: one side reported the other; an administrator decides. completed: the car
  * changed hands. cancelled: it did not. declined: an offer nobody took.
  */
+/** The fee rules a sale was made under. See modules/money/terms.ts. */
+export interface DealTerms {
+  enabled: boolean;
+  buyerCommission: CommissionRule;
+  sellerCommission: CommissionRule;
+  depositTiers: DepositTier[];
+}
+
 export const DEAL_STATES = ['offered', 'pending', 'disputed', 'completed', 'cancelled', 'declined'] as const;
 export type DealState = (typeof DEAL_STATES)[number];
 export const dealState = pgEnum('deal_state', DEAL_STATES);
@@ -724,6 +774,11 @@ export const deals = pgTable(
     closedAt: timestamptz('closed_at'),
     resolvedBy: uuid('resolved_by').references(() => users.id),
     resolutionNote: text('resolution_note'),
+    /**
+     * The fee rules in force when the sale was made; a later change of the settings
+     * does not reach back into it. Null on deals opened before this was recorded.
+     */
+    terms: jsonb('terms').$type<DealTerms>(),
     createdAt,
     updatedAt,
   },
@@ -886,6 +941,22 @@ export const uploads = pgTable(
     key: text('key').notNull(),
     contentType: text('content_type').notNull(),
     sizeBytes: integer('size_bytes').notNull(),
+    /**
+     * SHA-256 of the stored file before it is sealed, for the papers that prove who
+     * someone is: the same file sent in from two accounts links them. Null for the rest.
+     */
+    contentHash: text('content_hash'),
+    /**
+     * What was read off the document (its numbers, and whether the identity number checks
+     * out), sealed with the data key. Deleted with the file.
+     */
+    readingSealed: text('reading_sealed'),
+    /**
+     * A keyed fingerprint of the identity number read from the document. The number
+     * itself is only inside `readingSealed`; this lets two accounts with the same number
+     * be found without anyone being able to read it back.
+     */
+    idFingerprint: text('id_fingerprint'),
     /** Null until a listing, ticket, request or deal refers to it. Files nothing refers to are deleted after a day. */
     attachedAt: timestamptz('attached_at'),
     createdAt,

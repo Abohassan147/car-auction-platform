@@ -75,10 +75,41 @@ export function ServerStatusCard({ serverStatus }) {
 }
 
 /** User table with role/status selects and ban/delete actions. */
-export function AdminUsersTable({ users, onUpdate, onDelete }) {
+/** Why an auction is held, when it was not an administrator's own decision. */
+const SUSPENSION_LABELS = {
+  PENDING_REVIEW: 'admin.auctions.awaitingReview',
+  RISK_HOLD: 'admin.auctions.riskHold',
+};
+
+/** What the suspend button of an auction row does: approve a new listing, resume, or suspend. */
+const suspendLabel = (auction) =>
+  !auction.isSuspended
+    ? 'admin.auctions.suspend'
+    : auction.suspensionReason === 'PENDING_REVIEW'
+      ? 'admin.auctions.approve'
+      : 'admin.auctions.resume';
+
+export function AdminUsersTable({ users, onUpdate, onDelete, onSetLevel, owner = true, selfId }) {
   const { t } = useTranslation();
   const [confirmId, setConfirmId] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  // A role or status picked in a row waits here until the administrator confirms it:
+  // one slip of the mouse should not ban an account or hand out administrator rights.
+  const [pendingChange, setPendingChange] = useState(null);
+  const [changing, setChanging] = useState(false);
+  const ask = (id, patch) => {
+    setConfirmId(null);
+    setPendingChange({ id, patch });
+  };
+  const applyChange = async () => {
+    setChanging(true);
+    try {
+      await onUpdate(pendingChange.id, pendingChange.patch);
+    } finally {
+      setChanging(false);
+      setPendingChange(null);
+    }
+  };
 
   // The request is the one the button always sent; only the question moved into the row.
   const remove = async (id) => {
@@ -121,17 +152,36 @@ export function AdminUsersTable({ users, onUpdate, onDelete }) {
                     <td className="px-3 py-2">
                       <select
                         value={u.role}
-                        onChange={(e) => onUpdate(u._id, { role: e.target.value })}
+                        onChange={(e) => ask(u._id, { role: e.target.value })}
                         aria-label={t('a11y.pages.admin.users.roleOf', { name })}
                         className={ROW_SELECT}
+                        // Who is an administrator or a dealer is decided by an owner.
+                        disabled={!owner}
                       >
                         {USER_ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
                       </select>
+                      {u.role === 'admin' && (
+                        owner && u._id !== selfId ? (
+                          <select
+                            value={u.adminLevel || 'owner'}
+                            onChange={(e) => onSetLevel?.(u._id, e.target.value)}
+                            aria-label={t('a11y.pages.admin.users.levelOf', { name })}
+                            className={`${ROW_SELECT} mt-1`}
+                          >
+                            <option value="owner">{t('admin.users.levelOwner')}</option>
+                            <option value="staff">{t('admin.users.levelStaff')}</option>
+                          </select>
+                        ) : (
+                          <div className="mt-1 text-[11px] text-slate-600">
+                            {t(u.adminLevel === 'staff' ? 'admin.users.levelStaff' : 'admin.users.levelOwner')}
+                          </div>
+                        )
+                      )}
                     </td>
                     <td className="px-3 py-2">
                       <select
                         value={status}
-                        onChange={(e) => onUpdate(u._id, { status: e.target.value })}
+                        onChange={(e) => ask(u._id, { status: e.target.value })}
                         aria-label={t('a11y.pages.admin.users.statusOf', { name })}
                         className={ROW_SELECT}
                       >
@@ -141,24 +191,47 @@ export function AdminUsersTable({ users, onUpdate, onDelete }) {
                     <td className="px-3 py-2 space-x-2 rtl:space-x-reverse">
                       <button
                         type="button"
-                        onClick={() => onUpdate(u._id, { status: isBanned ? 'ACTIVE' : 'BANNED' })}
+                        onClick={() => ask(u._id, { status: isBanned ? 'ACTIVE' : 'BANNED' })}
                         aria-label={t(isBanned ? 'a11y.pages.admin.users.unban' : 'a11y.pages.admin.users.ban', { name })}
                         className={`${ROW_ACTION} font-semibold ${isBanned ? 'text-emerald-700' : 'text-red-600'}`}
                       >
                         {isBanned ? t('admin.users.unban') : t('admin.users.ban')}
                       </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmId(confirmId === u._id ? null : u._id)}
-                        disabled={deleting}
-                        aria-expanded={confirmId === u._id}
-                        aria-label={t('a11y.pages.admin.users.delete', { name })}
-                        className={`${ROW_ACTION} text-slate-600 disabled:opacity-60`}
-                      >
-                        {t('common.delete')}
-                      </button>
+                      {owner && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setPendingChange(null);
+                            setConfirmId(confirmId === u._id ? null : u._id);
+                          }}
+                          disabled={deleting}
+                          aria-expanded={confirmId === u._id}
+                          aria-label={t('a11y.pages.admin.users.delete', { name })}
+                          className={`${ROW_ACTION} text-slate-600 disabled:opacity-60`}
+                        >
+                          {t('common.delete')}
+                        </button>
+                      )}
                     </td>
                   </tr>
+                  {pendingChange?.id === u._id && (
+                    <tr className="border-b last:border-0">
+                      <td colSpan={5} className="px-3 py-2">
+                        <InlineConfirm
+                          title={t('a11y.pages.admin.users.changeTitle', {
+                            name,
+                            value: pendingChange.patch.role || pendingChange.patch.status,
+                          })}
+                          body={t(pendingChange.patch.role ? 'a11y.pages.admin.users.changeRoleBody' : 'a11y.pages.admin.users.changeStatusBody')}
+                          confirmLabel={t('a11y.pages.admin.users.changeYes')}
+                          busy={changing}
+                          tone={pendingChange.patch.status === 'ACTIVE' ? 'neutral' : 'danger'}
+                          onConfirm={applyChange}
+                          onCancel={() => setPendingChange(null)}
+                        />
+                      </td>
+                    </tr>
+                  )}
                   {confirmId === u._id && (
                     <tr className="border-b last:border-0">
                       <td colSpan={5} className="px-3 py-2">
@@ -184,7 +257,7 @@ export function AdminUsersTable({ users, onUpdate, onDelete }) {
 }
 
 /** Auction table with suspend/resume and delete. */
-export function AdminAuctionsTable({ auctions, liveCount, onSuspend, onDelete }) {
+export function AdminAuctionsTable({ auctions, liveCount, onSuspend, onDelete, owner = true }) {
   const { t, i18n } = useTranslation();
   const [confirmId, setConfirmId] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -229,7 +302,11 @@ export function AdminAuctionsTable({ auctions, liveCount, onSuspend, onDelete })
                     <td className="px-3 py-2 font-semibold">{title}</td>
                     <td className="px-3 py-2">
                       <AdminStatusPill value={a.isSuspended ? 'paused' : a.status} />
-                      {a.isSuspended && <div className="text-[11px] text-amber-700">{t('admin.auctions.suspended')}</div>}
+                      {a.isSuspended && (
+                        <div className="text-[11px] text-amber-700">
+                          {t(SUSPENSION_LABELS[a.suspensionReason] || 'admin.auctions.suspended')}
+                        </div>
+                      )}
                     </td>
                     <td className="px-3 py-2 text-table-muted">{formatMoney(a.currentPrice || a.startPrice)}</td>
                     <td className="px-3 py-2 text-table-muted text-xs">{formatDateTime(a.endsAt, i18n.language)}</td>
@@ -241,22 +318,24 @@ export function AdminAuctionsTable({ auctions, liveCount, onSuspend, onDelete })
                           <button
                             type="button"
                             onClick={() => onSuspend(a._id, !a.isSuspended)}
-                            aria-label={actionOn(a.isSuspended ? t('admin.auctions.resume') : t('admin.auctions.suspend'), title)}
-                            className={`${ROW_ACTION} font-semibold text-amber-700`}
+                            aria-label={actionOn(t(suspendLabel(a)), title)}
+                            className={`${ROW_ACTION} font-semibold ${a.suspensionReason === 'PENDING_REVIEW' ? 'text-emerald-700' : 'text-amber-700'}`}
                           >
-                            {a.isSuspended ? t('admin.auctions.resume') : t('admin.auctions.suspend')}
+                            {t(suspendLabel(a))}
                           </button>
                         )}
-                        <button
-                          type="button"
-                          onClick={() => setConfirmId(confirmId === a._id ? null : a._id)}
-                          disabled={deleting}
-                          aria-expanded={confirmId === a._id}
-                          aria-label={actionOn(t('admin.auctions.delete'), title)}
-                          className={`${ROW_ACTION} font-semibold text-red-600 disabled:opacity-60`}
-                        >
-                          {t('admin.auctions.delete')}
-                        </button>
+                        {owner && (
+                          <button
+                            type="button"
+                            onClick={() => setConfirmId(confirmId === a._id ? null : a._id)}
+                            disabled={deleting}
+                            aria-expanded={confirmId === a._id}
+                            aria-label={actionOn(t('admin.auctions.delete'), title)}
+                            className={`${ROW_ACTION} font-semibold text-red-600 disabled:opacity-60`}
+                          >
+                            {t('admin.auctions.delete')}
+                          </button>
+                        )}
                       </div>
                     </td>
                   </tr>

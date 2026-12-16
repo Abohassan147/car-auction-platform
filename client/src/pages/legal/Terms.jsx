@@ -3,8 +3,6 @@ import LegalPage from './LegalPage';
 
 /** Paragraphs, one per key. */
 const p = (...keys) => keys.map((key) => ({ type: 'p', key }));
-/** Wording that only the site's legal counsel can supply. */
-const counsel = (key) => ({ type: 'pending', key });
 
 /** Amounts are never written into the terms: this is where the current ones are shown. */
 const FEES_LINK = { type: 'link', to: '/how-it-works', label: 'legal.common.feesLink' };
@@ -13,8 +11,7 @@ const SUPPORT_LINK = { type: 'link', to: '/contact-support', label: 'legal.commo
 
 /**
  * The sections of the terms, in order. The wording of each block is
- * `legal.terms.<section>.<key>`. The last sections before the contact details hold
- * nothing but a placeholder: their content is legal counsel's to write.
+ * `legal.terms.<section>.<key>`.
  */
 const SECTIONS = [
   {
@@ -27,7 +24,7 @@ const SECTIONS = [
   },
   {
     id: 'accounts',
-    blocks: [...p('register', 'verify', 'signIn', 'session', 'yourDuties'), counsel('eligibility')],
+    blocks: p('register', 'verify', 'signIn', 'session', 'yourDuties', 'eligibility'),
   },
   {
     id: 'listing',
@@ -92,13 +89,13 @@ const SECTIONS = [
   },
   {
     id: 'content',
-    blocks: [...p('what', 'public', 'private', 'duties', 'removal'), counsel('licence')],
+    blocks: p('what', 'public', 'private', 'duties', 'removal', 'licence'),
   },
-  { id: 'changes', blocks: [...p('text'), counsel('notice')] },
-  { id: 'liability', blocks: [counsel('pending')] },
-  { id: 'consumer', blocks: [counsel('pending')] },
-  { id: 'law', blocks: [counsel('pending')] },
-  { id: 'licence', blocks: [counsel('pending')] },
+  { id: 'changes', blocks: p('text', 'notice') },
+  { id: 'liability', blocks: p('platform', 'cars', 'service', 'cap', 'keep') },
+  { id: 'consumer', blocks: p('free', 'fees', 'how', 'dealer', 'keep') },
+  { id: 'law', blocks: p('law', 'courts') },
+  { id: 'licence', blocks: p('marketplace', 'dealers') },
   {
     id: 'contact',
     blocks: [...p('intro'), { type: 'details', rows: ['email', 'phone'] }, ...p('support'), SUPPORT_LINK],
@@ -108,7 +105,8 @@ const SECTIONS = [
 /**
  * Terms of use (route: /terms, public). A draft that describes what the site does:
  * the auction, the deposit and the fees, the deal after an auction and what happens
- * when a side backs out. What needs a lawyer's wording is left as a marked placeholder.
+ * when a side backs out, liability, cancellation and the governing law. The text was
+ * not written by a lawyer: the page says so until VITE_LEGAL_REVIEWED is set.
  */
 export default function Terms() {
   return <LegalPage page="terms" sections={SECTIONS} />;

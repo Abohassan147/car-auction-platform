@@ -1,7 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
 import { backend } from '../services/backend';
 import AuctionCard from '../components/AuctionCard';
 import SectionTag from '../components/SectionTag';
@@ -14,7 +13,7 @@ import useAuctionFilters from '../hooks/useAuctionFilters';
 import { deriveState } from '../utils/auctionStatus';
 import { getErrorMessage } from '../utils/errorHandler';
 import { idOf } from '../utils/ids';
-import usePageTitle from '../hooks/usePageTitle';
+import usePageTitle, { usePageDescription } from '../hooks/usePageTitle';
 
 const PAGE_LIMIT = 24;
 const BLOCKED_STATUSES = ['cancelled', 'draft'];
@@ -61,6 +60,7 @@ export default function Auctions() {
   const requestSeq = useRef(0);
   const pageTitle = t(TITLE_KEYS[filters.status] || 'auctions.exploreAuctions');
   usePageTitle(pageTitle);
+  usePageDescription(t('auctions.metaDescription'));
 
   const filteredItems = useMemo(() => filterByStatus(items, filters.status), [filters.status, items]);
 
@@ -183,16 +183,9 @@ export default function Auctions() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
             {filteredItems.map((a, idx) => (
-              <motion.div
-                key={idOf(a)}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ delay: idx * 0.08, duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="border-animated rounded-2xl h-full"
-              >
-                <AuctionCard auction={a} action={renderWatchAction(a)} onClick={() => navigate(`/auctions/${idOf(a)}`)} />
-              </motion.div>
+              <div key={idOf(a)} className="border-animated rounded-2xl h-full min-w-0">
+                <AuctionCard index={idx} auction={a} action={renderWatchAction(a)} onClick={() => navigate(`/auctions/${idOf(a)}`)} />
+              </div>
             ))}
           </div>
         )}

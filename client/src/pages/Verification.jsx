@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import SectionTag from '../components/SectionTag';
+import DocumentScanner from '../components/scanner/DocumentScanner';
 import { useRealtimeEvent } from '../hooks/useRealtime';
 import { backend } from '../services/backend';
 import { getErrorCode, getErrorMessage } from '../utils/errorHandler';
@@ -89,11 +90,18 @@ function RequestForm({ kind, onSent, onStale }) {
   };
   // Files already sent, so that trying again after a failure does not upload them twice.
   const uploaded = useRef(new Map());
+  const [scanning, setScanning] = useState(false);
+  const fileInput = useRef(null);
 
   const addFiles = (e) => {
     const picked = Array.from(e.target.files || []);
     // So that picking the same file again after removing it is noticed.
     e.target.value = '';
+    addPicked(picked);
+  };
+
+  /** Adds files from the file chooser, or a picture from the camera, with the same checks. */
+  const addPicked = (picked) => {
     if (!picked.length) return;
     const next = [...files];
     let problem = '';
@@ -225,6 +233,20 @@ function RequestForm({ kind, onSent, onStale }) {
           </ul>
         )}
         {files.length < MAX_FILES && (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => setScanning(true)}
+            className="me-2 inline-flex min-h-tap items-center gap-2 rounded-xl bg-cyan-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-cyan-800 disabled:opacity-60"
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M4 8h3l2-3h6l2 3h3v11H4z" />
+              <circle cx="12" cy="13" r="3.5" />
+            </svg>
+            {t('scanner.open')}
+          </button>
+        )}
+        {files.length < MAX_FILES && (
           <label
             className={`inline-flex items-center rounded-xl border border-white/15 px-4 py-2.5 text-sm font-semibold text-slate-100 hover:bg-white/10 focus-within:ring-2 focus-within:ring-cyan-400 ${
               busy ? 'pointer-events-none opacity-60' : 'cursor-pointer'
@@ -236,6 +258,7 @@ function RequestForm({ kind, onSent, onStale }) {
               multiple
               accept={FILE_TYPES.join(',')}
               className="sr-only"
+              ref={fileInput}
               onChange={addFiles}
               disabled={busy}
               aria-invalid={errorField === 'files' ? 'true' : undefined}
@@ -243,6 +266,13 @@ function RequestForm({ kind, onSent, onStale }) {
             />
           </label>
         )}
+        <DocumentScanner
+          open={scanning}
+          shape={kind === 'identity' ? 'card' : 'page'}
+          onCapture={(file) => addPicked([file])}
+          onClose={() => setScanning(false)}
+          onUseFile={() => fileInput.current?.click()}
+        />
       </div>
 
       {error && <div id={`${uid}-error`} role="alert" className={ERROR_BOX}>{error}</div>}

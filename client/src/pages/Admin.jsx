@@ -36,6 +36,9 @@ import {
  * notice points to the account page. When the signed-in user is read again after they
  * turn it on, the dashboard mounts and loads without a reload.
  */
+/** Sections only an administrator with full access sees: they read or change what staff may not. */
+const OWNER_SECTIONS = ['money', 'logs', 'settings', 'reports'];
+
 export default function Admin() {
   const { user } = useAuth();
   if (user?.role === 'admin' && user.twoFactorRequired) return <TwoFactorSetupNotice />;
@@ -63,7 +66,7 @@ function AdminDashboard() {
     { id: 'logs', label: t('admin.nav.logs') },
     { id: 'settings', label: t('admin.nav.settings') },
     { id: 'reports', label: t('admin.nav.reports') },
-  ], [t]);
+  ].filter((item) => dash.isOwner || !OWNER_SECTIONS.includes(item.id)), [t, dash.isOwner]);
 
   useEffect(() => {
     if (!navItems.some((item) => item.id === activeSection)) setActiveSection(navItems[0].id);
@@ -94,7 +97,7 @@ function AdminDashboard() {
       <div className="w-full max-w-full min-w-0 lg:max-w-7xl mx-auto py-8 px-4 md:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[240px,1fr] gap-4 sm:gap-6">
         <aside className="surface-card rounded-2xl shadow-sm border border-slate-100 p-4 h-fit sticky top-4 w-full lg:w-auto">
           <div className="text-lg font-bold mb-2">{t('admin.control')}</div>
-          <div className="text-xs text-slate-600 mb-4">{t('admin.role')}: {dash.user.role}</div>
+          <div className="text-xs text-slate-600 mb-4">{t('admin.role')}: {dash.user.role}{dash.isOwner ? '' : ` (${t('admin.users.levelStaff')})`}</div>
           <nav aria-label={t('a11y.pages.admin.sectionsNav')} className="space-y-1">
             {navItems.map((item) => (
               <button
@@ -125,9 +128,9 @@ function AdminDashboard() {
                 <button type="button" onClick={dash.load} className="min-h-tap px-4 py-2 rounded-xl border border-white/60 text-white font-semibold hover:bg-white/10">
                   {t('common.refresh')}
                 </button>
-                <button type="button" onClick={paused ? dash.actions.resumeAll : dash.actions.pauseAll} className="min-h-tap px-4 py-2 rounded-xl bg-white text-indigo-700 font-semibold shadow">
+                {dash.isOwner && <button type="button" onClick={paused ? dash.actions.resumeAll : dash.actions.pauseAll} className="min-h-tap px-4 py-2 rounded-xl bg-white text-indigo-700 font-semibold shadow">
                   {paused ? t('admin.actions.resumeAuctions') : t('admin.actions.pauseAllAuctions')}
-                </button>
+                </button>}
               </div>
             </div>
           </motion.div>
@@ -138,11 +141,18 @@ function AdminDashboard() {
 
           <OverviewCards cards={dash.overviewCards} />
           <ServerStatusCard serverStatus={dash.serverStatus} />
-          <AdminUsersTable users={dash.users} onUpdate={dash.actions.updateUser} onDelete={dash.actions.deleteUser} />
+          <AdminUsersTable
+            users={dash.users}
+            onUpdate={dash.actions.updateUser}
+            onDelete={dash.actions.deleteUser}
+            onSetLevel={dash.actions.setAdminLevel}
+            owner={dash.isOwner}
+            selfId={dash.user.id}
+          />
           <AdminRisk />
           <AdminDeals />
-          <AdminVerification />
-          <AdminMoney />
+          <AdminVerification canChangeSettings={dash.isOwner} />
+          {dash.isOwner && <AdminMoney />}
 
           <AdminSection
             id="tickets"
@@ -161,19 +171,27 @@ function AdminDashboard() {
             />
           </AdminSection>
 
-          <AdminAuctionsTable auctions={dash.auctions} liveCount={liveCount} onSuspend={dash.actions.suspendAuction} onDelete={dash.actions.deleteAuction} />
-          <AdminLogs auditLogs={dash.auditLogs} apiLogs={dash.apiLogs} formatTargetType={dash.formatTargetType} />
-          <AdminSettings config={dash.config} setConfig={dash.setConfig} onSave={dash.actions.saveConfig} />
-          <AdminReports
-            auditLogs={dash.auditLogs}
-            apiLogs={dash.apiLogs}
+          <AdminAuctionsTable
+            auctions={dash.auctions}
             liveCount={liveCount}
-            selectedReport={dash.selectedReport}
-            onSelect={dash.setSelectedReport}
-            details={dash.reportDetails}
-            onClear={dash.clearSelectedReport}
-            onRefresh={dash.load}
+            onSuspend={dash.actions.suspendAuction}
+            onDelete={dash.actions.deleteAuction}
+            owner={dash.isOwner}
           />
+          {dash.isOwner && <AdminLogs auditLogs={dash.auditLogs} apiLogs={dash.apiLogs} formatTargetType={dash.formatTargetType} />}
+          {dash.isOwner && <AdminSettings config={dash.config} setConfig={dash.setConfig} onSave={dash.actions.saveConfig} />}
+          {dash.isOwner && (
+            <AdminReports
+              auditLogs={dash.auditLogs}
+              apiLogs={dash.apiLogs}
+              liveCount={liveCount}
+              selectedReport={dash.selectedReport}
+              onSelect={dash.setSelectedReport}
+              details={dash.reportDetails}
+              onClear={dash.clearSelectedReport}
+              onRefresh={dash.load}
+            />
+          )}
         </div>
       </div>
     </section>

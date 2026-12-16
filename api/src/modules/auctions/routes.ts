@@ -1,7 +1,14 @@
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { z } from 'zod';
 import { AUCTION_STATUSES, MAX_BID_AMOUNT, MAX_LISTING_IMAGES, agorotToShekels } from '@shared';
-import { limit, requireRole, requireUser, requireVerifiedTrader } from '../../http/security.ts';
+import {
+  limit,
+  requireCurrentTerms,
+  requireOwner,
+  requireRole,
+  requireUser,
+  requireVerifiedTrader,
+} from '../../http/security.ts';
 import { parse, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
 import { isStorableImageRef } from '../../services/media.ts';
@@ -94,6 +101,7 @@ export function auctionRoutes(ctx: MarketContext) {
 
     app.post('/', limit(10), async (request, reply) => {
       const user = requireVerifiedTrader(request);
+      requireCurrentTerms(request, user);
       const auction = await createAuction(ctx, user, parse(createBody, request.body));
       return reply.status(201).send(auction);
     });
@@ -102,6 +110,7 @@ export function auctionRoutes(ctx: MarketContext) {
 
     app.post('/:id/buy-now', limit(10), async (request, reply) => {
       const user = requireUser(request);
+      requireCurrentTerms(request, user);
       const { id } = parse(params, request.params);
       const result = await buyNow(ctx.db, {
         auctionId: id,
@@ -134,7 +143,8 @@ export function auctionRoutes(ctx: MarketContext) {
     });
 
     app.delete('/:id', limit(10), async (request) => {
-      requireRole(request, 'admin');
+      // Removing an auction for good, bids and all, is not daily work.
+      requireOwner(request);
       const { id } = parse(params, request.params);
       const auction = await deleteAuction(ctx, id);
       await recordAdminAction(ctx.db, request, {

@@ -100,6 +100,34 @@ describe('who is told what', () => {
     expect(plan('auction.closed', { ...closed, status: 'cancelled' })).toEqual([]);
   });
 
+  test('the bidders who did not win are told, and so are the bidders of a cancelled auction', () => {
+    const closed = { auctionId: 'a', winnerUserId: 'w', sellerUserId: 's', loserUserIds: ['x', 'y', 'x', 'w', 's'] };
+    expect(plan('auction.closed', { ...closed, status: 'sold' })).toEqual([
+      'won/email/w',
+      'won/sms/w',
+      'sold/email/s',
+      'lost/email/x',
+      'lost/email/y',
+    ]);
+    // A reserve that was not met: nobody won, and everyone who bid hears it is over.
+    expect(plan('auction.closed', { ...closed, winnerUserId: null, status: 'ended' })).toEqual([
+      'unsold/email/s',
+      'lost/email/x',
+      'lost/email/y',
+      'lost/email/w',
+    ]);
+    expect(plan('auction.cancelled', { auctionId: 'a', sellerUserId: 's', bidderUserIds: ['x', 'y', 's'] })).toEqual([
+      'auction_cancelled/email/x',
+      'auction_cancelled/email/y',
+    ]);
+    expect(plan('auction.cancelled', { auctionId: 'a', sellerUserId: 's' })).toEqual([]);
+    // A new listing an administrator approved, or turned down, is news for its seller.
+    expect(plan('auction.approved', { auctionId: 'a', sellerUserId: 's' })).toEqual(['listing_approved/email/s']);
+    expect(plan('auction.cancelled', { auctionId: 'a', sellerUserId: 's', reviewRejected: true })).toEqual([
+      'listing_rejected/email/s',
+    ]);
+  });
+
   test('a deal tells the people it concerns, and never the one who caused the news', () => {
     const deal = { dealId: 'd', auctionId: 'a', buyerUserId: 'b', sellerUserId: 's' };
     expect(plan('deal.updated', { ...deal, state: 'offered', secondChance: true })).toEqual([
@@ -111,6 +139,13 @@ describe('who is told what', () => {
     ]);
     // The deal that opens when an auction is sold was already announced as "won" and "sold".
     expect(plan('deal.updated', { ...deal, state: 'pending', secondChance: false })).toEqual([]);
+    // One side confirming is news for the other, who has until the deadline to answer.
+    expect(plan('deal.updated', { ...deal, state: 'pending', buyerConfirmed: true })).toEqual([
+      'deal_confirm_waiting/email/s',
+    ]);
+    expect(plan('deal.updated', { ...deal, state: 'pending', sellerConfirmed: true, secondChance: true })).toEqual([
+      'deal_confirm_waiting/email/b',
+    ]);
     expect(plan('deal.updated', { ...deal, state: 'disputed', reportedBy: 'b' })).toEqual(['deal_disputed/email/s']);
     expect(plan('deal.updated', { ...deal, state: 'completed' })).toEqual([
       'deal_completed/email/b',
@@ -130,6 +165,7 @@ describe('who is told what', () => {
       'message/email/r',
     ]);
     expect(plan('ticket.updated', { ticketId: 't', userId: 'u' })).toEqual(['ticket_update/email/u']);
+    expect(plan('fee.failed', { feeId: 'f', userId: 'u' })).toEqual(['fee_failed/email/u']);
     expect(plan('verification.decided', { userId: 'u', status: 'approved' })).toEqual([
       'verification_approved/email/u',
     ]);
@@ -192,8 +228,12 @@ describe('from an event to a message', () => {
 
     h.clearMessages();
     await close();
-    expect(await deliver()).toEqual({ sent: 3, skipped: 0, failed: 0 });
+    expect(await deliver()).toEqual({ sent: 4, skipped: 0, failed: 0 });
     const deal = await latestDeal();
+    // The bidder who was passed hears that it is over, with a link back to the auction.
+    expect(mailTo(alice).map((m) => m.subject)).toEqual(['انتهى مزاد 2019 Toyota Corolla']);
+    expect(mailTo(alice)[0]!.text).toContain(`${h.env.CLIENT_URL}/auctions/${auction.id}`);
+    expect(textsTo(alice)).toHaveLength(0);
     expect(mailTo(bob).map((m) => m.subject)).toEqual(['זכית במכרז על 2019 Toyota Corolla']);
     expect(mailTo(bob)[0]!.text).toContain('₪30,000');
     expect(mailTo(bob)[0]!.text).toContain(`${h.env.CLIENT_URL}/deals/${deal.id}`);
@@ -209,6 +249,7 @@ describe('from an event to a message', () => {
     expect((await database.db.select().from(outbox)).every((event) => event.notifiedAt !== null)).toBe(true);
     const logged = await database.db.select().from(apiLogs);
     expect(logged.map((row) => [row.service, row.status]).sort()).toEqual([
+      ['email', 'success'],
       ['email', 'success'],
       ['email', 'success'],
       ['email', 'success'],
@@ -253,8 +294,11 @@ describe('from an event to a message', () => {
     h.clearMessages();
     await confirmDeal(database.db, offer.id, alice.id);
     await deliver();
-    // One side confirming is not news worth an email, and "accepted" is not repeated.
-    expect(h.emails).toHaveLength(0);
+    // One side confirming is told to the other, who must answer before the deadline;
+    // "accepted" is not repeated.
+    expect(mailTo(seller).map((m) => m.subject)).toEqual(['The other side confirmed the sale of 2019 Toyota Corolla']);
+    expect(mailTo(alice)).toHaveLength(0);
+    h.clearMessages();
     await reportDeal(database.db, offer.id, seller.id, 'The buyer does not answer the phone');
     await deliver();
     expect(h.emails.map((m) => m.to)).toEqual([alice.email]);

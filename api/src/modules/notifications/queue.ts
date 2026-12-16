@@ -48,7 +48,21 @@ export interface NewNotification {
 const id = z.string().min(1);
 const shapes = {
   'bid.placed': z.object({ auctionId: id, leaderUserId: id, previousBidderUserId: id.nullable().optional() }),
-  'auction.closed': z.object({ auctionId: id, status: z.string(), winnerUserId: id.nullable(), sellerUserId: id }),
+  'auction.closed': z.object({
+    auctionId: id,
+    status: z.string(),
+    winnerUserId: id.nullable(),
+    sellerUserId: id,
+    /** Everyone who bid and did not win. Absent on events recorded before this was added. */
+    loserUserIds: z.array(id).optional(),
+  }),
+  'auction.cancelled': z.object({
+    auctionId: id,
+    sellerUserId: id,
+    bidderUserIds: z.array(id).optional(),
+    reviewRejected: z.boolean().optional(),
+  }),
+  'auction.approved': z.object({ auctionId: id, sellerUserId: id }),
   'deal.updated': z.object({
     dealId: id,
     auctionId: id,
@@ -56,11 +70,14 @@ const shapes = {
     buyerUserId: id,
     sellerUserId: id,
     secondChance: z.boolean().optional(),
+    buyerConfirmed: z.boolean().optional(),
+    sellerConfirmed: z.boolean().optional(),
     reportedBy: id.nullable().optional(),
     quiet: z.boolean().optional(),
   }),
   'message.sent': z.object({ dealId: id, auctionId: id, receiverUserId: id }),
   'ticket.updated': z.object({ ticketId: id, userId: id }),
+  'fee.failed': z.object({ feeId: id, userId: id }),
   'verification.decided': z.object({ userId: id, status: z.string() }),
 };
 
@@ -98,7 +115,7 @@ export function planNotifications(topic: string, payload: unknown, eventId: numb
     case 'auction.closed': {
       const e = shapes[topic].safeParse(payload);
       if (!e.success) break;
-      const { auctionId, status, winnerUserId, sellerUserId } = e.data;
+      const { auctionId, status, winnerUserId, sellerUserId, loserUserIds = [] } = e.data;
       if (status === 'sold') {
         // Winning is the one piece of news worth a text: the clock on the sale has started.
         if (winnerUserId) tell(winnerUserId, 'won', ['email', 'sms'], { auctionId });
@@ -106,15 +123,42 @@ export function planNotifications(topic: string, payload: unknown, eventId: numb
       } else if (status === 'ended') {
         tell(sellerUserId, 'unsold', ['email'], { auctionId });
       }
+      // The others who bid would otherwise only find out by coming back to look.
+      if (status === 'sold' || status === 'ended') {
+        for (const userId of new Set(loserUserIds)) {
+          if (userId !== winnerUserId && userId !== sellerUserId) tell(userId, 'lost', ['email'], { auctionId });
+        }
+      }
+      break;
+    }
+    case 'auction.approved': {
+      const e = shapes[topic].safeParse(payload);
+      if (!e.success) break;
+      tell(e.data.sellerUserId, 'listing_approved', ['email'], { auctionId: e.data.auctionId });
+      break;
+    }
+    case 'auction.cancelled': {
+      const e = shapes[topic].safeParse(payload);
+      if (!e.success) break;
+      const { auctionId, sellerUserId, bidderUserIds = [], reviewRejected } = e.data;
+      if (reviewRejected) tell(sellerUserId, 'listing_rejected', ['email'], { auctionId });
+      for (const userId of new Set(bidderUserIds)) {
+        if (userId !== sellerUserId) tell(userId, 'auction_cancelled', ['email'], { auctionId });
+      }
       break;
     }
     case 'deal.updated': {
       const e = shapes[topic].safeParse(payload);
       if (!e.success || e.data.quiet) break;
       const { dealId, auctionId, state, buyerUserId, sellerUserId, secondChance, reportedBy } = e.data;
+      const { buyerConfirmed = false, sellerConfirmed = false } = e.data;
       const about = { dealId, auctionId };
       if (state === 'offered') {
         tell(buyerUserId, 'deal_offer', ['email', 'sms'], about);
+      } else if (state === 'pending' && buyerConfirmed !== sellerConfirmed) {
+        // One side said the sale happened. When the time runs out that stands for both,
+        // so the other side is told while there is still time to confirm or object.
+        tell(buyerConfirmed ? sellerUserId : buyerUserId, 'deal_confirm_waiting', ['email'], about, `deal:${dealId}`);
       } else if (state === 'pending' && secondChance) {
         // Once per deal: later changes while it is pending (a confirmation) say nothing new.
         tell(sellerUserId, 'deal_offer_accepted', ['email'], about, `deal:${dealId}`);
@@ -134,6 +178,13 @@ export function planNotifications(topic: string, payload: unknown, eventId: numb
       const { dealId, auctionId, receiverUserId } = e.data;
       const window = Math.floor(at.getTime() / MESSAGE_QUIET_MS);
       tell(receiverUserId, 'message', ['email'], { dealId, auctionId }, `deal:${dealId}:${window}`);
+      break;
+    }
+    case 'fee.failed': {
+      const e = shapes[topic].safeParse(payload);
+      if (!e.success) break;
+      // Once per fee: paying it and failing again later is a new fee event anyway.
+      tell(e.data.userId, 'fee_failed', ['email'], {}, `fee:${e.data.feeId}`);
       break;
     }
     case 'ticket.updated': {
@@ -216,6 +267,9 @@ async function factsFor(
   clientUrl: string,
   row: typeof notifications.$inferSelect
 ): Promise<NotificationFacts | null> {
+  if (row.kind === 'fee_failed') {
+    return { car: '', price: null, link: `${clientUrl}/billing` };
+  }
   if (row.kind === 'ticket_update') {
     return row.ticketId ? { car: '', price: null, link: `${clientUrl}/account/tickets/${row.ticketId}` } : null;
   }

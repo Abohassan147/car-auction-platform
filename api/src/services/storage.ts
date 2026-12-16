@@ -10,6 +10,7 @@ import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { DeleteObjectCommand, GetObjectCommand, PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import type { Env } from '../config/env.ts';
+import { parseEncryptionKey, withPrivateEncryption } from './encryptedStorage.ts';
 
 export interface StoredObject {
   body: Buffer;
@@ -136,6 +137,14 @@ export function createS3Storage(options: S3Options): ObjectStorage {
 
 /** The storage MEDIA_STORAGE names, or null when uploads are switched off. */
 export function createObjectStorage(env: Env): ObjectStorage | null {
+  const plain = createPlainStorage(env);
+  // With a key, the private files are sealed before they are stored.
+  return plain && env.MEDIA_ENCRYPTION_KEY
+    ? withPrivateEncryption(plain, parseEncryptionKey(env.MEDIA_ENCRYPTION_KEY))
+    : plain;
+}
+
+function createPlainStorage(env: Env): ObjectStorage | null {
   if (env.MEDIA_STORAGE === 'disk') return createDiskStorage(env.MEDIA_DIR);
   if (env.MEDIA_STORAGE === 's3') {
     return createS3Storage({

@@ -7,6 +7,7 @@ import { dealDeadline } from '@shared';
 import type { Tx } from '../../db/client.ts';
 import { deals, depositHolds, outbox, type Auction, type Deal } from '../../db/schema.ts';
 import { loadMoneySettings } from './settings.ts';
+import { currentTerms } from './terms.ts';
 
 export async function openDeal(tx: Tx, auction: Auction, now: Date): Promise<Deal> {
   if (!auction.winnerUserId || auction.currentPriceAgorot === null) {
@@ -34,6 +35,7 @@ export async function openDeal(tx: Tx, auction: Auction, now: Date): Promise<Dea
       state: 'pending',
       depositHoldId: hold?.id ?? null,
       deadlineAt: dealDeadline(now, settings),
+      terms: await currentTerms(tx, auction.sellerUserId, settings, now),
     })
     .returning();
   if (!deal) throw new Error('Deal insert returned no row');
@@ -51,6 +53,8 @@ export function dealEvent(deal: Deal): Record<string, unknown> {
     sellerUserId: deal.sellerUserId,
     // For the emails: which kind of news this is.
     secondChance: deal.secondChance,
+    buyerConfirmed: deal.buyerConfirmedAt !== null,
+    sellerConfirmed: deal.sellerConfirmedAt !== null,
     outcome: deal.outcome,
     reportedBy: deal.reportedBy,
   };

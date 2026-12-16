@@ -45,7 +45,7 @@ beforeEach(async () => {
   });
   dealerCar = await makeCar(db, dealer, { images: ['/demo-cars/1.jpg'], year: 2019 });
   dealerAuction = await makeAuction(db, dealerCar, { startPrice: 50_000 });
-  privateAuction = await makeAuction(db, await makeCar(db, seller));
+  privateAuction = await makeAuction(db, await makeCar(db, seller, { images: [] }));
 });
 
 const anyone = () => h.client(undefined);

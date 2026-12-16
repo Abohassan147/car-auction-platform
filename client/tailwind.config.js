@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       screens: {
-        "nav-desktop": "1148px",
+        "nav-desktop": "1280px",
       },
       // The design tokens. Pages name what a colour is for (brand, a surface, a
       // state), not which shade it is, so the look can change in one place.

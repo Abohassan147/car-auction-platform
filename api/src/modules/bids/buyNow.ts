@@ -107,6 +107,8 @@ async function decide(tx: Tx, input: BuyNowInput, now: Date): Promise<BuyNowResu
   if (!sold) throw new Error(`Auction ${auction.id} disappeared while locked`);
   await openDeal(tx, sold, now);
 
+  const bidders = await tx.selectDistinct({ userId: bids.userId }).from(bids).where(eq(bids.auctionId, auction.id));
+
   await tx.insert(outbox).values({
     topic: 'auction.closed',
     payload: {
@@ -114,6 +116,7 @@ async function decide(tx: Tx, input: BuyNowInput, now: Date): Promise<BuyNowResu
       status: sold.status,
       winnerUserId: userId,
       sellerUserId: sold.sellerUserId,
+      loserUserIds: bidders.map((b) => b.userId).filter((id) => id !== userId),
       // Whoever was leading lost the car without being outbid in the usual way.
       previousBidderUserId: top?.userId ?? null,
       finalPriceAgorot: price,

@@ -7,7 +7,16 @@
 # The steps, the settings and what to do when something breaks are in docs/deploy.md.
 # With a managed PostgreSQL, drop the `postgres` service and point DATABASE_URL at it.
 
+# Docker keeps container output forever unless told otherwise, on the same disk as
+# the database. Five files of 10 MB per service is enough to read back an incident.
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: 10m
+    max-file: '5'
+
 x-api: &api
+  logging: *logging
   image: market-auction-api
   build:
     context: ..
@@ -32,6 +41,7 @@ x-api: &api
 services:
   web:
     image: market-auction-web
+    logging: *logging
     build:
       context: ..
       dockerfile: deploy/web.Dockerfile
@@ -71,6 +81,7 @@ services:
       dockerfile: api/Dockerfile
     env_file: .env
     command: ['node', 'dist/db/migrate.js']
+    logging: *logging
     restart: 'no'
     depends_on:
       postgres:
@@ -81,6 +92,7 @@ services:
 
   postgres:
     image: postgres:18-alpine
+    logging: *logging
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_USER}

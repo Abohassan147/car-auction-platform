@@ -3,7 +3,7 @@
  * to the database. Ported from server/src/services/auctionQuery.js.
  */
 import { and, asc, desc, eq, gt, gte, inArray, lte, notInArray, or, sql, type SQL } from 'drizzle-orm';
-import { AUCTION_HIDDEN_STATUSES, shekelsToAgorot, type AuctionStatus } from '@shared';
+import { AUCTION_HIDDEN_STATUSES, PENDING_REVIEW_REASON, shekelsToAgorot, type AuctionStatus } from '@shared';
 import { auctions, cars } from '../../db/schema.ts';
 
 /** The price a card shows: the highest bid, or the start price before any bid. */
@@ -25,6 +25,8 @@ export const AUCTION_SORT_VALUES = Object.keys(AUCTION_SORTS) as [AuctionSort, .
 
 const hidden: AuctionStatus[] = [...AUCTION_HIDDEN_STATUSES];
 const notHidden = notInArray(auctions.status, hidden);
+/** A listing an administrator has not approved yet is in no public list. */
+export const notAwaitingReview = sql`${auctions.suspensionReason} is distinct from ${PENDING_REVIEW_REASON}`;
 
 /**
  * The status and time part of the filter. Cancelled and draft auctions never appear
@@ -122,6 +124,7 @@ export interface AuctionListQuery {
 
 export function buildAuctionListQuery(query: AuctionListQuery, now: Date): { where: SQL; orderBy: SQL[] } {
   const where = and(
+    notAwaitingReview,
     statusCondition(query.status, now),
     searchCondition(query.q),
     query.category ? eq(cars.categoryId, query.category) : undefined,

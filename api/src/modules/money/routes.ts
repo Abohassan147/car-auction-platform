@@ -24,7 +24,7 @@ import {
   type User,
 } from '../../db/schema.ts';
 import { AppError, isUniqueViolation } from '../../http/errors.ts';
-import { limit, requireRole, requireUser, requireVerifiedTrader } from '../../http/security.ts';
+import { limit, requireOwner, requireRole, requireUser, requireVerifiedTrader } from '../../http/security.ts';
 import { parse, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
 import { resolveImages } from '../../services/media.ts';
@@ -337,7 +337,14 @@ function presentDeal(
   };
   const mine = side === 'buyer' ? deal.buyerConfirmedAt : side === 'seller' ? deal.sellerConfirmedAt : null;
   const pending = deal.state === 'pending';
-  const deposit = agorotToShekels(depositFor(agorotToShekels(deal.priceAgorot), settings.depositTiers));
+  // A deal shows the rules it was made under; one from before they were recorded shows today's.
+  const terms = deal.terms ?? {
+    enabled: settings.enabled,
+    buyerCommission: settings.buyerCommission,
+    sellerCommission: sellerRule,
+    depositTiers: settings.depositTiers,
+  };
+  const deposit = agorotToShekels(depositFor(agorotToShekels(deal.priceAgorot), terms.depositTiers));
 
   return {
     id: deal.id,
@@ -371,15 +378,16 @@ function presentDeal(
     buyer: side === 'seller' || isAdmin ? party(deal.buyerUserId) : undefined,
     seller: side === 'buyer' || isAdmin ? party(deal.sellerUserId) : undefined,
     /** What each outcome costs the viewer, in shekels; zeros while fees are switched off. */
-    costs: settings.enabled
-      ? {
-          commission: agorotToShekels(
-            commissionFor(deal.priceAgorot, side === 'seller' ? sellerRule : settings.buyerCommission)
-          ),
-          cancellation: deposit,
-          deposit: side === 'seller' ? 0 : deposit,
-        }
-      : { commission: 0, cancellation: 0, deposit: 0 },
+    costs:
+      terms.enabled && settings.enabled
+        ? {
+            commission: agorotToShekels(
+              commissionFor(deal.priceAgorot, side === 'seller' ? terms.sellerCommission : terms.buyerCommission)
+            ),
+            cancellation: deposit,
+            deposit: side === 'seller' ? 0 : deposit,
+          }
+        : { commission: 0, cancellation: 0, deposit: 0 },
     can: {
       confirm: side !== null && pending && mine === null,
       cancel: side !== null && pending && mine === null,
@@ -676,7 +684,7 @@ export function adminMoneyRoutes(ctx: MarketContext) {
     });
 
     app.put('/money/settings', limit(10), async (request) => {
-      const admin = requireRole(request, 'admin');
+      const admin = requireOwner(request);
       const settings = parse(moneySettingsSchema, request.body);
       if (settings.enabled && !ctx.payments) {
         throw new AppError(

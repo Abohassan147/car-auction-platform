@@ -11,10 +11,13 @@ import {
   adminAuditLog,
   auctions,
   bidEvents,
+  dealerProfiles,
   fraudSignalUsers,
   fraudSignals,
   sessions,
+  uploads,
   users,
+  verificationRequests,
 } from '../src/db/schema.ts';
 import type { Auction, Car, User } from '../src/db/schema.ts';
 import { closeDueAuctions } from '../src/modules/auctions/lifecycle.ts';
@@ -26,8 +29,11 @@ import {
   TRACE_RETENTION_MS,
   deleteOldTraces,
   linksAmong,
+  recordIdentityTraces,
   recordTraces,
 } from '../src/modules/risk/traces.ts';
+import { saveUpload } from '../src/modules/media/uploads.ts';
+import { createMemoryStorage } from '../src/services/storage.ts';
 import { PASSWORD, createHarness, makeAccount, signIn, testEnv, type Client, type Harness } from './support/app.ts';
 import { makeAuction, makeCar, makeUser, openTestDatabase, resetDatabase } from './support/db.ts';
 
@@ -168,10 +174,9 @@ describe('a seller bidding on their own car with a second account', () => {
     expect(
       (await asSeller.post('/api/auctions', { carId: second.id, startPrice: 1000 }, from(HOME, SELLER_PC))).statusCode
     ).toBe(403);
-    // Bob goes on bidding.
-    expect(
-      (await asBob.post('/api/bids', { auctionId: auction.id, amount: 1300 }, from(OFFICE, BOB_PHONE))).statusCode
-    ).toBe(400);
+    // The auction itself is held until an administrator has looked, so Bob waits too.
+    const waiting = await asBob.post('/api/bids', { auctionId: auction.id, amount: 1300 }, from(OFFICE, BOB_PHONE));
+    expect([waiting.statusCode, waiting.json().code]).toEqual([403, 'AUCTION_SUSPENDED']);
 
     // The engine has no user to act as, but its decision is on record.
     const log = await db.select().from(adminAuditLog).where(eq(adminAuditLog.action, 'risk_status_changed'));
@@ -181,6 +186,34 @@ describe('a seller bidding on their own car with a second account', () => {
         [null, alice.id, { from: 'ACTIVE', to: 'UNDER_REVIEW', score: 80 }],
       ].sort()
     );
+  });
+
+  test('the auction is stopped until an administrator has looked, and is not stopped twice', async () => {
+    const { db } = database;
+    await signInFrom(seller, HOME, SELLER_PC);
+    const asShill = await signInFrom(alice, ELSEWHERE, SELLER_PC);
+    const asBob = await signInFrom(bob, OFFICE, BOB_PHONE);
+    await asShill.post('/api/bids', { auctionId: auction.id, amount: 1100 }, from(ELSEWHERE, SELLER_PC));
+    const row = async () => (await db.select().from(auctions).where(eq(auctions.id, auction.id)))[0]!;
+    expect(await row()).toMatchObject({ isSuspended: false, status: 'live' });
+
+    await runRiskScan(db);
+    expect(await row()).toMatchObject({ isSuspended: true, status: 'paused', suspensionReason: 'RISK_HOLD' });
+    // Nobody can bid while it is held, the honest bidder included.
+    const held = await asBob.post('/api/bids', { auctionId: auction.id, amount: 1200 }, from(OFFICE, BOB_PHONE));
+    expect([held.statusCode, held.json().code]).toEqual([403, 'AUCTION_SUSPENDED']);
+
+    // An administrator looks and lets it run again. More bids, another scan: the
+    // finding is not new any more, so the engine leaves their decision alone.
+    await db
+      .update(auctions)
+      .set({ isSuspended: false, status: 'live', suspensionReason: null })
+      .where(eq(auctions.id, auction.id));
+    expect(
+      (await asBob.post('/api/bids', { auctionId: auction.id, amount: 1200 }, from(OFFICE, BOB_PHONE))).statusCode
+    ).toBe(201);
+    await runRiskScan(db);
+    expect(await row()).toMatchObject({ isSuspended: false, status: 'live' });
   });
 
   test('the held account’s automatic maximum stops bidding for it', async () => {
@@ -199,6 +232,11 @@ describe('a seller bidding on their own car with a second account', () => {
     ).toBe(true);
     await runRiskScan(db);
     expect((await standing(alice)).status).toBe('UNDER_REVIEW');
+    // An administrator looked and let the auction run again; Alice stays held.
+    await db
+      .update(auctions)
+      .set({ isSuspended: false, status: 'live', suspensionReason: null })
+      .where(eq(auctions.id, auction.id));
 
     // Before, Alice's maximum would have answered this bid. Now Bob simply leads.
     const result = await bid(bob, 1200);
@@ -435,6 +473,126 @@ describe('several accounts on one device', () => {
   });
 });
 
+describe('two accounts that say they are the same firm or the same person', () => {
+  const dealer = (user: User, businessNumber: string, licenceNumber: string) =>
+    database.db
+      .insert(dealerProfiles)
+      .values({ userId: user.id, businessName: 'Motors', businessNumber, licenceNumber });
+  const document = (user: User, contentHash: string | null, attached = true) =>
+    database.db.insert(uploads).values({
+      ownerUserId: user.id,
+      purpose: 'verification_document',
+      key: `private/verification/${user.id}-${contentHash ?? 'none'}-${attached}.pdf`,
+      contentType: 'application/pdf',
+      sizeBytes: 1,
+      contentHash,
+      attachedAt: attached ? new Date() : null,
+    });
+
+  test('a bidder who gave the seller’s business number is caught, however the number was typed', async () => {
+    const { db } = database;
+    await dealer(seller, '51-234567/8', 'L-99001');
+    // Alice only asked to be a dealer; nobody approved it. The number is on file all the same.
+    await db.insert(verificationRequests).values({
+      userId: alice.id,
+      kind: 'dealer',
+      details: { businessName: 'Other Name', businessNumber: '512345678', licenceNumber: 'zz-777' },
+      documents: [],
+    });
+    expect((await bid(alice, 1100)).ok).toBe(true);
+    expect((await bid(bob, 1200)).ok).toBe(true);
+
+    await runRiskScan(db);
+
+    const found = await signals();
+    expect(found.filter((signal) => signal.type === 'SELLER_BIDDER_LINK')).toMatchObject([
+      {
+        severity: 'CRITICAL',
+        auctionId: auction.id,
+        details: { shared: ['business'] },
+        userIds: [seller.id, alice.id].sort(),
+      },
+    ]);
+    expect(found.filter((signal) => signal.type === 'SHARED_IDENTITY')).toMatchObject([
+      { severity: 'MEDIUM', auctionId: null, details: { shared: 'business', accounts: 2 } },
+    ]);
+    // As with a shared device: the auction waits for an administrator, and Bob is left alone.
+    const [held] = await db.select().from(auctions).where(eq(auctions.id, auction.id));
+    expect(held).toMatchObject({ isSuspended: true, suspensionReason: 'RISK_HOLD' });
+    expect((await standing(bob)).status).toBe('ACTIVE');
+  });
+
+  test('the same identity document sent in from two accounts links them, on an auction and off it', async () => {
+    const { db } = database;
+    // The two bid against each other on one car, and both proved who they are with one paper.
+    expect((await bid(alice, 1100)).ok).toBe(true);
+    expect((await bid(bob, 1200)).ok).toBe(true);
+    await document(alice, 'a'.repeat(64));
+    await document(bob, 'a'.repeat(64));
+
+    await runRiskScan(db);
+
+    const found = await signals();
+    expect(found.filter((signal) => signal.type === 'LINKED_BIDDERS')).toMatchObject([
+      { severity: 'HIGH', auctionId: auction.id, details: { shared: ['document'] } },
+    ]);
+    expect(found.filter((signal) => signal.type === 'SHARED_IDENTITY')).toMatchObject([
+      {
+        severity: 'HIGH',
+        auctionId: null,
+        details: { shared: 'document', accounts: 2 },
+        userIds: [alice.id, bob.id].sort(),
+      },
+    ]);
+    // One person with two accounts: neither bids again until an administrator has looked.
+    expect((await standing(alice)).status).not.toBe('ACTIVE');
+    expect((await bid(alice, 5000)).ok).toBe(false);
+    // The seller had nothing to do with it.
+    expect((await standing(seller)).status).toBe('ACTIVE');
+  });
+
+  test('different papers, a file never attached and numbers too short to mean anything link nobody', async () => {
+    const { db } = database;
+    await document(alice, 'a'.repeat(64));
+    await document(bob, 'b'.repeat(64));
+    await document(seller, 'c'.repeat(64), false);
+    await document(bob, 'c'.repeat(64), false);
+    await dealer(alice, '1234', '0000');
+    await dealer(bob, '12-34', '00/00');
+    await recordIdentityTraces(db);
+    expect(await linksAmong(db, [seller.id, alice.id, bob.id])).toEqual([]);
+    await runRiskScan(db);
+    expect(await signals()).toEqual([]);
+  });
+
+  test('a value still on file is seen again at each scan, so it does not age out while it is there', async () => {
+    const { db } = database;
+    await dealer(seller, '512345678', 'L-99001');
+    const longAgo = new Date(Date.now() - TRACE_RETENTION_MS - 1000);
+    await recordIdentityTraces(db, longAgo);
+    await recordIdentityTraces(db);
+    await deleteOldTraces(db);
+    const kept = await db.select().from(accountTraces).where(eq(accountTraces.userId, seller.id));
+    expect(kept.map((trace) => `${trace.kind}:${trace.value}`).sort()).toEqual([
+      'business:licence:L99001',
+      'business:number:512345678',
+    ]);
+  });
+
+  test('the fingerprint is taken when an identity document is stored, and only then', async () => {
+    const { db } = database;
+    const ctx = { db, storage: createMemoryStorage(), baseUrl: 'http://media.test', secret: 'x'.repeat(32) };
+    const paper = Buffer.from('%PDF-1.7\n1 0 obj\n<<>>\nendobj\ntrailer\n<<>>\n%%EOF\n');
+    const first = await saveUpload(ctx, alice, 'verification_document', paper);
+    const second = await saveUpload(ctx, bob, 'verification_document', paper);
+    const other = await saveUpload(ctx, bob, 'verification_document', Buffer.concat([paper, Buffer.from('x')]));
+    expect(first.contentHash).toMatch(/^[0-9a-f]{64}$/);
+    expect(second.contentHash).toBe(first.contentHash);
+    expect(other.contentHash).not.toBe(first.contentHash);
+    expect((await saveUpload(ctx, bob, 'deal_document', paper)).contentHash).toBeNull();
+  });
+});
+
 describe('how the engine runs', () => {
   test('an auction is looked at when it has new bids and again when it closes, and not otherwise', async () => {
     const { db } = database;
@@ -558,7 +716,8 @@ describe('administrators and the review queue', () => {
       severity: 'CRITICAL',
       status: 'OPEN',
       details: { shared: ['device'] },
-      auction: { id: auction.id, status: 'live', title: '2020 Toyota Corolla' },
+      // The engine stopped the auction when it found this.
+      auction: { id: auction.id, status: 'paused', title: '2020 Toyota Corolla' },
     });
     expect(first.users.map((user: { id: string }) => user.id).sort()).toEqual([seller.id, alice.id].sort());
     expect(first.users.find((user: { id: string }) => user.id === seller.id)).toMatchObject({
