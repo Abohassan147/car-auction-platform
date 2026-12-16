@@ -56,7 +56,17 @@ transaction, and the notification that tells every watcher about it travels thro
 - **Accounts and security.** Email and phone verification, session cookies with a
   request-forgery check, Argon2 password hashing, rate limits, and account lockout.
 - **Risk engine.** Rules that score suspicious accounts and feed an admin review
-  queue.
+  queue. Accounts are linked by shared devices and addresses, and by the same business
+  number or identity number given on two accounts; an auction where the seller and a
+  bidder turn out to be linked is stopped until an administrator has looked.
+- **Identity documents, read on the server.** A seller photographs their document with
+  a guided camera that waits until the phone is level, the document fills the frame
+  and the picture is sharp, well lit and still. The server levels the picture and reads
+  the numbers with an OCR engine running in-process (the picture is never sent to a
+  third party), and accepts an identity number only when its check digit fits.
+- **Private data at rest.** Uploaded documents are sealed with AES-256-GCM before they
+  reach the disk or the bucket, what was read from them is stored encrypted, and a
+  daily job deletes what the privacy policy promises to delete.
 - **Admin panel.** Users, auctions, support tickets and an audit log of admin actions.
 - **Three languages.** English, Hebrew and Arabic, including right-to-left layouts.
 
@@ -102,10 +112,14 @@ cd api
 npm test
 ```
 
-The suite has more than 500 test cases across 31 files. It starts its own PostgreSQL
+The suite has more than 580 test cases across 36 files. It starts its own PostgreSQL
 and removes it afterwards, so it needs no setup. It covers bidding and automatic
-bidding, the auction lifecycle, authentication and sessions, deposits and fees, and
-the risk rules.
+bidding, the auction lifecycle, authentication and sessions, deposits and fees, the
+risk rules, encryption of private files, data retention, and reading documents.
+
+The client has its own unit tests (`cd client && npm test`), and `e2e/` holds
+Playwright tests that drive a real browser against the real server on seeded data
+(`cd e2e && npm test`).
 
 ## Project layout
 
@@ -114,6 +128,7 @@ market-auction/
 ├── api/      TypeScript + Fastify + PostgreSQL server (the one the client uses)
 ├── client/   React + Vite frontend
 ├── shared/   Rules used by both the client and the API
+├── e2e/      Playwright tests that run the whole thing in a browser
 ├── deploy/   Docker Compose, Caddy and backup scripts for production
 ├── docs/     Deployment guide and security review
 └── server/   The first version (Express + MongoDB), kept for reference
