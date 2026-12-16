@@ -43,6 +43,15 @@ const getSavedLanguage = () => {
   } catch (e) {
     // localStorage not available
   }
+  // A first visit follows the browser: an Arabic or Hebrew browser gets its own
+  // language and right-to-left layout instead of English.
+  const preferred = typeof navigator === 'undefined' ? [] : navigator.languages || [navigator.language];
+  for (const tag of preferred) {
+    const code = String(tag || '').toLowerCase().split('-')[0];
+    // Browsers still report Hebrew as "iw" in places.
+    const match = code === 'iw' ? 'he' : code;
+    if (SUPPORTED_LANGUAGES.includes(match)) return match;
+  }
   return DEFAULT_LANGUAGE;
 };
 

@@ -331,7 +331,9 @@ describe('under concurrency', () => {
     const ceilings = bidders.map((_, i) => 2000 + i * 500);
     const results = await Promise.all(
       bidders.map((user, i) =>
-        placeBid(database.db, { auctionId: auction.id, userId: user.id, maxAmount: ceilings[i]! })
+        // Whether a ceiling counts as "large" depends on the price when its bid runs,
+        // which depends on the order the bids land in. That guard is not under test.
+        placeBid(database.db, { auctionId: auction.id, userId: user.id, maxAmount: ceilings[i]!, confirmedLarge: true })
       )
     );
     expect(results.filter((r) => !r.ok && r.code !== 'BID_TOO_LOW')).toEqual([]);

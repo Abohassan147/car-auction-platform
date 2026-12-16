@@ -40,7 +40,7 @@ export default function Logo({ pathname }) {
       aria-current={pathname === '/' ? 'page' : undefined}
       className="flex shrink-0 items-center text-xl sm:text-2xl font-extrabold text-white tracking-tight hover:scale-[1.02] transition-transform duration-300 drop-shadow-sm min-w-0"
     >
-      <span className="flex h-8 w-20 shrink-0 items-center justify-center overflow-hidden min-[400px]:h-10 min-[400px]:w-28 sm:h-14 sm:w-44 md:h-16 md:w-52 nav-desktop:h-14 nav-desktop:w-[200px] lg:h-[72px] lg:w-[280px] xl:h-[88px] xl:w-[340px]">
+      <span className="flex h-8 w-20 shrink-0 items-center justify-center overflow-hidden min-[400px]:h-10 min-[400px]:w-28 sm:h-14 sm:w-44 md:h-16 md:w-52 lg:h-16 lg:w-[220px] xl:h-14 xl:w-[180px] 2xl:h-[88px] 2xl:w-[340px]">
         <img
           key={`logo-${refreshRef.current}`}
           src={LOGO_GIF_URL || ''}

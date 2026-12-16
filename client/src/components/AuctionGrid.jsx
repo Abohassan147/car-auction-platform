@@ -36,8 +36,9 @@ export default function AuctionGrid({
         <div className="text-sm text-muted-foreground bg-slate-900/60 border border-white/5 rounded-xl p-4 break-words">{emptyText}</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 min-w-0">
-          {items.map((auction) => (
+          {items.map((auction, index) => (
             <AuctionCard
+              index={index}
               key={auction._id}
               auction={auction}
               size={size}

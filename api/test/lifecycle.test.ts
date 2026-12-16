@@ -6,7 +6,7 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import type { Database } from '../src/db/client.ts';
-import { auctions, outbox, systemConfig } from '../src/db/schema.ts';
+import { auctions, outbox, systemConfig, users } from '../src/db/schema.ts';
 import type { Car, User } from '../src/db/schema.ts';
 import { closeDueAuctions, promoteDueAuctions } from '../src/modules/auctions/lifecycle.ts';
 import {
@@ -91,6 +91,31 @@ describe('closing', () => {
     await recordBid(db, auction, alice, 5000);
     await closeDueAuctions(db);
     expect(await getAuction(db, auction.id)).toMatchObject({ status: 'sold', winnerUserId: alice.id });
+  });
+
+  test('a bidder who was banned after bidding does not win: the next bidder does', async () => {
+    const { db } = database;
+    const auction = await makeAuction(db, car, { endsAt: past() });
+    await recordBid(db, auction, alice, 1100);
+    await recordBid(db, auction, bob, 1500);
+    await db.update(users).set({ status: 'BANNED' }).where(eq(users.id, bob.id));
+
+    await closeDueAuctions(db);
+    expect(await getAuction(db, auction.id)).toMatchObject({
+      status: 'sold',
+      winnerUserId: alice.id,
+      currentPriceAgorot: 110_000,
+    });
+  });
+
+  test('an auction whose only bidder was banned ends without a winner', async () => {
+    const { db } = database;
+    const auction = await makeAuction(db, car, { endsAt: past() });
+    await recordBid(db, auction, bob, 1500);
+    await db.update(users).set({ status: 'BANNED' }).where(eq(users.id, bob.id));
+
+    await closeDueAuctions(db);
+    expect(await getAuction(db, auction.id)).toMatchObject({ status: 'ended', winnerUserId: null });
   });
 
   test('leaves alone auctions that are still running, cancelled, paused or suspended', async () => {

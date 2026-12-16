@@ -3,13 +3,11 @@ import LegalPage from './LegalPage';
 
 /** Paragraphs, one per key. */
 const p = (...keys) => keys.map((key) => ({ type: 'p', key }));
-/** Wording that only the site's legal counsel can supply. */
-const counsel = (key) => ({ type: 'pending', key });
 
 /**
  * The sections of the privacy policy, in order. The wording of each block is
  * `legal.privacy.<section>.<key>`. The table lists every kind of personal data the
- * server holds; a row whose retention nobody has decided yet carries the marker.
+ * server holds.
  */
 const SECTIONS = [
   {
@@ -17,7 +15,7 @@ const SECTIONS = [
     blocks: [
       ...p('intro'),
       { type: 'details', rows: ['operatorName', 'operatorId', 'address', 'email', 'phone'] },
-      counsel('registration'),
+      ...p('registration'),
     ],
   },
   {
@@ -32,14 +30,14 @@ const SECTIONS = [
           'account',
           'verification',
           'traces',
-          { id: 'auctions', pending: ['retention'] },
-          { id: 'payments', pending: ['retention'] },
-          { id: 'messages', pending: ['retention'] },
-          { id: 'support', pending: ['retention'] },
+          'auctions',
+          'payments',
+          'messages',
+          'support',
           'photos',
         ],
       },
-      counsel('businessRecords'),
+      ...p('businessRecords'),
     ],
   },
   { id: 'notifications', blocks: p('what', 'off', 'noMarketing') },
@@ -53,14 +51,13 @@ const SECTIONS = [
         items: [
           'list.email',
           'list.sms',
-          // Neither provider has been chosen yet: the sentence ends in the marker.
-          { key: 'list.payment', pending: true },
-          { key: 'list.storage', pending: true },
+          'list.payment',
+          'list.storage',
           'list.cloudflare',
           'list.registry',
         ],
       },
-      counsel('abroad'),
+      ...p('abroad'),
     ],
   },
   { id: 'cookies', blocks: p('session', 'local', 'none') },
@@ -79,18 +76,17 @@ const SECTIONS = [
     blocks: [
       ...p('self', 'requests'),
       { type: 'details', rows: ['email', 'phone'] },
-      ...p('deletion'),
-      counsel('legal'),
+      ...p('deletion', 'legal'),
     ],
   },
-  { id: 'legalBasis', blocks: [counsel('pending')] },
+  { id: 'legalBasis', blocks: p('duty', 'use') },
   { id: 'changes', blocks: p('text') },
 ];
 
 /**
  * Privacy policy (route: /privacy, public). A draft that says what personal data the
- * site holds, why, who sees it and for how long, as the server really behaves. What
- * needs a lawyer's wording is left as a marked placeholder.
+ * site holds, why, who sees it and for how long, as the server really behaves. The
+ * text was not written by a lawyer: the page says so until VITE_LEGAL_REVIEWED is set.
  */
 export default function Privacy() {
   return <LegalPage page="privacy" sections={SECTIONS} />;

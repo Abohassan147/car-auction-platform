@@ -2,7 +2,13 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { CAR_STATUSES, MAX_LISTING_IMAGES } from '@shared';
 import { AppError } from '../../http/errors.ts';
-import { limit, requireActiveUser, requireUser, requireVerifiedTrader } from '../../http/security.ts';
+import {
+  limit,
+  requireActiveUser,
+  requireCurrentTerms,
+  requireUser,
+  requireVerifiedTrader,
+} from '../../http/security.ts';
 import { parse, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
 import { isStorableImageRef } from '../../services/media.ts';
@@ -100,6 +106,7 @@ export function carRoutes(ctx: MarketContext) {
   return async function routes(app: FastifyInstance): Promise<void> {
     app.post('/', limit(10), async (request, reply) => {
       const user = requireVerifiedTrader(request);
+      requireCurrentTerms(request, user);
       const car = await createCar(ctx, user, parse(createBody, withStoredRefs(request.body)));
       return reply.status(201).send(presentCar(car, ctx.media));
     });

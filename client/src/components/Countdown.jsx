@@ -37,7 +37,9 @@ export default function Countdown({ target, className = '', urgentUnderMs = 0 })
 
   if (!Number.isFinite(targetMs)) return null;
   const urgent = urgentUnderMs > 0 && isLastMinute(targetMs - now, urgentUnderMs);
-  const classes = [className, urgent ? 'font-extrabold text-danger' : ''].filter(Boolean).join(' ');
+  const closing = urgentUnderMs > 0 && isLastMinute(targetMs - now, 300000);
+  const tone = urgent ? 'font-extrabold text-danger closing-fast' : closing ? 'text-amber-200 closing' : '';
+  const classes = [className, tone].filter(Boolean).join(' ');
   return (
     <>
       <span role="timer" className={classes || undefined}>{formatCountdown(targetMs, t, now)}</span>

@@ -1,7 +1,8 @@
+import AuthShell from '../components/AuthShell';
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import PhoneInput from 'react-phone-number-input/input';
 import { isAcceptedPhone } from '../utils/phone';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../context/AuthContext';
 import FormField, { SubmitButton } from '../components/FormField';
@@ -38,6 +39,11 @@ export default function Login() {
   const secondErrorId = useId();
   const { login, requestPhoneLogin, verifyPhoneLogin, verifyTwoFactor } = useAuth();
   const navigate = useNavigate();
+  // Where a protected page sent the visitor from. Only a path inside this site is
+  // followed, so a crafted link cannot send someone elsewhere after signing in.
+  const from = useLocation().state?.from;
+  const isLocalPath = typeof from === 'string' && from.startsWith('/') && !from.startsWith('//') && !/[\\\s]/.test(from);
+  const returnTo = isLocalPath ? from : '/';
   const [mode, setMode] = useState('email');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -84,7 +90,7 @@ export default function Login() {
     },
     onVerified: (res) => {
       if (res?.requiresTwoFactor) beginSecondStep(res.challenge);
-      else navigate('/');
+      else navigate(returnTo, { replace: true });
     },
   });
   const { setError: setPhoneError, setMessage: setPhoneMessage } = phoneLogin;
@@ -123,7 +129,7 @@ export default function Login() {
         beginSecondStep(res.challenge);
         return;
       }
-      navigate('/');
+      navigate(returnTo, { replace: true });
     } catch (err) {
       if (VERIFICATION_CODES.includes(getErrorCode(err))) setNeedsVerification(true);
       setError(getErrorMessage(err, t('auth.loginFailed')));
@@ -163,7 +169,7 @@ export default function Login() {
     setSecondBusy(true);
     try {
       await verifyTwoFactor({ challenge, code });
-      navigate('/');
+      navigate(returnTo, { replace: true });
     } catch (err) {
       // Too long since the first step, or the password changed meanwhile: start again.
       if (getErrorCode(err) === 'CHALLENGE_EXPIRED') {
@@ -192,7 +198,7 @@ export default function Login() {
 
   if (challenge) {
     return (
-      <section className="w-full max-w-full min-w-0 overflow-x-hidden min-h-[70vh] flex items-center justify-center px-4">
+      <AuthShell>
         <div className="w-full max-w-md surface-card rounded-2xl shadow p-6 space-y-4 animate-fade-up min-w-0">
           <h1 className="text-2xl font-bold text-center">{t('security.twoFactor.signIn.title')}</h1>
           <p className="text-sm text-gray-600 text-center">
@@ -241,12 +247,12 @@ export default function Login() {
             </button>
           </div>
         </div>
-      </section>
+      </AuthShell>
     );
   }
 
   return (
-    <section className="w-full max-w-full min-w-0 overflow-x-hidden min-h-[70vh] flex items-center justify-center px-4">
+    <AuthShell>
       <div className="w-full max-w-md surface-card rounded-2xl shadow p-6 space-y-4 animate-fade-up min-w-0">
         <h1 ref={headingRef} tabIndex={-1} className="text-2xl font-bold text-center focus:outline-none">{t('auth.signIn')}</h1>
         {shownError && <div id={errorId} role="alert" className="text-red-600 text-sm text-center">{shownError}</div>}
@@ -317,6 +323,6 @@ export default function Login() {
           {t('auth.newHere')} <Link to="/register" className="text-blue-600 underline">{t('auth.createAccount')}</Link>
         </p>
       </div>
-    </section>
+    </AuthShell>
   );
 }

@@ -6,7 +6,7 @@
 import { and, count, desc, eq, inArray, isNull } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import { AUCTION_STATUSES, agorotToShekels, type Language } from '@shared';
+import { AUCTION_STATUSES, PENDING_REVIEW_REASON, agorotToShekels, type Language } from '@shared';
 import { allowedOrigins } from '../../config/env.ts';
 import { auctions, cars, dealerProfiles, deals, users } from '../../db/schema.ts';
 import { AppError } from '../../http/errors.ts';
@@ -122,7 +122,9 @@ export function publicRoutes(ctx: MarketContext) {
         .from(auctions)
         .innerJoin(cars, eq(cars.id, auctions.carId))
         .where(and(eq(auctions.id, id), isNull(cars.deletedAt)));
-      if (!row || row.auction.status === 'draft') throw new AppError(404, 'AUCTION_NOT_FOUND', 'Auction not found');
+      if (!row || row.auction.status === 'draft' || row.auction.suspensionReason === PENDING_REVIEW_REASON) {
+        throw new AppError(404, 'AUCTION_NOT_FOUND', 'Auction not found');
+      }
 
       const { auction, car } = row;
       const text = SHARE_TEXT[lang];

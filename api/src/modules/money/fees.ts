@@ -12,7 +12,7 @@
 import { and, asc, eq, lte, sql } from 'drizzle-orm';
 import { vatPartOf } from '@shared';
 import type { Db, Tx } from '../../db/client.ts';
-import { depositHolds, fees, invoices, type Fee, type FeeKind } from '../../db/schema.ts';
+import { depositHolds, fees, invoices, outbox, type Fee, type FeeKind } from '../../db/schema.ts';
 import { AppError } from '../../http/errors.ts';
 import { PaymentError, type PaymentProvider } from '../../services/payments.ts';
 import { requireProvider } from './cards.ts';
@@ -125,6 +125,12 @@ export async function collectFee(
       })
       .where(eq(fees.id, fee.id))
       .returning();
+
+    // An unpaid fee stops the account from bidding and listing; its owner is told,
+    // instead of finding out at the next bid.
+    if (giveUp) {
+      await tx.insert(outbox).values({ topic: 'fee.failed', payload: { feeId: fee.id, userId: fee.userId } });
+    }
 
     if (paid) {
       const { vatBps } = await loadMoneySettings(tx);

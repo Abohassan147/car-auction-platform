@@ -45,6 +45,21 @@ export const MAX_AUCTION_DURATION_MS = 30 * 24 * 60 * 60 * 1000;
 
 /** Photos a listing may carry. */
 export const MAX_LISTING_IMAGES = 10;
+/**
+ * The suspension reason of a new listing that an administrator has not approved yet.
+ * Such an auction is held like any suspended one, and is also hidden from everyone but
+ * its seller and the administrators.
+ */
+export const PENDING_REVIEW_REASON = 'PENDING_REVIEW';
+
+/**
+ * The suspension reason of an auction the risk engine stopped by itself, because it
+ * found a bidder tied to the seller. An administrator resumes or cancels it.
+ */
+export const RISK_HOLD_REASON = 'RISK_HOLD';
+
+/** A car cannot go to auction without at least this many photos. */
+export const MIN_LISTING_IMAGES = 1;
 
 /** Statuses an auction never leaves on its own. */
 export const AUCTION_FINAL_STATUSES = ['ended', 'sold', 'cancelled'] as const satisfies readonly AuctionStatus[];

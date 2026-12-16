@@ -99,5 +99,12 @@ export default function useLiveSignals(auction, bids, state) {
     };
   }, []);
 
+  // A price that went down means bids were taken out of the auction. The price that
+  // was read out is no longer the highest bid, so it stops being announced.
+  const currentPrice = auction?.currentPrice ?? null;
+  useEffect(() => {
+    if (announcedPrice !== null && currentPrice !== null && currentPrice < announcedPrice) setAnnouncedPrice(null);
+  }, [announcedPrice, currentPrice]);
+
   return { freshBidIds, priceBump, announcedPrice, timeExtended };
 }

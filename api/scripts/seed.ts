@@ -39,6 +39,8 @@ export const DEMO_ACCOUNTS = [
   { email: 'buyer1@demo.test', name: 'Omar Buyer', phone: '+972500000002', role: 'user' },
   { email: 'buyer2@demo.test', name: 'Noa Buyer', phone: '+972500000003', role: 'user' },
   { email: 'admin@demo.test', name: 'Site Admin', phone: '+972500000004', role: 'admin' },
+  // An administrator with the daily tools only, to see what staff see.
+  { email: 'staff@demo.test', name: 'Sara Staff', phone: '+972500000007', role: 'admin' },
   // A seller who bids on his own car through a second account, for the admin's risk
   // review to have something in it. See seedShillScenario below.
   { email: 'seller2@demo.test', name: 'Rami Dealer', phone: '+972500000005', role: 'dealer' },
@@ -161,10 +163,13 @@ export async function seedDemo(db: Db, password = process.env.SEED_PASSWORD ?? D
         isEmailVerified: true,
         isPhoneVerified: true,
         preferredLanguage: 'ar' as const,
+        termsVersion: process.env.TERMS_VERSION ?? '2026-11',
+        termsAcceptedAt: new Date(),
       }))
     )
     .returning();
   const seller = created.find((user) => user.email === 'seller@demo.test')!;
+  await db.update(users).set({ adminLevel: 'staff' }).where(eq(users.email, 'staff@demo.test'));
   const categoryRows = await db.select().from(categories);
   const categoryId = (slug: string) => (categoryRows.find((row) => row.slug === slug) ?? categoryRows[0]!).id;
 

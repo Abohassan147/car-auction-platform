@@ -10,7 +10,7 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 import { and, eq, inArray, lt, ne, or, sql } from 'drizzle-orm';
 import type { FastifyBaseLogger } from 'fastify';
-import { RESEND_COOLDOWN_SECONDS, UNVERIFIED_ACCOUNT_TTL_HOURS, type Language } from '@shared';
+import { RESEND_COOLDOWN_SECONDS, UNVERIFIED_ACCOUNT_TTL_HOURS, type AdminLevel, type Language } from '@shared';
 import type { Env } from '../../config/env.ts';
 import type { Db, DbOrTx } from '../../db/client.ts';
 import { sessions, users, verificationCodes, type User } from '../../db/schema.ts';
@@ -60,6 +60,10 @@ export interface PublicUser {
   identityVerified: boolean;
   /** True when signing in takes a code from an authenticator app as well. */
   twoFactorEnabled: boolean;
+  /** The version of the terms this account accepted, to compare with the one in force. */
+  termsVersion: string | null;
+  /** For an administrator: all of the tools ('owner') or the daily ones ('staff'). */
+  adminLevel: AdminLevel | null;
 }
 
 export function toPublicUser(user: User, media?: MediaResolver): PublicUser {
@@ -67,6 +71,8 @@ export function toPublicUser(user: User, media?: MediaResolver): PublicUser {
     profilePicture: user.profilePictureKey && media ? media(user.profilePictureKey) : null,
     identityVerified: user.identityVerifiedAt !== null,
     twoFactorEnabled: user.totpEnabledAt !== null,
+    termsVersion: user.termsVersion,
+    adminLevel: user.role === 'admin' ? user.adminLevel : null,
     id: user.id,
     name: user.name,
     email: user.email,
@@ -202,8 +208,11 @@ export async function register(ctx: AuthContext, input: RegisterInput, meta: Req
     outcome = await ctx.db.transaction(async (tx): Promise<Outcome> => {
       await purgeLapsedAccounts(tx, now, input.email, input.phone);
       const existing = await findUserByEmail(tx, input.email);
-      if (existing && !isUnclaimed(existing)) return { existing };
+      // The phone is checked before the email decides anything. The other way round, a
+      // number already in use answered differently for a registered email and a free
+      // one, which told the asker which emails have accounts.
       if (await isPhoneTaken(tx, input.phone, existing?.id)) throw PHONE_IN_USE();
+      if (existing && !isUnclaimed(existing)) return { existing };
 
       if (existing) {
         // Nobody has proved they own this address yet, so whoever registers it now
@@ -315,7 +324,9 @@ export async function login(
   const user = found && !found.deletedAt ? found : undefined;
 
   // The guess is counted before the password is looked at; a right one is given back.
-  if (user) await claimLoginAttempt(ctx.db, user.id, meta.ip);
+  // An address with no account is counted as well, under a key made from the address:
+  // if only real accounts ever locked, the lock itself would say which emails exist.
+  await claimLoginAttempt(ctx.db, user?.id ?? `no-account:${input.email.trim().toLowerCase()}`, meta.ip);
   const valid = await verifyPassword(user?.passwordHash, input.password);
   if (!user || !valid) throw INVALID_CREDENTIALS();
   await clearLoginFailures(ctx.db, user.id, meta.ip);

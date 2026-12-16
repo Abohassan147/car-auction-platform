@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import cors from '@fastify/cors';
 import helmet from '@fastify/helmet';
 import rateLimit from '@fastify/rate-limit';
@@ -22,6 +23,8 @@ import { messageRoutes } from './modules/messages/routes.ts';
 import type { NotifierDeps } from './modules/notifications/queue.ts';
 import { mediaRoutes } from './modules/media/routes.ts';
 import { createMediaResolver, type UploadsContext } from './modules/media/uploads.ts';
+import type { DocumentReader } from './services/documentReader.ts';
+import { dataKeyFrom } from './services/encryptedStorage.ts';
 import { adminMoneyRoutes, auctionMoneyRoutes, dealRoutes, paymentRoutes } from './modules/money/routes.ts';
 import { publicRoutes } from './modules/public/routes.ts';
 import { riskRoutes } from './modules/risk/routes.ts';
@@ -61,6 +64,8 @@ export interface AppDeps {
   media?: MediaResolver;
   /** Where uploaded files are kept; null switches uploads off. Defaults to what MEDIA_STORAGE names. */
   storage?: ObjectStorage | null;
+  /** Reads the numbers off identity documents; null or absent for no reading. The server passes the real one. */
+  reader?: DocumentReader | null;
   /** Who holds deposits and charges fees; null for nobody. Defaults to what PAYMENT_PROVIDER names. */
   payments?: PaymentProvider | null;
   /** Confirms a visitor is a person; null for no check. Defaults to what TURNSTILE_SECRET_KEY turns on. */
@@ -117,6 +122,9 @@ export function describeError(error: unknown): LoggedError {
 export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
   const { env, db } = deps;
   const app = Fastify({
+    // One id per request, in every log line it produces and in its answer, so a user
+    // who reports a failure can quote the id and the logs can be searched for it.
+    genReqId: () => randomUUID(),
     logger:
       env.NODE_ENV === 'test'
         ? false
@@ -159,6 +167,10 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     allowedHeaders: ['content-type', 'idempotency-key', 'x-device-id'],
   });
 
+  app.addHook('onRequest', async (request, reply) => {
+    void reply.header('x-request-id', request.id);
+  });
+
   app.setErrorHandler((error: FastifyError | AppError, request, reply) => {
     const status = error.statusCode && error.statusCode >= 400 && error.statusCode < 600 ? error.statusCode : 500;
     if (status >= 500) request.log.error({ err: error }, 'request failed');
@@ -167,6 +179,8 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     const safe = error instanceof AppError || status < 500;
     void reply.status(status).send({
       message: safe ? error.message : 'Internal server error',
+      // What went wrong stays in the log; this is how to find it there.
+      ...(status >= 500 ? { requestId: request.id } : {}),
       ...(safe && error.code ? { code: error.code } : {}),
       ...(error instanceof AppError ? error.details : {}),
     });
@@ -204,6 +218,8 @@ export async function buildApp(deps: AppDeps): Promise<FastifyInstance> {
     storage: deps.storage === undefined ? createObjectStorage(env) : deps.storage,
     baseUrl: mediaBaseUrl(env),
     secret: env.AUTH_SECRET,
+    reader: deps.reader ?? null,
+    dataKey: dataKeyFrom(env),
   };
   const media = deps.media ?? createMediaResolver(uploads.baseUrl);
 

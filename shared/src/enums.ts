@@ -10,6 +10,14 @@ export const USER_ROLES = ['user', 'dealer', 'admin'] as const;
 export type UserRole = (typeof USER_ROLES)[number];
 
 /**
+ * How much of the administrator tools an administrator has. An owner has all of them.
+ * Staff do the daily work (requests, verification, listings, disputes) and cannot
+ * change who is an administrator, remove accounts, or change the site's settings.
+ */
+export const ADMIN_LEVELS = ['owner', 'staff'] as const;
+export type AdminLevel = (typeof ADMIN_LEVELS)[number];
+
+/**
  * ACTIVE: full access. LIMITED: flagged by the risk engine, may browse but not bid or
  * list. UNDER_REVIEW: waiting for an admin decision, same restrictions. SUSPENDED: set
  * by an admin, can log in but not bid or list. BANNED: fully blocked.

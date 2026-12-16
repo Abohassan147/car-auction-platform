@@ -8,6 +8,7 @@ import PasswordChangeCard from './account/PasswordChangeCard';
 import TwoFactorCard from './account/TwoFactorCard';
 import PhoneCard from './account/PhoneCard';
 import NotificationPrefsCard from './account/NotificationPrefsCard';
+import MyDataCard from './account/MyDataCard';
 import useAccountPreferences from './account/useAccountPreferences';
 import usePageTitle from '../hooks/usePageTitle';
 
@@ -72,6 +73,7 @@ export default function Account() {
               setPrefs={preferences.setPrefs}
               prefsLoading={preferences.prefsLoading}
             />
+            {user?.role !== 'admin' && <MyDataCard />}
           </div>
         </div>
       </div>

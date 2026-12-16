@@ -8,12 +8,28 @@
  * Bidding never waits for it.
  */
 import { and, asc, eq, inArray, isNotNull, sql } from 'drizzle-orm';
-import { AUCTION_FINAL_STATUSES, type AuctionStatus } from '@shared';
-import type { Db, DbOrTx } from '../../db/client.ts';
-import { auctionRiskChecks, auctions, bidEvents, bids, fraudSignalUsers, fraudSignals } from '../../db/schema.ts';
-import { DEVICE_MIN_ACCOUNTS, evaluateAuction, evaluateDevice, type BidderHistory, type Finding } from './rules.ts';
+import { AUCTION_FINAL_STATUSES, RISK_HOLD_REASON, type AuctionStatus } from '@shared';
+import type { Db, DbOrTx, Tx } from '../../db/client.ts';
+import {
+  auctionRiskChecks,
+  auctions,
+  bidEvents,
+  bids,
+  fraudSignalUsers,
+  fraudSignals,
+  outbox,
+} from '../../db/schema.ts';
+import { lockAuction } from '../auctions/lifecycle.ts';
+import {
+  DEVICE_MIN_ACCOUNTS,
+  evaluateAuction,
+  evaluateDevice,
+  evaluateIdentity,
+  type BidderHistory,
+  type Finding,
+} from './rules.ts';
 import { recomputeRisk, type RiskChange } from './score.ts';
-import { deviceClusters, linksAmong, recordTraces } from './traces.ts';
+import { deviceClusters, identityClusters, linksAmong, recordIdentityTraces, recordTraces } from './traces.ts';
 
 const finalStatuses: AuctionStatus[] = [...AUCTION_FINAL_STATUSES];
 /** Auctions looked at per run; the rest wait for the next one. */
@@ -26,13 +42,19 @@ const MAX_USERS_PER_SIGNAL = 25;
 /**
  * Records findings that are new. A finding recorded before is left as it is, except
  * that an open one learns about accounts it did not know yet.
+ * @param created - when given, the findings recorded for the first time are added to it.
  * @returns the accounts whose signals changed.
  */
-export async function saveFindings(db: DbOrTx, findings: Finding[], auctionId: string | null): Promise<string[]> {
+export async function saveFindings(
+  db: DbOrTx,
+  findings: Finding[],
+  auctionId: string | null,
+  created?: Finding[]
+): Promise<string[]> {
   const affected = new Set<string>();
   for (const finding of findings) {
     const userIds = [...new Set(finding.userIds)].slice(0, MAX_USERS_PER_SIGNAL);
-    const [created] = await db
+    const [inserted] = await db
       .insert(fraudSignals)
       .values({
         type: finding.type,
@@ -43,8 +65,9 @@ export async function saveFindings(db: DbOrTx, findings: Finding[], auctionId: s
       })
       .onConflictDoNothing({ target: fraudSignals.dedupeKey })
       .returning({ id: fraudSignals.id });
+    if (inserted) created?.push(finding);
 
-    let signalId = created?.id;
+    let signalId = inserted?.id;
     if (!signalId) {
       const [existing] = await db
         .select({ id: fraudSignals.id, status: fraudSignals.status })
@@ -87,6 +110,62 @@ async function bidderHistories(db: DbOrTx, sellerId: string, bidderIds: string[]
   return rows;
 }
 
+/**
+ * Suspends a running auction on the engine's own authority. Nothing happens to one
+ * that is over, or that someone suspended already.
+ * @returns whether the auction was stopped by this call.
+ */
+export async function holdAuction(db: Db, auctionId: string): Promise<boolean> {
+  return db.transaction(async (tx) => {
+    const auction = await lockAuction(tx, auctionId);
+    if (!auction || auction.isSuspended || finalStatuses.includes(auction.status)) return false;
+    await tx
+      .update(auctions)
+      .set({ isSuspended: true, status: 'paused', suspensionReason: RISK_HOLD_REASON })
+      .where(eq(auctions.id, auctionId));
+    await tx.insert(outbox).values({ topic: 'auction.paused', payload: { auctionId } });
+    return true;
+  });
+}
+
+/**
+ * Lets an auction the engine stopped run again, once nothing serious is still open
+ * against it. The time it stood still is given back, as when an administrator resumes
+ * a suspended auction. An auction an administrator suspended is not the engine's to
+ * release, and is left alone.
+ * @returns whether the auction was released by this call.
+ */
+export async function releaseAuctionHold(tx: Tx, auctionId: string, now: Date = new Date()): Promise<boolean> {
+  const auction = await lockAuction(tx, auctionId);
+  if (!auction || !auction.isSuspended || auction.suspensionReason !== RISK_HOLD_REASON) return false;
+  const [stillOpen] = await tx
+    .select({ id: fraudSignals.id })
+    .from(fraudSignals)
+    .where(
+      and(eq(fraudSignals.auctionId, auctionId), eq(fraudSignals.status, 'OPEN'), eq(fraudSignals.severity, 'CRITICAL'))
+    )
+    .limit(1);
+  if (stillOpen) return false;
+
+  // Holding it was the last thing written to the row, so that is when it stopped.
+  const lostMs = Math.max(0, now.getTime() - auction.updatedAt.getTime());
+  const wasRunning = auction.startsAt <= auction.updatedAt;
+  const endsAt = wasRunning ? new Date(auction.endsAt.getTime() + lostMs) : auction.endsAt;
+  const status = auction.startsAt > now ? 'upcoming' : 'live';
+  await tx
+    .update(auctions)
+    .set({ isSuspended: false, suspensionReason: null, status, endsAt })
+    .where(eq(auctions.id, auctionId));
+  await tx
+    .insert(outbox)
+    .values(
+      status === 'live'
+        ? { topic: 'auction.live', payload: { auctionId, endsAt: endsAt.toISOString() } }
+        : { topic: 'auction.created', payload: { auctionId, status } }
+    );
+  return true;
+}
+
 export interface AnalysisResult {
   /** Accounts that gained a signal. */
   flagged: string[];
@@ -122,8 +201,13 @@ export async function analyzeAuction(db: Db, auctionId: string): Promise<Analysi
     histories: await bidderHistories(db, auction.sellerUserId, bidderIds),
   });
 
-  const flagged = await saveFindings(db, findings, auctionId);
+  const fresh: Finding[] = [];
+  const flagged = await saveFindings(db, findings, auctionId, fresh);
   const changes = await recomputeRisk(db, flagged);
+  // As close to proof as it gets: stop the auction before it closes on a price that a
+  // bidder tied to the seller pushed up. Once, when the finding is new: an
+  // administrator who looked and resumed it is not overruled by the next scan.
+  if (fresh.some((finding) => finding.severity === 'CRITICAL')) await holdAuction(db, auctionId);
 
   // The count read at the start: bids that arrived meanwhile make the auction due again.
   const checked = {
@@ -160,16 +244,27 @@ export async function analyzeDevices(db: Db, now: Date = new Date()): Promise<An
   return { flagged, changes: await recomputeRisk(db, flagged) };
 }
 
-/** One run: every auction that is due, then the devices. */
+/** Reports business numbers and identity documents that more than one account gave. */
+export async function analyzeIdentities(db: Db): Promise<AnalysisResult> {
+  const clusters = await identityClusters(db);
+  const findings = clusters.flatMap((cluster) => evaluateIdentity(cluster.kind, cluster.value, cluster.userIds) ?? []);
+  const flagged = await saveFindings(db, findings, null);
+  return { flagged, changes: await recomputeRisk(db, flagged) };
+}
+
+/** One run: who each account says it is, every auction that is due, then the devices and the identities. */
 export async function runRiskScan(db: Db, now: Date = new Date()): Promise<AnalysisResult> {
   const result: AnalysisResult = { flagged: [], changes: [] };
+  // First, so the auctions below already see two accounts of one firm as linked.
+  await recordIdentityTraces(db, now);
   for (const auctionId of await dueAuctions(db)) {
     const one = await analyzeAuction(db, auctionId);
     result.flagged.push(...one.flagged);
     result.changes.push(...one.changes);
   }
-  const devices = await analyzeDevices(db, now);
-  result.flagged.push(...devices.flagged);
-  result.changes.push(...devices.changes);
+  for (const part of [await analyzeDevices(db, now), await analyzeIdentities(db)]) {
+    result.flagged.push(...part.flagged);
+    result.changes.push(...part.changes);
+  }
   return result;
 }

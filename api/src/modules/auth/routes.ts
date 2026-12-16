@@ -1,7 +1,9 @@
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
+import { eq } from 'drizzle-orm';
 import { z } from 'zod';
 import { UNVERIFIED_ACCOUNT_TTL_HOURS } from '@shared';
 import { AppError } from '../../http/errors.ts';
+import { users } from '../../db/schema.ts';
 import { clearSessionCookie, limit, requestMeta, requireUser, setSessionCookie } from '../../http/security.ts';
 import {
   code,
@@ -113,6 +115,18 @@ export function authRoutes(ctx: AuthContext) {
       await revokeAllSessions(ctx.db, user.id);
       clearSessionCookie(reply, ctx.env);
       return { ok: true };
+    });
+
+    // Records that the signed-in user accepts the terms in force. Asked for after the
+    // terms change; the version and the time are kept with the account.
+    app.post('/terms/accept', limit(10), async (request) => {
+      const user = requireUser(request);
+      const [updated] = await ctx.db
+        .update(users)
+        .set({ termsAcceptedAt: new Date(), termsVersion: ctx.env.TERMS_VERSION })
+        .where(eq(users.id, user.id))
+        .returning();
+      return { user: auth.toPublicUser(updated ?? user, ctx.media) };
     });
 
     // The cookie is not readable by page scripts, so this is how the client learns

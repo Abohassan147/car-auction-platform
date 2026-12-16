@@ -26,7 +26,7 @@ export default function BidHistory({ bids, freshBidIds = NONE }) {
           {bids.map((b) => (
             <li
               key={b._id}
-              className={`flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/5 px-3 py-2 text-sm text-white ${freshBidIds.has(String(b._id)) ? 'animate-bid-flash' : ''}`}
+              className={`flex items-center justify-between gap-3 rounded-xl border border-white/5 bg-white/5 px-3 py-2 text-sm text-white ${freshBidIds.has(String(b._id)) ? 'fresh-bid' : ''}`}
             >
               <div className="flex items-center gap-3 min-w-0">
                 <div aria-hidden="true" className="h-8 w-8 shrink-0 rounded-full bg-cyan-500/20 flex items-center justify-center text-xs font-bold text-cyan-100">

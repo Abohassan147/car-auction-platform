@@ -47,6 +47,14 @@ const bidPlaced = z.object({
   buyNowPrice: z.number().nullable().optional(),
 });
 
+const bidsVoided = z.object({
+  auctionId: id,
+  priceAgorot: z.number(),
+  bidsCount: z.number(),
+  leaderUserId: id.nullable(),
+  endsAt: z.string(),
+});
+
 const auctionClosed = z.object({
   auctionId: id,
   status: z.string(),
@@ -132,6 +140,26 @@ export function toMessages(topic: string, payload: unknown, secret: string): Rea
         ...[...involved].map((userId) =>
           activity(userId, e.auctionId, userId === e.leaderUserId ? 'leading' : 'outbid')
         ),
+      ];
+    }
+
+    case 'bids.voided': {
+      const parsed = bidsVoided.safeParse(payload);
+      if (!parsed.success) return [];
+      const e = parsed.data;
+      const data = {
+        auctionId: e.auctionId,
+        currentPrice: agorotToShekels(e.priceAgorot),
+        bidsCount: e.bidsCount,
+        endsAt: e.endsAt,
+        // Pages only ever count bids upwards; this says the count really went down.
+        voided: true,
+      };
+      return [
+        // The same event a bid sends, so every open page takes the new price the same way.
+        { room: auctionRoom(e.auctionId), event: 'auction:bid', data: { ...data, extended: false, bids: [] } },
+        { room: LIST_ROOM, event: 'list:update', data },
+        ...(e.leaderUserId ? [activity(e.leaderUserId, e.auctionId, 'leading' as const)] : []),
       ];
     }
 

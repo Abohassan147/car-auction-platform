@@ -42,7 +42,8 @@ stack and the load generator on one desktop.
    **Required**: registering and asking for a code send paid text messages, and the
    server refuses to start in production without the secret.
 5. The details for the legal pages (operator name and number, address, contacts, the
-   accessibility coordinator) and the lawyer's approval of the texts.
+   accessibility coordinator) and the lawyer's approval of the texts
+   (`docs/legal-review.md`).
 
 ## First deploy
 
@@ -239,7 +240,7 @@ Not deployment work, but nothing goes live without them:
 - A real **payment provider** (deposit holds and fee charges) and an **invoicing
   provider** (tax invoices). Until then deposits and fees stay off.
 - The **lawyer's review**: terms, privacy policy, whether keeping a deposit as a
-  cancellation fee and brokering vehicle sales need a licence.
+  cancellation fee and brokering vehicle sales need a licence (`docs/legal-review.md`).
 - The **accountant's** answer on VAT for a kept deposit.
 - An **accessibility audit** by an external expert, and the accessibility
   coordinator's details on the statement page.

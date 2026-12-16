@@ -45,16 +45,68 @@ export function readFileAsDataUrl(file) {
   });
 }
 
+/** The longest side a photo is sent with. A phone photo is two to three times this. */
+export const MAX_IMAGE_SIDE = 2000;
+const JPEG_QUALITY = 0.85;
+
 /**
- * Reads up to `limit` picked files into data URLs, in order; unreadable files are
- * skipped.
+ * The size to draw a picture at so its longer side is at most `maxSide`. Never
+ * enlarges.
+ * @param {number} width
+ * @param {number} height
+ * @param {number} [maxSide]
+ * @returns {{width: number, height: number, resized: boolean}}
+ */
+export function fitWithin(width, height, maxSide = MAX_IMAGE_SIDE) {
+  const longest = Math.max(width, height);
+  if (!(longest > maxSide)) return { width, height, resized: false };
+  const scale = maxSide / longest;
+  return { width: Math.round(width * scale), height: Math.round(height * scale), resized: true };
+}
+
+/**
+ * Shrinks a photo that is larger than the site ever shows, before it is uploaded: a
+ * 12-megapixel phone photo becomes a few hundred kilobytes instead of several
+ * megabytes. A picture that is already small, one the browser cannot decode, or any
+ * failure on the way gives back the original untouched.
+ * @param {string} dataUrl
+ * @returns {Promise<string>}
+ */
+export function downscaleDataUrl(dataUrl) {
+  if (typeof Image === 'undefined' || typeof document === 'undefined' || !isDataUrl(dataUrl)) {
+    return Promise.resolve(dataUrl);
+  }
+  return new Promise((resolve) => {
+    const image = new Image();
+    image.onerror = () => resolve(dataUrl);
+    image.onload = () => {
+      try {
+        const size = fitWithin(image.naturalWidth, image.naturalHeight);
+        if (!size.resized) return resolve(dataUrl);
+        const canvas = document.createElement('canvas');
+        canvas.width = size.width;
+        canvas.height = size.height;
+        canvas.getContext('2d').drawImage(image, 0, 0, size.width, size.height);
+        const smaller = canvas.toDataURL('image/jpeg', JPEG_QUALITY);
+        return resolve(isDataUrl(smaller) && smaller.length < dataUrl.length ? smaller : dataUrl);
+      } catch {
+        return resolve(dataUrl);
+      }
+    };
+    image.src = dataUrl;
+  });
+}
+
+/**
+ * Reads up to `limit` picked files into data URLs, in order, shrinking oversized
+ * photos on the way; unreadable files are skipped.
  * @param {FileList|File[]} fileList
  * @param {number} limit - How many files to read (the remaining slots).
  * @returns {Promise<string[]>}
  */
 export async function readFilesAsDataUrls(fileList, limit) {
   const files = Array.from(fileList || []).slice(0, Math.max(0, limit));
-  const settled = await Promise.allSettled(files.map(readFileAsDataUrl));
+  const settled = await Promise.allSettled(files.map((file) => readFileAsDataUrl(file).then(downscaleDataUrl)));
   return settled.filter((r) => r.status === 'fulfilled').map((r) => r.value);
 }
 

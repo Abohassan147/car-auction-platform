@@ -273,9 +273,10 @@ export default function Dealer() {
             </p>
           ) : (
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {items.map((auction) => (
+              {items.map((auction, index) => (
                 <div key={idOf(auction)} className="border-animated h-full min-w-0 rounded-2xl">
                   <AuctionCard
+                    index={index}
                     auction={auction}
                     action={renderWatchAction(auction)}
                     onClick={() => navigate(`/auctions/${idOf(auction)}`)}

@@ -74,6 +74,9 @@ export interface Finding {
 
 const pairKey = (a: string, b: string): string => (a < b ? `${a}:${b}` : `${b}:${a}`);
 
+/** What an account told the site about who it is, as opposed to where it was seen from. */
+const IDENTITY_KINDS: ReadonlySet<TraceKind> = new Set<TraceKind>(['business', 'document']);
+
 function sellerLinks({ auctionId, sellerId, bids, links }: AuctionFacts): Finding[] {
   const bidders = new Set(bids.map((bid) => bid.userId));
   const shared = new Map<string, Set<TraceKind>>();
@@ -84,11 +87,15 @@ function sellerLinks({ auctionId, sellerId, bids, links }: AuctionFacts): Findin
   }
   return [...shared].map(([bidderId, kinds]) => {
     const sameDevice = kinds.has('device');
+    const sameIdentity = [...kinds].some((kind) => IDENTITY_KINDS.has(kind));
+    // A shared address may be a household or a workplace. A shared device, business
+    // number or identity document is the same person or the same firm.
+    const strong = sameDevice || sameIdentity;
     return {
       type: 'SELLER_BIDDER_LINK',
-      severity: sameDevice ? 'CRITICAL' : 'MEDIUM',
+      severity: strong ? 'CRITICAL' : 'MEDIUM',
       userIds: [sellerId, bidderId],
-      dedupeKey: `seller-bidder:${auctionId}:${bidderId}:${sameDevice ? 'device' : 'ip'}`,
+      dedupeKey: `seller-bidder:${auctionId}:${bidderId}:${sameDevice ? 'device' : sameIdentity ? 'identity' : 'ip'}`,
       details: { shared: [...kinds].sort() },
     };
   });
@@ -96,16 +103,22 @@ function sellerLinks({ auctionId, sellerId, bids, links }: AuctionFacts): Findin
 
 function linkedBidders({ auctionId, sellerId, bids, links }: AuctionFacts): Finding[] {
   const bidders = new Set(bids.map((bid) => bid.userId));
-  return links
-    .filter((link) => link.kind === 'device' && link.a !== sellerId && link.b !== sellerId)
-    .filter((link) => bidders.has(link.a) && bidders.has(link.b))
-    .map((link) => ({
-      type: 'LINKED_BIDDERS',
-      severity: 'HIGH',
-      userIds: [link.a, link.b],
-      dedupeKey: `linked-bidders:${auctionId}:${pairKey(link.a, link.b)}`,
-      details: { shared: ['device'] },
-    }));
+  // One finding for each pair, whatever they share.
+  const pairs = new Map<string, { a: string; b: string; kinds: Set<TraceKind> }>();
+  for (const link of links) {
+    if (link.kind === 'ip' || link.a === sellerId || link.b === sellerId) continue;
+    if (!bidders.has(link.a) || !bidders.has(link.b)) continue;
+    const key = pairKey(link.a, link.b);
+    const pair = pairs.get(key) ?? { a: link.a, b: link.b, kinds: new Set<TraceKind>() };
+    pairs.set(key, { ...pair, kinds: pair.kinds.add(link.kind) });
+  }
+  return [...pairs].map(([key, pair]) => ({
+    type: 'LINKED_BIDDERS',
+    severity: 'HIGH',
+    userIds: [pair.a, pair.b],
+    dedupeKey: `linked-bidders:${auctionId}:${key}`,
+    details: { shared: [...pair.kinds].sort() },
+  }));
 }
 
 function biddingPattern({ auctionId, bids }: AuctionFacts): Finding[] {
@@ -177,6 +190,23 @@ function shillProfile({ auctionId, sellerId, histories }: AuctionFacts): Finding
 export function evaluateAuction(facts: AuctionFacts): Finding[] {
   if (facts.bids.length === 0) return [];
   return [...sellerLinks(facts), ...linkedBidders(facts), ...biddingPattern(facts), ...shillProfile(facts)];
+}
+
+/**
+ * Several accounts that gave the same business number or sent in the same identity
+ * document. On its own it may be innocent (two partners of one firm), so it asks for a
+ * look; it becomes serious through the auction rules, when the two meet in one auction.
+ */
+export function evaluateIdentity(kind: 'business' | 'document', value: string, userIds: string[]): Finding | null {
+  if (userIds.length < 2) return null;
+  return {
+    type: 'SHARED_IDENTITY',
+    // The same paper proving two different people is not something partners do.
+    severity: kind === 'document' ? 'HIGH' : 'MEDIUM',
+    userIds,
+    dedupeKey: `identity:${kind}:${value}`,
+    details: { shared: kind, accounts: userIds.length },
+  };
 }
 
 /** Several accounts on one device. */

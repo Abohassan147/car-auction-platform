@@ -7,13 +7,15 @@
  * refers to a file except through that record, so a request can only ever attach
  * files its own sender uploaded for that purpose.
  */
-import { createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
+import { createHash, createHmac, randomUUID, timingSafeEqual } from 'node:crypto';
 import { and, eq, inArray, isNull, lt, sql } from 'drizzle-orm';
 import type { Db, DbOrTx } from '../../db/client.ts';
 import { uploads, type Upload, type UploadPurpose, type User } from '../../db/schema.ts';
 import { AppError } from '../../http/errors.ts';
 import { IMAGE_PRESETS, reencodeImage, sniffType, type ImagePreset } from '../../services/images.ts';
 import type { MediaResolver } from '../../services/media.ts';
+import type { DocumentReader, DocumentReading } from '../../services/documentReader.ts';
+import { fingerprint, openJson, sealJson } from '../../services/encryptedStorage.ts';
 import { isStorageKey, type ObjectStorage } from '../../services/storage.ts';
 
 export interface UploadsContext {
@@ -24,6 +26,10 @@ export interface UploadsContext {
   baseUrl: string;
   /** Keys the links to private files. */
   secret: string;
+  /** Reads the numbers off identity documents as they arrive; absent when reading is off. */
+  reader?: DocumentReader | null;
+  /** Seals what the reader found. Needed whenever there is a reader. */
+  dataKey?: Buffer;
 }
 
 export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
@@ -125,11 +131,27 @@ export async function saveUpload(
   const key = `${rule.folder}/${randomUUID()}.${isPdf ? 'pdf' : 'webp'}`;
   const contentType = isPdf ? 'application/pdf' : 'image/webp';
 
+  // The fingerprint is taken before the storage seals the file, so the same paper sent
+  // in from two accounts gives the same value.
+  const contentHash = purpose === 'verification_document' ? createHash('sha256').update(body).digest('hex') : null;
+
+  // The numbers are read here, on this server, from the picture as it will be kept.
+  // Reading never stops an upload: a document that cannot be read is still looked at
+  // by an administrator.
+  let read: { readingSealed?: string; idFingerprint?: string } = {};
+  if (purpose === 'verification_document' && ctx.reader && ctx.dataKey) {
+    const reading = await ctx.reader(body, contentType);
+    read = {
+      readingSealed: sealJson(ctx.dataKey, `reading:${key}`, reading),
+      ...(reading.idNumber ? { idFingerprint: fingerprint(ctx.dataKey, 'israeli-id', reading.idNumber) } : {}),
+    };
+  }
+
   await storage.put(key, body, contentType);
   try {
     const [row] = await ctx.db
       .insert(uploads)
-      .values({ ownerUserId: user.id, purpose, key, contentType, sizeBytes: body.length })
+      .values({ ownerUserId: user.id, purpose, key, contentType, sizeBytes: body.length, contentHash, ...read })
       .returning();
     return row!;
   } catch (error) {
@@ -262,4 +284,29 @@ export async function presentAttachments(ctx: UploadsContext, uploadIds: readonl
     const link = ctx.storage ? privateFileLink(ctx, row, now) : { url: null, expiresAt: null };
     return [{ id: row.id, key: row.id, url: link.url, expiresAt: link.expiresAt, contentType: row.contentType }];
   });
+}
+
+/**
+ * What was read off each of these documents, for an administrator deciding a request.
+ * Null for a file that was not read (reading off, or stored before it existed).
+ */
+export async function readingsOf(
+  ctx: UploadsContext,
+  uploadIds: readonly string[]
+): Promise<Map<string, DocumentReading | null>> {
+  const found = new Map<string, DocumentReading | null>();
+  if (uploadIds.length === 0) return found;
+  const rows = await ctx.db
+    .select({ id: uploads.id, key: uploads.key, readingSealed: uploads.readingSealed })
+    .from(uploads)
+    .where(inArray(uploads.id, [...uploadIds]));
+  for (const row of rows) {
+    found.set(
+      row.id,
+      row.readingSealed && ctx.dataKey
+        ? openJson<DocumentReading>(ctx.dataKey, `reading:${row.key}`, row.readingSealed)
+        : null
+    );
+  }
+  return found;
 }

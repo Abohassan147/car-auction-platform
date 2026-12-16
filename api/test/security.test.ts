@@ -147,12 +147,15 @@ describe('request limits', () => {
   test('too many sign-in attempts from one address answer 429 with Retry-After', async () => {
     const limited = await createHarness(database.db, { rateLimit: true });
     try {
+      // A different address each time: one address guessed repeatedly is stopped much
+      // earlier, by the failed-login lock, and this test is about the route's own limit.
+      let guesses = 0;
       const attempt = (ip: string) =>
         limited.app.inject({
           method: 'POST',
           url: '/api/auth/login',
           headers: { origin: ORIGIN },
-          payload: { email: 'nobody@mail.test', password: PASSWORD },
+          payload: { email: `nobody${(guesses += 1)}@mail.test`, password: PASSWORD },
           remoteAddress: ip,
         });
       for (let i = 0; i < 30; i += 1) expect((await attempt('203.0.113.50')).statusCode).toBe(401);

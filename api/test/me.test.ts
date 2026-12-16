@@ -4,11 +4,11 @@
 import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import type { Database } from '../src/db/client.ts';
-import { auctions, watchlistItems } from '../src/db/schema.ts';
+import { auctions, users, watchlistItems } from '../src/db/schema.ts';
 import type { User } from '../src/db/schema.ts';
 import { closeDueAuctions } from '../src/modules/auctions/lifecycle.ts';
 import { placeBid } from '../src/modules/bids/placeBid.ts';
-import { createHarness, makeAccount, signIn, type Client, type Harness } from './support/app.ts';
+import { createHarness, makeAccount, PASSWORD, signIn, type Client, type Harness } from './support/app.ts';
 import { makeAuction, makeCar, openTestDatabase, resetDatabase } from './support/db.ts';
 
 let database: Database;
@@ -177,5 +177,58 @@ describe('activity', () => {
     expect(after.unread).toBe(0);
     expect(after.items).toHaveLength(2);
     expect((await h.client().get('/api/me/notifications')).statusCode).toBe(401);
+  });
+});
+
+describe('my own information', () => {
+  test("the export holds what I gave and did, and nobody else's details", async () => {
+    const auction = await makeAuction(database.db, await makeCar(database.db, seller));
+    await placeBid(database.db, { auctionId: auction.id, userId: alice.id, amount: 1100 });
+    await placeBid(database.db, { auctionId: auction.id, userId: bob.id, amount: 1500 });
+
+    const res = await aliceClient.get('/api/me/export');
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-disposition']).toContain('attachment');
+    const data = res.json();
+    expect(data.account).toMatchObject({ id: alice.id, email: alice.email, name: alice.name });
+    expect(data.bids).toEqual([expect.objectContaining({ auctionId: auction.id, amount: 1100 })]);
+    expect(data.auctions).toEqual([]);
+    // The password, in any form, is not part of it, and neither is the other bidder.
+    expect(res.body).not.toContain('passwordHash');
+    expect(res.body).not.toContain(bob.email);
+    expect(res.body).not.toContain(bob.id);
+
+    expect((await h.client().get('/api/me/export')).statusCode).toBe(401);
+  });
+
+  test('I can close my own account, with my password, once nothing is left open', async () => {
+    const auction = await makeAuction(database.db, await makeCar(database.db, seller));
+    await placeBid(database.db, { auctionId: auction.id, userId: alice.id, amount: 1100 });
+
+    const wrong = await aliceClient.post('/api/me/account/close', { password: 'Wrong!Passw0rd' });
+    expect([wrong.statusCode, wrong.json().code]).toEqual([400, 'WRONG_PASSWORD']);
+    // A bid on an auction that is still running ties the account to someone else.
+    const tied = await aliceClient.post('/api/me/account/close', { password: PASSWORD });
+    expect([tied.statusCode, tied.json().code]).toEqual([409, 'USER_HAS_OPEN_BUSINESS']);
+
+    await database.db
+      .update(auctions)
+      .set({ endsAt: new Date(Date.now() - 1000) })
+      .where(eq(auctions.id, auction.id));
+    await closeDueAuctions(database.db);
+    // Winning opened a sale, which is open business too.
+    expect((await aliceClient.post('/api/me/account/close', { password: PASSWORD })).statusCode).toBe(409);
+
+    const bobClient = await signIn(h, bob);
+    const closed = await bobClient.post('/api/me/account/close', { password: PASSWORD });
+    expect(closed.statusCode).toBe(200);
+    const [row] = await database.db.select().from(users).where(eq(users.id, bob.id));
+    expect(row).toMatchObject({ name: 'Deleted user', phone: null, passwordHash: null });
+    expect(row!.email).not.toBe(bob.email);
+    expect(row!.deletedAt).not.toBeNull();
+    // The session ended with the account, and the old password opens nothing.
+    expect((await bobClient.get('/api/auth/me')).json().user).toBeNull();
+    const again = await h.client().post('/api/auth/login', { email: bob.email, password: PASSWORD });
+    expect(again.statusCode).toBe(401);
   });
 });

@@ -24,7 +24,9 @@ import { limit, requireRole } from '../../http/security.ts';
 import { parse, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
 import { revokeAllSessions } from '../auth/sessions.ts';
+import { voidBidsOf } from '../bids/voidBids.ts';
 import { getPagination, paginate } from '../auctions/query.ts';
+import { releaseAuctionHold } from './engine.ts';
 import { recomputeRisk } from './score.ts';
 import { linkedAccounts, tracesOf } from './traces.ts';
 
@@ -170,6 +172,8 @@ export function riskRoutes(db: Db) {
           tx,
           involved.map((row) => row.userId)
         );
+        // If the engine stopped the auction over this, dismissing it lets the auction run again.
+        if (input.decision === 'DISMISSED' && updated.auctionId) await releaseAuctionHold(tx, updated.auctionId);
         await recordAdminAction(tx, request, {
           action: `fraud_signal_${input.decision.toLowerCase()}`,
           targetType: 'FraudSignal',
@@ -287,6 +291,12 @@ export function riskRoutes(db: Db) {
                 resolutionNote: input.note ?? 'Account marked safe',
               })
               .where(inArray(fraudSignals.id, signalIds));
+            // Auctions the engine stopped over those signals run again.
+            const held = await tx
+              .selectDistinct({ auctionId: fraudSignals.auctionId })
+              .from(fraudSignals)
+              .where(inArray(fraudSignals.id, signalIds));
+            for (const row of held) if (row.auctionId) await releaseAuctionHold(tx, row.auctionId);
             const involved = await tx
               .select({ userId: fraudSignalUsers.userId })
               .from(fraudSignalUsers)
@@ -303,7 +313,11 @@ export function riskRoutes(db: Db) {
             .set({ status, statusReason: input.note ?? 'Set by an administrator' })
             .where(eq(users.id, id));
           // A banned account is signed out everywhere, not just refused from now on.
-          if (status === 'BANNED') await revokeAllSessions(tx, id);
+          if (status === 'BANNED') {
+            await revokeAllSessions(tx, id);
+            // Their bids come out of the auctions still running.
+            await voidBidsOf(tx, id, input.note ?? 'Account banned after a risk review');
+          }
         }
 
         await recordAdminAction(tx, request, {

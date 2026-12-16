@@ -136,6 +136,31 @@ describe('registration and verification', () => {
     expect((await findUser(owner.email))!.passwordHash).toBe(owner.passwordHash);
   });
 
+  test('neither the lock nor a taken phone number says which emails have accounts', async () => {
+    const known = await makeAccount(database.db);
+    const guess = (email: string) =>
+      h.app.inject({
+        method: 'POST',
+        url: '/api/auth/login',
+        headers: { origin: ORIGIN },
+        payload: { email, password: 'Wrong!Passw0rd' },
+        remoteAddress: '203.0.113.50',
+      });
+    // An address nobody registered locks after the same number of wrong guesses.
+    for (const email of [known.email, 'nobody@mail.test']) {
+      for (let i = 0; i < LOGIN_MAX_FAILED_ATTEMPTS; i += 1) expect((await guess(email)).statusCode).toBe(401);
+      expect([email, (await guess(email)).json().code]).toEqual([email, 'LOGIN_LOCKED']);
+    }
+
+    // Registering with a number that is already someone's is refused the same way
+    // whether the email is free or already has an account.
+    await makeAccount(database.db, { phone: NEW_PHONE });
+    for (const email of [known.email, 'free@mail.test']) {
+      const res = await h.client().post('/api/auth/register', { ...NEW_USER, email });
+      expect([email, res.statusCode, res.json().code]).toEqual([email, 409, 'PHONE_IN_USE']);
+    }
+  });
+
   test('a phone number in use, verified or still pending, is refused', async () => {
     await makeAccount(database.db, { phone: NEW_PHONE });
     const owned = await h.client().post('/api/auth/register', NEW_USER);

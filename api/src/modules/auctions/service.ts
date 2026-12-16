@@ -1,11 +1,13 @@
 /**
  * Reading, opening, cancelling and removing auctions.
  */
-import { and, count, desc, eq, isNull, notInArray, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, inArray, isNull, notInArray, or, sql } from 'drizzle-orm';
 import {
   AUCTION_FINAL_STATUSES,
   DEFAULT_AUCTION_DURATION_MS,
   MAX_AUCTION_DURATION_MS,
+  MIN_LISTING_IMAGES,
+  PENDING_REVIEW_REASON,
   OWNER_AUCTION_SELF_CANCEL_WINDOW_MS,
   agorotToShekels,
   minimumNextBid,
@@ -22,17 +24,19 @@ import {
   outbox,
   proxyBids,
   users,
+  voidedBids,
   type Auction,
   type AuctionMedia,
   type User,
 } from '../../db/schema.ts';
 import { AppError, isUniqueViolation } from '../../http/errors.ts';
 import { activePlan } from '../money/subscriptions.ts';
-import { assertMayList, dealerBadge, sellerTrust } from '../verification/routes.ts';
+import { assertMayList, dealerBadge, loadVerificationSettings, sellerTrust } from '../verification/routes.ts';
 import type { MarketContext } from '../context.ts';
 import { depositState } from '../money/holds.ts';
 import { loadMoneySettings } from '../money/settings.ts';
 import { defaultCard, hasUnpaidFees } from '../money/standing.ts';
+import { maskContacts } from './contacts.ts';
 import { lockAuction, needsRefresh, refreshAuction } from './lifecycle.ts';
 import { presentAuction, presentAuctionCard, presentBid, presentCar, presentMedia, type Viewer } from './present.ts';
 import { buildAuctionListQuery, getPagination, paginate, type AuctionListQuery } from './query.ts';
@@ -104,7 +108,9 @@ export async function getAuctionDetail(ctx: MarketContext, auctionId: string, vi
   const isAdmin = viewer?.role === 'admin';
   const isSeller = viewer?.id === auction.sellerUserId;
   // Drafts and cancelled auctions are not public; a removed car takes its auctions with it.
-  const hiddenFromPublic = car.deletedAt !== null || auction.status === 'draft';
+  // A listing waiting for an administrator's approval is nobody's business but theirs.
+  const hiddenFromPublic =
+    car.deletedAt !== null || auction.status === 'draft' || auction.suspensionReason === PENDING_REVIEW_REASON;
   if (hiddenFromPublic && !isAdmin && !isSeller) throw new AppError(404, 'AUCTION_NOT_FOUND', 'Auction not found');
 
   const bidRows = await ctx.db
@@ -164,10 +170,16 @@ export async function getAuctionDetail(ctx: MarketContext, auctionId: string, vi
       media: presentMedia(auction, ctx.media),
       // Who a private seller is, is for the winner (and the administrators) to know. A
       // dealer's trading name is public and comes separately, in `dealer`.
-      carId: presentCar(car, ctx.media, {
-        id: car.createdBy,
-        name: isAdmin || isSeller || isWinner ? row.sellerName : null,
-      }),
+      carId: {
+        ...presentCar(car, ctx.media, {
+          id: car.createdBy,
+          name: isAdmin || isSeller || isWinner ? row.sellerName : null,
+        }),
+        // A phone number or an address in the text would let the two sides meet off the
+        // site before the sale. The seller sees what they wrote; the winner is given
+        // the seller's details by the deal anyway.
+        description: isAdmin || isSeller || isWinner ? car.description : maskContacts(car.description),
+      },
     },
     bids: bidRows.map(({ bid, bidderName }) => presentBid(bid, viewer, ctx.env.AUTH_SECRET, bidderName)),
     ...(winnerDisplayName ? { winnerDisplayName } : {}),
@@ -218,7 +230,23 @@ export async function createAuction(ctx: MarketContext, user: User, input: Creat
   if (!car.governmentVerified) {
     throw new AppError(400, 'CAR_NOT_VERIFIED', 'Car plate must be government-verified before creating an auction');
   }
+  // The form asks for a photo, but a direct request could skip it and put a car
+  // nobody can see up for bidding.
+  if (car.images.length < MIN_LISTING_IMAGES) {
+    throw new AppError(400, 'CAR_NEEDS_PHOTOS', 'Add at least one photo of the car before opening an auction');
+  }
   if (car.status === 'sold') throw new AppError(409, 'CAR_SOLD', 'This car was already sold in an auction');
+  // The car is marked sold only when its deal completes. Until then it is promised to
+  // that buyer, and a second auction would promise it to someone else as well.
+  const [openSale] = await ctx.db
+    .select({ id: deals.id })
+    .from(deals)
+    .innerJoin(auctions, eq(auctions.id, deals.auctionId))
+    .where(and(eq(auctions.carId, car.id), inArray(deals.state, ['offered', 'pending', 'disputed'])))
+    .limit(1);
+  if (openSale) {
+    throw new AppError(409, 'CAR_SALE_PENDING', 'This car has a sale in progress and cannot be listed again yet');
+  }
   await assertMayList(ctx.db, user);
 
   // A seller is charged a commission when the car sells and a fee if they back out,
@@ -268,6 +296,10 @@ export async function createAuction(ctx: MarketContext, user: User, input: Creat
     throw new AppError(400, 'VALIDATION_ERROR', 'Auction media must be photos of the listed car');
   }
 
+  // With review switched on, a listing by anyone but an administrator is created held
+  // and shown to nobody else until an administrator lets it through.
+  const held = user.role !== 'admin' && (await loadVerificationSettings(ctx.db)).listingReviewRequired;
+
   try {
     const auction = await ctx.db.transaction(async (tx) => {
       const [created] = await tx
@@ -280,13 +312,16 @@ export async function createAuction(ctx: MarketContext, user: User, input: Creat
           startPriceAgorot: shekelsToAgorot(startPrice),
           reservePriceAgorot: reservePrice === null ? null : shekelsToAgorot(reservePrice),
           buyNowPriceAgorot: buyNowPrice === null ? null : shekelsToAgorot(buyNowPrice),
-          status: startsAt <= now ? 'live' : 'upcoming',
+          status: held ? 'paused' : startsAt <= now ? 'live' : 'upcoming',
+          isSuspended: held,
+          suspensionReason: held ? PENDING_REVIEW_REASON : null,
           media,
         })
         .returning();
       if (!created) throw new Error('Auction insert returned no row');
       await tx.insert(outbox).values({
-        topic: 'auction.created',
+        // A held listing is not announced: there is nothing for anyone to see yet.
+        topic: held ? 'auction.review_requested' : 'auction.created',
         payload: { auctionId: created.id, sellerUserId: created.sellerUserId, status: created.status },
       });
       return created;
@@ -335,9 +370,17 @@ export async function cancelAuction(ctx: MarketContext, user: User, auctionId: s
       .where(eq(auctions.id, auction.id))
       .returning();
     if (!cancelled) throw new Error(`Auction ${auction.id} disappeared while locked`);
+    const bidders = await tx.selectDistinct({ userId: bids.userId }).from(bids).where(eq(bids.auctionId, cancelled.id));
     await tx.insert(outbox).values({
       topic: 'auction.cancelled',
-      payload: { auctionId: cancelled.id, sellerUserId: cancelled.sellerUserId, bidsCount: cancelled.bidsCount },
+      payload: {
+        auctionId: cancelled.id,
+        sellerUserId: cancelled.sellerUserId,
+        bidsCount: cancelled.bidsCount,
+        bidderUserIds: bidders.map((b) => b.userId),
+        // An administrator turning a new listing down, as opposed to calling off a sale.
+        reviewRejected: auction.suspensionReason === PENDING_REVIEW_REASON,
+      },
     });
     return { before: auction, auction: cancelled };
   });
@@ -379,7 +422,12 @@ export async function deleteAuction(ctx: MarketContext, auctionId: string): Prom
       .select({ total: count() })
       .from(bids)
       .where(eq(bids.auctionId, auctionId));
-    if (total > 0) {
+    // Bids that were voided are records too: who bid, how much, and why it was undone.
+    const [{ voided } = { voided: 0 }] = await tx
+      .select({ voided: count() })
+      .from(voidedBids)
+      .where(eq(voidedBids.auctionId, auctionId));
+    if (total > 0 || voided > 0) {
       throw new AppError(
         409,
         'AUCTION_HAS_BIDS',

@@ -722,6 +722,45 @@ describe('the deal after an auction', () => {
     expect(await database.db.select().from(fees)).toHaveLength(0);
     expect(sandbox.calls).toHaveLength(0);
   });
+
+  test('switching fees on later does not charge a sale made while the site was free', async () => {
+    await bid(alice, 21_000);
+    await close();
+    const deal = await dealOf();
+    expect(deal.terms).toMatchObject({ enabled: false });
+
+    await moneyOn();
+    const shown = (await (await signIn(h, alice)).get(`/api/deals/${deal.id}`)).json().deal;
+    expect(shown.costs).toEqual({ commission: 0, cancellation: 0, deposit: 0 });
+    await confirmDeal(database.db, deal.id, alice.id);
+    await confirmDeal(database.db, deal.id, seller.id);
+    await settle();
+    expect((await dealOf()).state).toBe('completed');
+    expect(await database.db.select().from(fees)).toHaveLength(0);
+  });
+
+  test('a rate raised after the sale does not raise what that sale costs', async () => {
+    const deal = await soldToBob();
+    expect(deal.terms).toMatchObject({ enabled: true, buyerCommission: DEFAULT_MONEY_SETTINGS.buyerCommission });
+
+    // Ten times the commission, decided after the hammer.
+    const raised = { ...DEFAULT_MONEY_SETTINGS.buyerCommission, rateBps: 1500, max: 100_000 };
+    await moneyOn({ buyerCommission: raised, sellerCommission: raised });
+    await confirmDeal(database.db, deal.id, bob.id);
+    await confirmDeal(database.db, deal.id, seller.id);
+    await settle();
+    // Still 1.5% of 30,000, the rate bob bid under.
+    expect(await feesOf(bob)).toEqual([expect.objectContaining({ kind: 'buyer_commission', amountAgorot: 45_000 })]);
+  });
+
+  test('switching fees off stops charging, whatever a deal recorded', async () => {
+    const deal = await soldToBob();
+    await saveMoneySettings(database.db, { ...DEFAULT_MONEY_SETTINGS, enabled: false }, null);
+    await confirmDeal(database.db, deal.id, bob.id);
+    await confirmDeal(database.db, deal.id, seller.id);
+    await settle();
+    expect(await database.db.select().from(fees)).toHaveLength(0);
+  });
 });
 
 /** A cancel that is expected to be refused. */
@@ -994,9 +1033,13 @@ describe('fees that could not be collected', () => {
     const [owed] = await feesOf(seller);
     expect(owed).toMatchObject({ status: 'failed', lastError: 'The card has insufficient funds', attempts: 1 });
     expect(await database.db.select().from(invoices).where(eq(invoices.userId, seller.id))).toHaveLength(0);
+    // The seller is told, once, rather than finding out at the next listing.
+    const failures = await database.db.select().from(outbox).where(eq(outbox.topic, 'fee.failed'));
+    expect(failures.map((event) => event.payload)).toEqual([{ feeId: owed!.id, userId: seller.id }]);
     // A refusal is not retried on its own.
     await settle(new Date(Date.now() + 24 * 60 * 60 * 1000));
     expect((await feesOf(seller))[0]!.attempts).toBe(1);
+    expect(await database.db.select().from(outbox).where(eq(outbox.topic, 'fee.failed'))).toHaveLength(1);
 
     const client = await signIn(h, seller);
     expect((await client.get('/api/payments')).json()).toMatchObject({

@@ -255,8 +255,11 @@ describe('requiring it to list', () => {
     h.registerPlate('1234567');
     const car = await makeCar(database.db, seller);
     const on = await asAdmin.put('/api/admin/verification/settings', { sellerIdentityRequired: true });
-    expect(on.json()).toEqual({ sellerIdentityRequired: true });
-    expect(await loadVerificationSettings(database.db)).toEqual({ sellerIdentityRequired: true });
+    expect(on.json()).toEqual({ sellerIdentityRequired: true, listingReviewRequired: false });
+    expect(await loadVerificationSettings(database.db)).toEqual({
+      sellerIdentityRequired: true,
+      listingReviewRequired: false,
+    });
     expect((await asSeller.get('/api/verification')).json().requiredToList).toBe(true);
 
     const refused = await list(asSeller);
@@ -291,7 +294,10 @@ describe('requiring it to list', () => {
     } finally {
       await off.app.close();
     }
-    expect(await loadVerificationSettings(database.db)).toEqual({ sellerIdentityRequired: false });
+    expect(await loadVerificationSettings(database.db)).toEqual({
+      sellerIdentityRequired: false,
+      listingReviewRequired: false,
+    });
   });
 });
 

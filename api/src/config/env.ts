@@ -66,6 +66,12 @@ const schema = z
     MEDIA_STORAGE: z.enum(['none', 'disk', 's3']).default('none'),
     MEDIA_DIR: z.string().trim().default('./data/media'),
     /**
+     * Seals the private files (identity documents and other papers) before they reach
+     * the disk or the bucket: 64 hex characters, from `openssl rand -hex 32`. Losing it
+     * makes every sealed file unreadable, so keep a copy somewhere safe.
+     */
+    MEDIA_ENCRYPTION_KEY: z.string().trim().optional(),
+    /**
      * The address browsers load files from, without a trailing slash. Defaults to this
      * API (`/api/media`); a CDN in front of the bucket's `public/` folder can take the
      * public files, in which case `/file/...` links must still reach the API.
@@ -98,6 +104,16 @@ const schema = z
     }
     if (env.MEDIA_BASE_URL && !/^https?:\/\/[^\s?#]+$/.test(env.MEDIA_BASE_URL)) {
       problem('MEDIA_BASE_URL', 'must be an http(s) address without a query');
+    }
+    if (env.MEDIA_ENCRYPTION_KEY && !/^[0-9a-f]{64}$/i.test(env.MEDIA_ENCRYPTION_KEY)) {
+      problem('MEDIA_ENCRYPTION_KEY', 'must be 64 hex characters; generate one with `openssl rand -hex 32`');
+    }
+    if (env.NODE_ENV === 'production' && env.MEDIA_STORAGE !== 'none' && !env.MEDIA_ENCRYPTION_KEY) {
+      // People's identity documents are stored here: never in the clear on a live site.
+      problem(
+        'MEDIA_ENCRYPTION_KEY',
+        'required in production when uploads are on; generate one with `openssl rand -hex 32`'
+      );
     }
     if (env.NODE_ENV === 'production' && env.MEDIA_STORAGE !== 'none' && !env.MEDIA_BASE_URL) {
       problem('MEDIA_BASE_URL', 'required in production when uploads are on');

@@ -2,7 +2,7 @@ import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
 import { agorotToShekels } from '@shared';
 import type { Db } from '../../db/client.ts';
-import { limit, requireUser } from '../../http/security.ts';
+import { limit, requireCurrentTerms, requireUser } from '../../http/security.ts';
 import { parse, uuid } from '../../http/validation.ts';
 import { placeBid } from './placeBid.ts';
 
@@ -41,6 +41,7 @@ export function bidRoutes(db: Db) {
     // inside the bid transaction, under the auction lock, and every refusal is audited.
     app.post('/', limit(30), async (request, reply) => {
       const user = requireUser(request);
+      requireCurrentTerms(request, user);
       const input = parse(body, request.body);
       const result = await placeBid(db, {
         auctionId: input.auctionId,

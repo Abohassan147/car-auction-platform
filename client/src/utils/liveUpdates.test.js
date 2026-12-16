@@ -82,6 +82,25 @@ describe('applyAuctionMessage', () => {
   });
 });
 
+describe('bids taken out after an account was banned', () => {
+  const shown = { _id: 'a1', status: 'live', currentPrice: 2500, bidsCount: 4 };
+
+  test('a lower count is refused from an ordinary message, as going back in time', () => {
+    expect(applyAuctionMessage(shown, { auctionId: 'a1', currentPrice: 1600, bidsCount: 2 })).toBe(shown);
+  });
+
+  test('the same numbers marked as voided are the newer ones, on a page and on a card', () => {
+    const message = { auctionId: 'a1', currentPrice: 1600, bidsCount: 2, voided: true };
+    expect(applyAuctionMessage(shown, message)).toMatchObject({ currentPrice: 1600, bidsCount: 2, status: 'live' });
+    expect(applyListMessage([shown], message)[0]).toMatchObject({ currentPrice: 1600, bidsCount: 2 });
+  });
+
+  test('it still cannot reopen an auction that is over', () => {
+    const over = { ...shown, status: 'sold' };
+    expect(applyAuctionMessage(over, { auctionId: 'a1', currentPrice: 1600, bidsCount: 2, voided: true })).toBe(over);
+  });
+});
+
 describe('isBehind', () => {
   test('fewer bids, or running when the page already shows the end, is behind', () => {
     expect(isBehind(auction({ bidsCount: 3 }), { bidsCount: 2, status: 'live' })).toBe(true);

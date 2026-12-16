@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 const LINKS = [
   { to: "/how-it-works", label: "footer.howItWorks" },
   { to: "/auctions", label: "footer.auctions" },
+  { to: "/contact", label: "footer.contact" },
   { to: "/contact-support", label: "footer.contactSupport" },
   { to: "/terms", label: "footer.terms" },
   { to: "/privacy", label: "footer.privacy" },

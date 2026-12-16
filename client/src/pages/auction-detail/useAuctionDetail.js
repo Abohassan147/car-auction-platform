@@ -136,6 +136,14 @@ export default function useAuctionDetail(id) {
   const applyMessage = useCallback((message) => {
     if (!sameId(message?.auctionId, id)) return;
     setAuction((prev) => applyAuctionMessage(prev, message));
+    if (message.voided) {
+      // Bids were taken out. The history cannot be patched from the message, so it is
+      // loaded again; what is shown is lowered first, or the fresh answer would look
+      // older than the page and be asked for again.
+      auctionRef.current = applyAuctionMessage(auctionRef.current, message);
+      reloadRef.current();
+      return;
+    }
     setBids((prev) => mergeBids(prev, message.bids));
     if (message.extended) setExtended(true);
   }, [id]);

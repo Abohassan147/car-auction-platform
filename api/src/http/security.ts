@@ -24,6 +24,8 @@ declare module 'fastify' {
   interface FastifyInstance {
     /** True when administrators must have two-step sign-in on. */
     adminTwoFactorRequired: boolean;
+    /** The version of the terms of use in force. */
+    termsVersion: string;
   }
   interface FastifyRequest {
     /** The signed-in session, or null for an anonymous request. */
@@ -56,6 +58,7 @@ export async function installSecurity(app: FastifyInstance, { env, db, systemCon
   app.decorateRequest('auth', null);
   app.decorateRequest('adminPending', false);
   app.decorate('adminTwoFactorRequired', adminTwoFactorRequired(env));
+  app.decorate('termsVersion', env.TERMS_VERSION);
 
   // Cross-site request forgery. The session cookie is sent by the browser on its own,
   // so a state-changing request must also prove which page made it. Browsers attach
@@ -111,6 +114,30 @@ export async function installSecurity(app: FastifyInstance, { env, db, systemCon
       'The platform is temporarily down for maintenance. Please try again shortly.'
     );
   });
+}
+
+/**
+ * An administrator with all of the tools. The ones that change who can do what, or
+ * how the whole site behaves, ask for this instead of `requireRole(request, 'admin')`.
+ * @throws AppError 403 OWNER_ONLY for a staff administrator.
+ */
+export function requireOwner(request: FastifyRequest): User {
+  const user = requireRole(request, 'admin');
+  if (user.adminLevel !== 'owner') {
+    throw new AppError(403, 'OWNER_ONLY', 'This needs an administrator with full access.');
+  }
+  return user;
+}
+
+/**
+ * Refuses a user who has not accepted the terms in force. An account accepts the terms
+ * when it registers; after the terms change, it is asked again before it bids or
+ * lists. Administrators act for the site and are not asked.
+ * @throws AppError 403 TERMS_NOT_ACCEPTED
+ */
+export function requireCurrentTerms(request: FastifyRequest, user: User): void {
+  if (user.role === 'admin' || user.termsVersion === request.server.termsVersion) return;
+  throw new AppError(403, 'TERMS_NOT_ACCEPTED', 'The terms of use have changed. Accept the new version to continue.');
 }
 
 /** The signed-in user. @throws AppError 401 when anonymous, 403 when banned. */

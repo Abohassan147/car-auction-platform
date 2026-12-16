@@ -8,9 +8,10 @@ import { eq } from 'drizzle-orm';
 import { afterAll, beforeAll, beforeEach, describe, expect, test } from 'vitest';
 import { OWNER_AUCTION_SELF_CANCEL_WINDOW_MS } from '@shared';
 import type { Database } from '../src/db/client.ts';
-import { adminAuditLog, auctions, cars, outbox } from '../src/db/schema.ts';
+import { adminAuditLog, auctions, cars, outbox, systemConfig } from '../src/db/schema.ts';
 import type { Auction, User } from '../src/db/schema.ts';
 import { getPagination, likePattern, paginate, parseLotSearch } from '../src/modules/auctions/query.ts';
+import { closeDueAuctions } from '../src/modules/auctions/lifecycle.ts';
 import { assertOwnerMayCancel } from '../src/modules/auctions/service.ts';
 import { placeBid } from '../src/modules/bids/placeBid.ts';
 import { createHarness, makeAccount, signIn, type Client, type Harness } from './support/app.ts';
@@ -344,6 +345,8 @@ describe('POST /api/auctions', () => {
 
     const unverified = await makeCar(db, seller, { governmentVerified: false });
     expect((await create({ carId: unverified.id })).json().code).toBe('CAR_NOT_VERIFIED');
+    const noPhotos = await makeCar(db, seller, { images: [] });
+    expect((await create({ carId: noPhotos.id })).json().code).toBe('CAR_NEEDS_PHOTOS');
 
     expect((await create({})).statusCode).toBe(201);
     const again = await create({});
@@ -355,6 +358,18 @@ describe('POST /api/auctions', () => {
     const byAdmin = await create({ carId: adminCar.id }, await signIn(h, admin));
     expect(byAdmin.statusCode).toBe(201);
     expect(byAdmin.json().sellerUserId).toBe(seller.id);
+  });
+
+  test('refuses a car whose earlier sale is still in progress', async () => {
+    const { db } = database;
+    const car = await makeCar(db, seller);
+    const first = await makeAuction(db, car, { endsAt: new Date(Date.now() - 1000) });
+    await recordBid(db, first, bidder, 1500);
+    await closeDueAuctions(db);
+    expect(await getAuction(db, first.id)).toMatchObject({ status: 'sold', dealStatus: 'pending' });
+
+    const again = await create({ carId: car.id });
+    expect([again.statusCode, again.json().code]).toEqual([409, 'CAR_SALE_PENDING']);
   });
 
   test('two simultaneous requests for one car open one auction', async () => {
@@ -506,5 +521,115 @@ describe('DELETE /api/auctions/:id', () => {
     expect(await db.select().from(auctions)).toHaveLength(1);
     expect((await db.select().from(adminAuditLog))[0]).toMatchObject({ action: 'delete_auction', targetId: empty.id });
     expect((await adminClient.delete(`/api/auctions/${empty.id}`)).statusCode).toBe(404);
+  });
+});
+
+describe('after the terms change', () => {
+  test('an account that accepted an older version is asked again before it bids or lists', async () => {
+    const { db } = database;
+    const old = await makeAccount(db, { termsVersion: '2025-01' });
+    const client = await signIn(h, old);
+    const auction = await makeAuction(db, await makeCar(db, seller));
+
+    const refused = await client.post('/api/bids', { auctionId: auction.id, amount: 1100 });
+    expect([refused.statusCode, refused.json().code]).toEqual([403, 'TERMS_NOT_ACCEPTED']);
+    const car = await makeCar(db, old);
+    const listing = await client.post('/api/auctions', { carId: car.id, startPrice: 1000 });
+    expect(listing.json().code).toBe('TERMS_NOT_ACCEPTED');
+    // Reading is not stopped, and the account says which version it accepted.
+    expect((await client.get(`/api/auctions/${auction.id}`)).statusCode).toBe(200);
+    expect((await client.get('/api/auth/me')).json().user.termsVersion).toBe('2025-01');
+
+    const accepted = await client.post('/api/auth/terms/accept');
+    expect(accepted.json().user.termsVersion).toBe(h.env.TERMS_VERSION);
+    expect((await client.post('/api/bids', { auctionId: auction.id, amount: 1100 })).statusCode).toBe(201);
+  });
+
+  test('an administrator is not asked', async () => {
+    const { db } = database;
+    const boss = await makeAccount(db, { role: 'admin', termsVersion: null });
+    const car = await makeCar(db, seller);
+    const res = await (await signIn(h, boss)).post('/api/auctions', { carId: car.id, startPrice: 1000 });
+    expect(res.statusCode).toBe(201);
+  });
+});
+
+describe('review before a listing goes up', () => {
+  const reviewOn = () =>
+    database.db
+      .update(systemConfig)
+      .set({ settings: { verification: { sellerIdentityRequired: false, listingReviewRequired: true } } })
+      .where(eq(systemConfig.id, 1));
+  const list = async (carOwner: User, as: Client) =>
+    as.post('/api/auctions', { carId: (await makeCar(database.db, carOwner)).id, startPrice: 1000 });
+
+  test('a new listing is held and hidden until an administrator approves it', async () => {
+    const { db } = database;
+    await reviewOn();
+    const owner = await signIn(h, seller);
+    const created = await list(seller, owner);
+    expect(created.statusCode).toBe(201);
+    expect(created.json()).toMatchObject({ status: 'paused', isSuspended: true });
+    const id: string = created.json().id;
+    // Nothing is announced while there is nothing to see.
+    expect(await db.select().from(outbox).where(eq(outbox.topic, 'auction.created'))).toHaveLength(0);
+
+    // Not in the list, not on its own page, not shareable. The seller still sees it.
+    const visitor = await signIn(h, bidder);
+    expect((await h.client().get('/api/auctions')).json().items).toEqual([]);
+    expect((await h.client().get(`/api/auctions/${id}`)).statusCode).toBe(404);
+    expect((await visitor.get(`/api/auctions/${id}`)).statusCode).toBe(404);
+    expect((await h.client().get(`/share/auctions/${id}`)).statusCode).toBe(404);
+    expect((await owner.get(`/api/auctions/${id}`)).json().auction.suspensionReason).toBe('PENDING_REVIEW');
+    // And nobody can bid on it.
+    expect((await visitor.post('/api/bids', { auctionId: id, amount: 1100 })).statusCode).toBe(403);
+
+    const approved = await (await signIn(h, admin)).post(`/api/admin/auctions/${id}/suspend`, { isSuspended: false });
+    expect(approved.json()).toMatchObject({ status: 'live', isSuspended: false });
+    expect((await h.client().get(`/api/auctions/${id}`)).statusCode).toBe(200);
+    expect((await h.client().get('/api/auctions')).json().items).toHaveLength(1);
+    expect((await visitor.post('/api/bids', { auctionId: id, amount: 1100 })).statusCode).toBe(201);
+    const told = await db.select().from(outbox).where(eq(outbox.topic, 'auction.approved'));
+    expect(told.map((event) => event.payload)).toEqual([{ auctionId: id, sellerUserId: seller.id }]);
+    const audit = (await db.select().from(adminAuditLog).orderBy(adminAuditLog.id)).at(-1);
+    expect(audit).toMatchObject({ action: 'approve_listing', targetId: id });
+  });
+
+  test('turning a listing down is recorded as that, so the seller is told', async () => {
+    const { db } = database;
+    await reviewOn();
+    const created = await list(seller, await signIn(h, seller));
+    const id: string = created.json().id;
+    const res = await (await signIn(h, admin)).post(`/api/auctions/${id}/cancel`);
+    expect(res.statusCode).toBe(200);
+    const [event] = await db.select().from(outbox).where(eq(outbox.topic, 'auction.cancelled'));
+    expect(event!.payload).toMatchObject({ auctionId: id, reviewRejected: true });
+    // The car is free to be listed again.
+    expect((await getAuction(db, id)).status).toBe('cancelled');
+  });
+
+  test('an administrator listing for a seller is not held, and with review off nobody is', async () => {
+    await reviewOn();
+    const byAdmin = await list(seller, await signIn(h, admin));
+    expect(byAdmin.json()).toMatchObject({ status: 'live', isSuspended: false });
+
+    await database.db.update(systemConfig).set({ settings: {} }).where(eq(systemConfig.id, 1));
+    const open = await list(seller, await signIn(h, seller));
+    expect(open.json()).toMatchObject({ status: 'live', isSuspended: false });
+  });
+});
+
+describe('contact details in a description', () => {
+  test('are hidden from everyone but the seller and the administrators', async () => {
+    const { db } = database;
+    const car = await makeCar(db, seller, { description: 'One owner. Call 050-1234567 or dana@mail.test' });
+    const auction = await makeAuction(db, car);
+    const text = async (client: Client) =>
+      (await client.get(`/api/auctions/${auction.id}`)).json().auction.carId.description;
+
+    expect(await text(h.client())).toBe('One owner. Call ••• or •••');
+    expect(await text(await signIn(h, bidder))).toBe('One owner. Call ••• or •••');
+    expect(await text(await signIn(h, seller))).toBe('One owner. Call 050-1234567 or dana@mail.test');
+    expect(await text(await signIn(h, admin))).toBe('One owner. Call 050-1234567 or dana@mail.test');
   });
 });

@@ -276,6 +276,12 @@ function bidHeaders(idempotencyKey) {
 
 export const backend = {
   // auth
+  /** Everything the site holds about the signed-in user (GET /me/export). */
+  exportMyData: () => get('/me/export'),
+  /** Closes the signed-in user's own account (POST /me/account/close). */
+  closeMyAccount: (password) => post('/me/account/close', { password }),
+  /** Accepts the terms of use in force (POST /auth/terms/accept). */
+  acceptTerms: () => post('/auth/terms/accept', {}),
   /** Registers a new user account (POST /auth/register). */
   register: (body) => post('/auth/register', body),
   /** Authenticates a user with email and password (POST /auth/login). */
@@ -509,6 +515,8 @@ export const backend = {
   adminUpdateUser: (id, payload) => put(`/admin/users/${id}`, payload),
   /** Deletes a user as an admin (DELETE /admin/users/:id). */
   adminDeleteUser: (id) => del(`/admin/users/${id}`),
+  /** Sets how much of the tools an administrator has (PUT /admin/users/:id/level). Owners only. */
+  adminSetLevel: (id, adminLevel) => put(`/admin/users/${id}/level`, { adminLevel }),
   /** Lists the newest auctions for admin management; { items, total } (GET /admin/auctions). */
   adminAuctions: () => get('/admin/auctions'),
   /** Suspends or resumes an auction as an admin (POST /admin/auctions/:id/suspend). */

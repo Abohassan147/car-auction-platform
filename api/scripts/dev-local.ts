@@ -7,6 +7,9 @@
  *
  *   npm run dev:local -- --stop     stop the database server
  *   npm run dev:local -- --reset    wipe the local database first
+ *
+ * LOCAL_DB_NAME and LOCAL_DB_PORT give a second, separate database, which is how the
+ * browser tests get a freshly seeded one without touching a developer's own.
  */
 import { randomBytes } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
@@ -18,8 +21,9 @@ import { runMigrations } from '../src/db/migrate.ts';
 import { startEmbeddedPostgres } from './embeddedPostgres.ts';
 import { seedDemo } from './seed.ts';
 
-const DATA_DIR = path.join(tmpdir(), 'market-auction-dev-pg');
-const PORT = 54329;
+const NAME = (process.env.LOCAL_DB_NAME ?? 'dev').replace(/[^a-z0-9-]/gi, '');
+const DATA_DIR = path.join(tmpdir(), `market-auction-${NAME}-pg`);
+const PORT = Number(process.env.LOCAL_DB_PORT ?? 54329);
 const DATABASE = 'auction_dev';
 const flags = new Set(process.argv.slice(2));
 
@@ -45,7 +49,7 @@ await admin.end();
 process.env.PAYMENT_PROVIDER ??= 'sandbox';
 // Uploaded files go to a folder beside the database.
 process.env.MEDIA_STORAGE ??= 'disk';
-process.env.MEDIA_DIR ??= path.join(tmpdir(), 'market-auction-dev-media');
+process.env.MEDIA_DIR ??= path.join(tmpdir(), `market-auction-${NAME}-media`);
 
 const url = server.url(DATABASE);
 await runMigrations(url);

@@ -10,10 +10,18 @@
  * - The settings screen cannot overwrite the fee schedule, which has its own
  *   validated route.
  */
-import { and, count, desc, eq, gt, gte, inArray, isNull, or, sql } from 'drizzle-orm';
+import { and, count, desc, eq, gt, gte, isNull, sql } from 'drizzle-orm';
 import type { FastifyInstance } from 'fastify';
 import { z } from 'zod';
-import { AUCTION_FINAL_STATUSES, USER_ROLES, USER_STATUSES, agorotToShekels, type AuctionStatus } from '@shared';
+import {
+  ADMIN_LEVELS,
+  AUCTION_FINAL_STATUSES,
+  PENDING_REVIEW_REASON,
+  USER_ROLES,
+  USER_STATUSES,
+  agorotToShekels,
+  type AuctionStatus,
+} from '@shared';
 import type { DbOrTx } from '../../db/client.ts';
 import {
   adminAuditLog,
@@ -22,23 +30,18 @@ import {
   bids,
   cars,
   categories,
-  deals,
-  fees,
   outbox,
-  paymentMethods,
-  proxyBids,
   systemConfig,
-  uploads,
   users,
-  verificationCodes,
-  watchlistItems,
   type User,
 } from '../../db/schema.ts';
 import { AppError, isUniqueViolation } from '../../http/errors.ts';
-import { limit, requireRole } from '../../http/security.ts';
+import { limit, requireOwner, requireRole } from '../../http/security.ts';
 import { parse, personName, phone, uuid } from '../../http/validation.ts';
 import { recordAdminAction } from '../../services/audit.ts';
+import { openBusiness, wipeAccount } from '../account/closure.ts';
 import { lockAuction } from '../auctions/lifecycle.ts';
+import { voidBidsOf } from '../bids/voidBids.ts';
 import { issueCode } from '../auth/codes.ts';
 import { revokeAllSessions } from '../auth/sessions.ts';
 import type { MarketContext } from '../context.ts';
@@ -64,6 +67,7 @@ const userBody = z.object({
   // A number can be corrected, not removed: an account without one cannot sign in.
   phone: phone.optional(),
 });
+const levelBody = z.object({ adminLevel: z.enum(ADMIN_LEVELS) });
 const suspendBody = z.object({ isSuspended: z.boolean(), reason: shortNote.optional() });
 const configBody = z.object({
   auctionsPaused: z.boolean().optional(),
@@ -78,6 +82,7 @@ const presentUser = (user: User) => ({
   email: user.email,
   phone: user.phone,
   role: user.role,
+  adminLevel: user.role === 'admin' ? user.adminLevel : null,
   status: user.status,
   statusReason: user.statusReason,
   isEmailVerified: user.isEmailVerified,
@@ -146,40 +151,6 @@ export function adminRoutes(ctx: MarketContext) {
     const [user] = await tx.select().from(users).where(eq(users.id, id)).for('update');
     if (!user || user.deletedAt) throw new AppError(404, 'USER_NOT_FOUND', 'User not found');
     return user;
-  }
-
-  /** What an account still has going on that removing it would leave hanging. */
-  async function openBusiness(tx: DbOrTx, userId: string): Promise<string[]> {
-    const [[selling], [dealing], [owing], [bidding]] = await Promise.all([
-      tx
-        .select({ n: count() })
-        .from(auctions)
-        .where(and(eq(auctions.sellerUserId, userId), sql`${auctions.status} not in ('ended', 'sold', 'cancelled')`)),
-      tx
-        .select({ n: count() })
-        .from(deals)
-        .where(
-          and(
-            inArray(deals.state, ['offered', 'pending', 'disputed']),
-            or(eq(deals.buyerUserId, userId), eq(deals.sellerUserId, userId))
-          )
-        ),
-      tx
-        .select({ n: count() })
-        .from(fees)
-        .where(and(eq(fees.userId, userId), inArray(fees.status, ['pending', 'failed']))),
-      tx
-        .select({ n: count() })
-        .from(bids)
-        .innerJoin(auctions, eq(auctions.id, bids.auctionId))
-        .where(and(eq(bids.userId, userId), sql`${auctions.status} not in ('ended', 'sold', 'cancelled')`)),
-    ]);
-    return [
-      ...(selling!.n > 0 ? ['auctions that are still open'] : []),
-      ...(dealing!.n > 0 ? ['a sale in progress'] : []),
-      ...(owing!.n > 0 ? ['fees that are not settled'] : []),
-      ...(bidding!.n > 0 ? ['bids on auctions that are still open'] : []),
-    ];
   }
 
   return async function routes(app: FastifyInstance): Promise<void> {
@@ -301,6 +272,10 @@ export function adminRoutes(ctx: MarketContext) {
         // new status must not lower the role first and then pass the check.
         const moderates = (body.status && body.status !== target.status) || (body.role && body.role !== target.role);
         if (moderates) assertModeratable(actor, target);
+        // Who is an administrator, a dealer or an ordinary user is the owners' decision.
+        if (body.role && body.role !== target.role && actor.adminLevel !== 'owner') {
+          throw new AppError(403, 'OWNER_ONLY', 'This needs an administrator with full access.');
+        }
         // The name and the phone are how an account is recognised and signs in: another
         // administrator's are not this one's to change, and one's own phone is changed
         // from the account page, where the new number has to be confirmed.
@@ -329,6 +304,8 @@ export function adminRoutes(ctx: MarketContext) {
 
         const change: Partial<typeof users.$inferInsert> = {};
         if (body.role) change.role = body.role;
+        // A new administrator starts with the daily tools only; an owner can widen that.
+        if (body.role === 'admin' && target.role !== 'admin') change.adminLevel = 'staff';
         if (body.status && body.status !== target.status) {
           change.status = body.status;
           // A restriction always says why; lifting one clears the reason.
@@ -356,7 +333,12 @@ export function adminRoutes(ctx: MarketContext) {
           }
         }
         // A banned account is signed out everywhere, not just refused from now on.
-        if (change.status === 'BANNED') await revokeAllSessions(tx, id);
+        if (change.status === 'BANNED') {
+          await revokeAllSessions(tx, id);
+          // And their bids come out of the auctions still running, so the price they
+          // pushed up does not stand.
+          await voidBidsOf(tx, id, 'Account banned by an administrator');
+        }
         if (phoneChange) {
           // The pending code is what "send me the code again" works from. With the
           // number unconfirmed the open sessions end: the owner signs in and confirms.
@@ -378,50 +360,45 @@ export function adminRoutes(ctx: MarketContext) {
       });
     });
 
-    app.delete('/users/:id', limit(30), async (request) => {
-      const actor = requireRole(request, 'admin');
+    // What an administrator may do: all of the tools, or the daily ones.
+    app.put('/users/:id/level', limit(30), async (request) => {
+      const actor = requireOwner(request);
       const { id } = parse(idParams, request.params);
-      const picture = await db.transaction(async (tx) => {
+      const { adminLevel } = parse(levelBody, request.body);
+      return db.transaction(async (tx) => {
+        const target = await loadUser(tx, id);
+        if (target.role !== 'admin')
+          throw new AppError(400, 'VALIDATION_ERROR', 'This account is not an administrator.');
+        // An owner cannot take their own access away, so there is always one left.
+        if (actor.id === target.id) {
+          throw new AppError(400, 'CANNOT_CHANGE_SELF', 'You cannot change your own level of access.');
+        }
+        const [updated] = (await tx.update(users).set({ adminLevel }).where(eq(users.id, id)).returning()) as [User];
+        await recordAdminAction(tx, request, {
+          action: 'update_admin_level',
+          targetType: 'User',
+          targetId: id,
+          metadata: { adminLevel, adminLevelBefore: target.adminLevel },
+        });
+        return presentUser(updated);
+      });
+    });
+
+    app.delete('/users/:id', limit(30), async (request) => {
+      const actor = requireOwner(request);
+      const { id } = parse(idParams, request.params);
+      const files = await db.transaction(async (tx) => {
         const target = await loadUser(tx, id);
         assertModeratable(actor, target);
         const open = await openBusiness(tx, id);
         if (open.length > 0) {
           throw new AppError(409, 'USER_HAS_OPEN_BUSINESS', `This account still has ${open.join(', ')}.`, { open });
         }
-        // Bids, sales and fees refer to the account, so the row stays; what says who
-        // the person is goes, and so does every way of signing in.
-        await tx
-          .update(users)
-          .set({
-            name: 'Deleted user',
-            email: `deleted-${id}@deleted.invalid`,
-            phone: null,
-            passwordHash: null,
-            isEmailVerified: false,
-            isPhoneVerified: false,
-            profilePictureKey: null,
-            tokenVersion: target.tokenVersion + 1,
-            deletedAt: new Date(),
-          })
-          .where(eq(users.id, id));
-        await revokeAllSessions(tx, id);
-        await tx.delete(verificationCodes).where(eq(verificationCodes.userId, id));
-        await tx.delete(watchlistItems).where(eq(watchlistItems.userId, id));
-        await tx.delete(proxyBids).where(eq(proxyBids.userId, id));
-        await tx
-          .update(paymentMethods)
-          .set({ removedAt: new Date(), isDefault: false })
-          .where(and(eq(paymentMethods.userId, id), isNull(paymentMethods.removedAt)));
+        const wiped = await wipeAccount(tx, target);
         await recordAdminAction(tx, request, { action: 'delete_user', targetType: 'User', targetId: id });
-        return target.profilePictureKey;
+        return wiped;
       });
-      if (picture) {
-        const rows = await db
-          .select({ id: uploads.id, key: uploads.key })
-          .from(uploads)
-          .where(eq(uploads.key, picture));
-        await deleteUploads(ctx.uploads, rows);
-      }
+      await deleteUploads(ctx.uploads, files);
       return { ok: true };
     });
 
@@ -515,8 +492,15 @@ export function adminRoutes(ctx: MarketContext) {
                 ? { topic: 'auction.live', payload: { auctionId: id, endsAt: updated!.endsAt.toISOString() } }
                 : { topic: 'auction.created', payload: { auctionId: id, status: updated!.status } }
           );
+        // Letting a new listing through is news for its seller.
+        const approved = !body.isSuspended && auction.suspensionReason === PENDING_REVIEW_REASON;
+        if (approved) {
+          await tx
+            .insert(outbox)
+            .values({ topic: 'auction.approved', payload: { auctionId: id, sellerUserId: auction.sellerUserId } });
+        }
         await recordAdminAction(tx, request, {
-          action: body.isSuspended ? 'suspend_auction' : 'resume_auction',
+          action: approved ? 'approve_listing' : body.isSuspended ? 'suspend_auction' : 'resume_auction',
           targetType: 'Auction',
           targetId: id,
           metadata: { reason: body.reason ?? null },
@@ -537,7 +521,7 @@ export function adminRoutes(ctx: MarketContext) {
       ['/auctions/resume-all', false],
     ] as const) {
       app.post(path, limit(30), async (request) => {
-        const actor = requireRole(request, 'admin');
+        const actor = requireOwner(request);
         const result = await db.transaction(async (tx) => {
           const outcome = await setMarketplacePaused(tx, paused, actor.id);
           if (outcome.changed) {
@@ -556,7 +540,8 @@ export function adminRoutes(ctx: MarketContext) {
 
     /* ---------- logs ---------- */
 
-    app.get('/logs/audit', async () => {
+    app.get('/logs/audit', async (request) => {
+      requireOwner(request);
       const [rows, [total]] = await Promise.all([
         db
           .select({
@@ -585,7 +570,8 @@ export function adminRoutes(ctx: MarketContext) {
       };
     });
 
-    app.get('/logs/api', async () => {
+    app.get('/logs/api', async (request) => {
+      requireOwner(request);
       const [rows, [total]] = await Promise.all([
         db.select().from(apiLogs).orderBy(desc(apiLogs.id)).limit(ADMIN_LIST_LIMIT),
         db.select({ n: count() }).from(apiLogs),
@@ -610,7 +596,7 @@ export function adminRoutes(ctx: MarketContext) {
     });
 
     app.put('/config', limit(30), async (request) => {
-      const actor = requireRole(request, 'admin');
+      const actor = requireOwner(request);
       const body = parse(configBody, request.body);
       return db.transaction(async (tx) => {
         if (body.auctionsPaused !== undefined) await setMarketplacePaused(tx, body.auctionsPaused, actor.id);

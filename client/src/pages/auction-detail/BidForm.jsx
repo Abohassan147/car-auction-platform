@@ -6,6 +6,7 @@ import { formatMoney } from '../../utils/formatMoney';
 import { noWheel } from '../../utils/numberInput';
 import { getErrorCode } from '../../utils/errorHandler';
 import { moneyErrorMessage, needsBillingPage } from '../../utils/moneyErrors';
+import { commissionParams, hasCommission } from '../../utils/feeText';
 import ConfirmPanel from './ConfirmPanel';
 import DepositExplainer from './DepositExplainer';
 import { depositStage } from './liveSignals';
@@ -50,6 +51,15 @@ export default function BidForm({
   auction, minBidAmount, isLeading, myMaxAmount, deposit = null, onDeposit, signedIn, onPlaced, error, setError,
 }) {
   const { t } = useTranslation();
+  // The fee schedule in force. The request is cached, and a failure only hides the line.
+  const [fees, setFees] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    backend.fees().then((res) => alive && setFees(res)).catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, []);
   const fieldId = useId();
   const [amount, setAmount] = useState('');
   const [maxAmount, setMaxAmount] = useState('');
@@ -288,6 +298,13 @@ export default function BidForm({
       )}
       {notice && <div role="status" className="text-cyan-200 text-sm">{notice}</div>}
       {errorNote}
+      {/* What winning costs on top of the price, said before the bid and not after it. */}
+      {fees?.enabled && hasCommission(fees.buyerCommission) && (
+        <p className="text-xs text-slate-300">
+          {t('auctionDetail.feeOnWin', commissionParams(fees.buyerCommission))}{' '}
+          <Link to="/how-it-works" className="text-link underline">{t('auctionDetail.feeDetails')}</Link>
+        </p>
+      )}
       {confirming?.kind === 'largeBid' && (
         <ConfirmPanel
           confirmLabel={t('auctionDetail.confirm.placeLargeBid')}
@@ -306,8 +323,9 @@ export default function BidForm({
       <button
         type="submit"
         ref={submitButton}
+        aria-busy={placing}
         disabled={busy}
-        className="w-full min-h-tap px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-semibold shadow-lg disabled:opacity-60"
+        className="bid-submit relative overflow-hidden w-full min-h-tap px-4 py-3 rounded-xl bg-gradient-to-r from-cyan-700 to-blue-700 text-white font-semibold shadow-lg disabled:opacity-60"
       >
         {placing
           ? t('auctionDetail.placingBid')

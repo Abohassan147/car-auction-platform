@@ -1,3 +1,4 @@
+import AuthShell from '../components/AuthShell';
 import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -33,10 +34,15 @@ export default function VerifyEmail() {
     if (!code.trim()) return null;
     try {
       const res = await verify({ email, code: code.trim() });
-      if (!res?.signedIn && res?.message) successes.push(`${label}: ${res.message}`);
+      if (!res?.signedIn) successes.push(t('auth.verify.channelVerified', { channel: label }));
       return res;
     } catch (err) {
-      errors.push(`${label}: ${getErrorMessage(err, `${label} verification failed`)}`);
+      errors.push(
+        t('auth.verify.channelFailed', {
+          channel: label,
+          reason: getErrorMessage(err, t('auth.verify.channelFailedFallback')),
+        })
+      );
       return null;
     }
   };
@@ -48,27 +54,27 @@ export default function VerifyEmail() {
     setError('');
     setMessage('');
     if (!email) {
-      setError('Email is required.');
+      setError(t('auth.verify.emailRequired'));
       return;
     }
     if (!emailCode.trim() && !phoneCode.trim()) {
-      setError('Enter at least one verification code.');
+      setError(t('auth.verify.codeRequired'));
       return;
     }
     setVerifying(true);
     const errors = [];
     const successes = [];
-    const emailRes = await verifyChannel('Email', verifyEmail, emailCode, errors, successes);
-    const phoneRes = await verifyChannel('SMS', verifyPhone, phoneCode, errors, successes);
+    const emailRes = await verifyChannel(t('auth.verify.channelEmail'), verifyEmail, emailCode, errors, successes);
+    const phoneRes = await verifyChannel(t('auth.verify.channelSms'), verifyPhone, phoneCode, errors, successes);
 
     if (emailRes?.signedIn || phoneRes?.signedIn) {
-      setMessage(emailRes?.message || phoneRes?.message || 'Account verified successfully.');
+      setMessage(t('auth.verify.done'));
       navigate('/');
       return;
     }
     if (successes.length) setMessage(successes.join(' '));
     if (errors.length) setError(errors.join(' '));
-    if (!errors.length && !successes.length) setMessage('Verification updated. Please check your codes and try again.');
+    if (!errors.length && !successes.length) setMessage(t('auth.verify.nothingChanged'));
     setVerifying(false);
   };
 
@@ -78,26 +84,26 @@ export default function VerifyEmail() {
     setError('');
     setMessage('');
     if (!email) {
-      setError('Email is required to resend a code.');
+      setError(t('auth.verify.emailRequiredToResend'));
       return;
     }
     setResending(channel);
     try {
-      const res = await (channel === 'email' ? resendVerification({ email }) : resendPhoneVerification({ email }));
-      setMessage(res?.message || 'Verification code resent.');
+      await (channel === 'email' ? resendVerification({ email }) : resendPhoneVerification({ email }));
+      setMessage(t('auth.verify.codeResent'));
     } catch (err) {
-      setError(getErrorMessage(err, 'Resend failed'));
+      setError(getErrorMessage(err, t('auth.verify.resendFailed')));
     } finally {
       setResending(null);
     }
   };
 
   return (
-    <section className="w-full max-w-full min-w-0 overflow-x-hidden min-h-[70vh] flex items-center justify-center px-4">
+    <AuthShell>
       <div className="w-full max-w-md surface-card rounded-2xl shadow p-6 space-y-4 animate-fade-up min-w-0">
         <h1 className="text-2xl font-bold text-center">{t('auth.verifyAccount')}</h1>
         <p className="text-xs text-center text-gray-500">
-          Enter the codes sent to your email and phone. Your account activates once both are verified.
+          {t('auth.verify.intro')}
         </p>
         {/* surface-card is always light, so this alert carries no dark: variants — they would
             put pale amber text on a white card, which is what made it unreadable. */}
@@ -112,7 +118,7 @@ export default function VerifyEmail() {
         <form onSubmit={onVerify} className="space-y-4">
           <FormField label={t('auth.email')} type="email" required value={email} onChange={setEmail} autoComplete="email" />
           <FormField
-            label="Email verification code"
+            label={t('auth.verify.emailCodeLabel')}
             type="text"
             inputMode="numeric"
             pattern="[0-9]{6}"
@@ -122,7 +128,7 @@ export default function VerifyEmail() {
             placeholder={t('account.codePlaceholder')}
           />
           <FormField
-            label="SMS verification code"
+            label={t('auth.verify.smsCodeLabel')}
             type="text"
             inputMode="numeric"
             pattern="[0-9]{6}"
@@ -131,7 +137,7 @@ export default function VerifyEmail() {
             onChange={setPhoneCode}
             placeholder={t('account.codePlaceholder')}
           />
-          <SubmitButton disabled={verifying}>{verifying ? t('auth.verifying') : 'Verify account'}</SubmitButton>
+          <SubmitButton disabled={verifying}>{verifying ? t('auth.verifying') : t('auth.verify.verifyButton')}</SubmitButton>
         </form>
 
         <div className="grid grid-cols-2 gap-2">
@@ -149,14 +155,14 @@ export default function VerifyEmail() {
             disabled={resending !== null}
             className="min-h-tap py-2 rounded-lg border border-blue-600 text-blue-600 hover:bg-blue-50 transition disabled:opacity-60"
           >
-            {resending === 'phone' ? t('auth.sending') : 'Resend SMS'}
+            {resending === 'phone' ? t('auth.sending') : t('auth.verify.resendSms')}
           </button>
         </div>
 
         <p className="text-sm text-center text-gray-600">
-          Already verified? <Link to="/login" className="text-blue-600 underline">Sign in</Link>
+          {t('auth.verify.alreadyVerified')} <Link to="/login" className="text-blue-600 underline">{t('auth.signIn')}</Link>
         </p>
       </div>
-    </section>
+    </AuthShell>
   );
 }
